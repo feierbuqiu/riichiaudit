@@ -1,0 +1,73 @@
+kind,games,bin_low_or_item,bin_high,value
+bin,human,-5,-4,2
+bin,human,-4,-3,3
+bin,human,-3,-2,5
+bin,human,-2,-1,53
+bin,human,-1,0,488
+bin,human,0,1,557
+bin,human,1,2,162
+bin,human,2,3,91
+bin,human,3,4,68
+bin,human,4,5,39
+bin,human,5,6,33
+bin,human,6,7,27
+bin,human,7,8,15
+bin,human,8,9,12
+bin,human,9,10,5
+bin,human,10,11,9
+bin,human,11,12,3
+bin,human,12,13,0
+bin,human,13,14,1
+bin,human,14,15,2
+bin,human,15,16,1
+summary,human,cells,,1576
+summary,human,games,,636
+summary,human,cells changed by 5 points or more,,108
+summary,human,"of these, higher when another player discarded the tile",,108
+summary,human,cells with a positive difference,,1020
+summary,human,cells with no difference,,5
+summary,human,"99% interval of the mean, low",,0.901111
+summary,human,"99% interval of the mean, high",,1.27055
+summary,human,"mean difference in points, averaged by game",,1.08583
+summary,human,smallest difference in points,,-4.64693
+summary,human,largest difference in points,,15.2675
+bin,public,-6,-5,0
+bin,public,-5,-4,0
+bin,public,-4,-3,0
+bin,public,-3,-2,14
+bin,public,-2,-1,49
+bin,public,-1,0,626
+bin,public,0,1,755
+bin,public,1,2,275
+bin,public,2,3,155
+bin,public,3,4,94
+bin,public,4,5,61
+bin,public,5,6,38
+bin,public,6,7,31
+bin,public,7,8,23
+bin,public,8,9,13
+bin,public,9,10,13
+bin,public,10,11,15
+bin,public,11,12,3
+bin,public,12,13,1
+bin,public,13,14,5
+bin,public,14,15,1
+bin,public,15,16,2
+bin,public,16,17,1
+bin,public,17,18,0
+bin,public,18,19,0
+bin,public,19,20,0
+bin,public,20,21,0
+bin,public,21,22,0
+bin,public,22,23,0
+bin,public,23,24,0
+bin,public,24,25,0
+bin,public,25,26,0
+bin,public,26,27,1
+summary,public,cells,,2176
+summary,public,games,,881
+summary,public,cells changed by 5 points or more,,147
+summary,public,"of these, higher when another player discarded the tile",,147
+summary,public,"99% interval of the mean, low",,1.044
+summary,public,"99% interval of the mean, high",,1.369
+summary,public,"mean difference in points, averaged by game",,1.206

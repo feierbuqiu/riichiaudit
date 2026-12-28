@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper. README.md lists the licences of the code, the paper, the data and the weights."
+title: "RiichiAudit: Consistency Tests, a Public Benchmark and a Reading Model for Riichi Mahjong AI"
+abstract: "RiichiAudit tests whether a riichi mahjong program judges the same position consistently. The repository holds a paper with two tests on equivalent positions, 6,712 public pairs of positions that any program can take, a public benchmark of 56,381 positions for deal-in prediction, both built from games between AI players, and a tile-reading model with its weights and training code. It contains no human game records and no account names."
+type: software
+authors:
+  - name: feierbuqiu
+repository-code: "https://github.com/feierbuqiu/riichiaudit"
+license: MIT  # the source code; README.md lists the licences of the paper, the data and the weights
+keywords:
+  - riichi mahjong
+  - consistency testing
+  - metamorphic testing
+  - game AI evaluation
+  - opponent modelling
+  - imperfect-information games
+preferred-citation:
+  type: generic
+  title: "A Gold-Standard Test for Decision Hallucinations in Riichi Mahjong AI: Consistency across Equivalent Positions"
+  authors:
+    - name: feierbuqiu
+  year: 2026
+  url: "https://github.com/feierbuqiu/riichiaudit/blob/main/paper/decision-consistency/paper.md"

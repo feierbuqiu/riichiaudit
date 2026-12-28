@@ -1,0 +1,23 @@
+{
+  "title": "RiichiAudit: Consistency Tests, a Public Benchmark and a Reading Model for Riichi Mahjong AI (Paper, Source Code, Test Positions, Aggregate Results and Model Weights)",
+  "upload_type": "software",
+  "description": "The paper \"A Gold-Standard Test for Decision Hallucinations in Riichi Mahjong AI: Consistency across Equivalent Positions\" with everything it releases: two tests on equivalent positions with 6,712 public pairs of positions, the scoring programs and aggregated results, and a tile-reading model with its weights and training code. The record also holds a public benchmark of 56,381 positions for deal-in prediction.",
+  "creators": [
+    {
+      "name": "feierbuqiu",
+      "affiliation": "Independent Researcher"
+    }
+  ],
+  "license": "other-open",
+  "keywords": [
+    "riichi mahjong",
+    "consistency testing",
+    "metamorphic testing",
+    "decision hallucination",
+    "game AI evaluation",
+    "opponent modelling",
+    "imperfect-information games",
+    "reproducible research"
+  ],
+  "notes": "Licences: the source code is under the MIT License (file LICENSE). The paper, its figures and figure data are under the Creative Commons Attribution-NoDerivatives 4.0 International licence, with an additional permission to publish faithful translations (file paper/LICENSE.md). The benchmark and the consistency problems are made from RiichiLab game records and are under CC BY 4.0. The model weights and the parameters of the wait-pattern counting model have their own licence (file LICENSE-WEIGHTS). This record holds no human game records, no account names and no original game identifiers. Questions and corrections: https://github.com/feierbuqiu/riichiaudit/issues"
+}

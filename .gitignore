@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.pytest_cache/
+
+# Game records, packed games and checkpoints never enter the repository; the only weights are those in weights/
+*.parquet
+*.zst
+*.db
+*.sqlite
+part-*.npz
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+!/weights/our_reader.safetensors
+/data/
+
+# Answer files, records and settings of your own
+/mine.npz
+/ours.npz
+/answers.jsonl
+/my_benchmark/
+/tmp/
+.env

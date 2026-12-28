@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "riichiaudit"
+version = "0.1.0"
+description = "Consistency tests, a public benchmark and a reading model for riichi mahjong AI"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "feierbuqiu" }]
+keywords = ["riichi mahjong", "consistency testing", "metamorphic testing", "game AI evaluation", "opponent modelling"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Intended Audience :: Science/Research",
+    "Topic :: Games/Entertainment :: Board Games",
+]
+dependencies = ["numpy>=2.0"]
+
+[project.optional-dependencies]
+reader = ["torch>=2.6"]
+logs = ["mahjong>=2.0,<3", "riichienv==0.4.11"]
+figures = ["matplotlib>=3.8"]
+test = ["pytest>=8", "scipy>=1.13", "statsmodels>=0.14", "riichiaudit[logs,figures]"]
+
+[project.urls]
+Repository = "https://github.com/feierbuqiu/riichiaudit"
+Issues = "https://github.com/feierbuqiu/riichiaudit/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,10 @@
+# Model Weights License
+
+Copyright (c) 2026 feierbuqiu
+
+1. This license covers only the weights of our reading model (folder `weights/`) and the parameters of the wait-pattern counting model (`counting_model/parameters.json`), together called "the weights". The code is licensed under the MIT License.
+2. Anyone may use, copy, modify and distribute the weights free of charge, including for commercial purposes, subject to sections 3 and 4.
+3. **You may not use the weights for real-time match analysis, or use them to provide real-time match analysis to others.** Real-time match analysis means using a model to analyse a match before that match has ended. Review after a match has ended, research and study are not restricted by this section.
+4. If you distribute the weights, modified versions of them, or models trained with them, you must include the full text of this license, credit the source, state your changes, and keep section 3 in force.
+5. Your rights under this license end automatically if you breach section 3 or section 4.
+6. The weights are provided as is. To the extent permitted by law, the author is not liable for any claim arising from their use.

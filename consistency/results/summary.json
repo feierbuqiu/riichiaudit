@@ -1,0 +1,1481 @@
+{
+ "tests": {
+  "suit_swap": {
+   "n": 5000,
+   "hanchan": 4000,
+   "first_choice": {
+    "pxr": {
+     "changed": {
+      "count": 14,
+      "n": 5000,
+      "rate99": [
+       0.0028,
+       0.0008757353092243309,
+       0.004724264690775669
+      ]
+     },
+     "involving_riichi": 0,
+     "changed_both_honor": 14
+    },
+    "miai": {
+     "changed": {
+      "count": 252,
+      "n": 5000,
+      "rate99": [
+       0.0504,
+       0.042468312904347646,
+       0.058331687095652354
+      ]
+     },
+     "involving_riichi": 3
+    },
+    "mortal": {
+     "changed": {
+      "count": 173,
+      "n": 5000,
+      "rate99": [
+       0.0346,
+       0.02790515173780544,
+       0.04129484826219455
+      ]
+     },
+     "involving_riichi": 6
+    }
+   },
+   "danger_figure": {
+    "reader": {
+     "changed_5pp": {
+      "count": 4,
+      "n": 5000,
+      "rate99": [
+       0.0008,
+       0.0,
+       0.0018295945863153334
+      ]
+     },
+     "mean_abs_diff_pp": [
+      0.03731743503734984,
+      0.03475285829290899,
+      0.03988201178179069
+     ],
+     "largest_pp": 8.056941628456116
+    },
+    "mortal": {
+     "changed_5pp": {
+      "count": 256,
+      "n": 5000,
+      "rate99": [
+       0.0512,
+       0.0431577377468723,
+       0.0592422622531277
+      ]
+     },
+     "mean_abs_diff_pp": [
+      0.11968127114183426,
+      0.11064268332609525,
+      0.12871985895757326
+     ],
+     "largest_pp": 16.63348298592244
+    },
+    "miai": {
+     "changed_5pp": {
+      "count": 11,
+      "n": 5000,
+      "rate99": [
+       0.0022,
+       0.000493328997004498,
+       0.003906671002995502
+      ]
+     },
+     "mean_abs_diff_pp": [
+      0.06079742138917147,
+      0.0568411381316971,
+      0.06475370464664584
+     ],
+     "largest_pp": 7.454100251197815
+    },
+    "pxr": {
+     "changed_5pp": {
+      "count": 0,
+      "n": 5000,
+      "rate99": [
+       0.0,
+       0.0,
+       0.0010591022282324147
+      ]
+     },
+     "mean_abs_diff_pp": [
+      2.046531492824688e-07,
+      1.932235990042035e-07,
+      2.160826995607341e-07
+     ],
+     "largest_pp": 3.014365366760252e-05
+    }
+   },
+   "among_changed": {
+    "pxr": {
+     "changed": 14,
+     "at_least_one_side_within_10": 14,
+     "both_sides_at_least_10": 0,
+     "share_within_10": [
+      1.0,
+      0.6849213666863821,
+      1.0
+     ]
+    },
+    "miai": {
+     "changed": 252,
+     "at_least_one_side_within_10": 185,
+     "both_sides_at_least_10": 67,
+     "share_within_10": [
+      0.7341269841269841,
+      0.6564147477580092,
+      0.802755033255046
+     ]
+    },
+    "mortal": {
+     "changed": 173,
+     "at_least_one_side_within_10": 41,
+     "both_sides_at_least_10": 132,
+     "share_within_10": [
+      0.23699421965317918,
+      0.15910605420998494,
+      0.32981155929262446
+     ],
+     "at_least_one_side_within_10_by_temperature": {
+      "0.05": 24,
+      "0.1": 41,
+      "0.2": 83
+     }
+    }
+   }
+  },
+  "riichi_swap": {
+   "n": 1712,
+   "hanchan": 1712,
+   "first_choice": {
+    "pxr": {
+     "changed": {
+      "count": 56,
+      "n": 1712,
+      "rate99": [
+       0.03271028037383177,
+       0.02265725775035861,
+       0.04544758595456241
+      ]
+     },
+     "involving_riichi": 0
+    },
+    "miai": {
+     "changed": {
+      "count": 72,
+      "n": 1712,
+      "rate99": [
+       0.04205607476635514,
+       0.03055745166175805,
+       0.056175630471050834
+      ]
+     },
+     "involving_riichi": 0
+    },
+    "mortal": {
+     "changed": {
+      "count": 23,
+      "n": 1712,
+      "rate99": [
+       0.013434579439252336,
+       0.007333828908336987,
+       0.022377517109682873
+      ]
+     },
+     "involving_riichi": 0
+    }
+   },
+   "danger_figure": {
+    "reader": {
+     "changed_5pp": {
+      "count": 5,
+      "n": 1712,
+      "rate99": [
+       0.0029205607476635513,
+       0.0006301690065564867,
+       0.00824298454629864
+      ]
+     },
+     "mean_abs_diff_pp": [
+      0.17634022365185212,
+      0.16841594055279702,
+      0.18426450675090722
+     ],
+     "largest_pp": 8.179623633623123
+    },
+    "mortal": {
+     "changed_5pp": {
+      "count": 366,
+      "n": 1712,
+      "rate99": [
+       0.21378504672897197,
+       0.18879933981825484,
+       0.2403840459261462
+      ]
+     },
+     "mean_abs_diff_pp": [
+      0.4951980297676766,
+      0.4695819736039051,
+      0.5208140859314481
+     ],
+     "largest_pp": 17.725206758778402
+    },
+    "miai": {
+     "changed_5pp": {
+      "count": 187,
+      "n": 1712,
+      "rate99": [
+       0.10922897196261683,
+       0.0906302466959925,
+       0.13004071315553353
+      ]
+     },
+     "mean_abs_diff_pp": [
+      0.3868335713820429,
+      0.3704560287309497,
+      0.4032111140331361
+     ],
+     "largest_pp": 26.61379873752594
+    },
+    "pxr": {
+     "changed_5pp": {
+      "count": 6,
+      "n": 1712,
+      "rate99": [
+       0.0035046728971962616,
+       0.0008986382489733245,
+       0.009121228540814956
+      ]
+     },
+     "mean_abs_diff_pp": [
+      0.18223733131702083,
+      0.17614430440531553,
+      0.18833035822872612
+     ],
+     "largest_pp": 7.834948295334171
+    },
+    "pxr_as_stated": {
+     "changed_5pp": {
+      "count": 79,
+      "n": 1712,
+      "rate99": [
+       0.04614485981308411,
+       0.0341,
+       0.0608
+      ]
+     }
+    }
+   },
+   "among_changed": {
+    "pxr": {
+     "changed": 56,
+     "at_least_one_side_within_10": 50,
+     "both_sides_at_least_10": 6,
+     "share_within_10": [
+      0.8928571428571429,
+      0.7437207293280543,
+      0.9716640161995331
+     ]
+    },
+    "miai": {
+     "changed": 72,
+     "at_least_one_side_within_10": 51,
+     "both_sides_at_least_10": 21,
+     "share_within_10": [
+      0.7083333333333334,
+      0.5528612055505149,
+      0.8354088969175804
+     ]
+    },
+    "mortal": {
+     "changed": 23,
+     "at_least_one_side_within_10": 10,
+     "both_sides_at_least_10": 13,
+     "share_within_10": [
+      0.43478260869565216,
+      0.18475209512772148,
+      0.7116476365360254
+     ],
+     "at_least_one_side_within_10_by_temperature": {
+      "0.05": 5,
+      "0.1": 10,
+      "0.2": 18
+     }
+    }
+   },
+   "largest_change_pp": {
+    "weights": "every position counts as often as there are admissible positions in its game; intervals from 20,000 resamples of whole games, with the calibration repeated in each",
+    "positions_with_a_further_copy_of_both_tiles_visible": 1255,
+    "mortal": {
+     "all": [
+      3.36,
+      3.17,
+      3.56
+     ],
+     "further_copies_visible": [
+      2.99,
+      2.78,
+      3.21
+     ],
+     "excess_over_the_limit": {
+      "all": [
+       -0.5,
+       -1.92,
+       0.78
+      ],
+      "further_copies_visible": [
+       1.71,
+       0.65,
+       2.58
+      ]
+     },
+     "after_the_same_calibration": {
+      "all": [
+       2.83,
+       2.61,
+       3.08
+      ],
+      "further_copies_visible": [
+       2.54,
+       2.32,
+       2.77
+      ],
+      "excess_over_the_limit": {
+       "all": [
+        -1.03,
+        -2.43,
+        0.25
+       ],
+       "further_copies_visible": [
+        1.26,
+        0.18,
+        2.14
+       ]
+      }
+     }
+    },
+    "miai": {
+     "all": [
+      2.6,
+      2.44,
+      2.78
+     ],
+     "further_copies_visible": [
+      2.38,
+      2.2,
+      2.58
+     ],
+     "excess_over_the_limit": {
+      "all": [
+       -1.26,
+       -2.67,
+       0.01
+      ],
+      "further_copies_visible": [
+       1.1,
+       0.06,
+       1.96
+      ]
+     },
+     "after_the_same_calibration": {
+      "all": [
+       2.08,
+       1.89,
+       2.29
+      ],
+      "further_copies_visible": [
+       1.9,
+       1.71,
+       2.11
+      ],
+      "excess_over_the_limit": {
+       "all": [
+        -1.78,
+        -3.17,
+        -0.5
+       ],
+       "further_copies_visible": [
+        0.62,
+        -0.43,
+        1.48
+       ]
+      }
+     }
+    },
+    "pxr_as_stated": {
+     "all": [
+      1.96,
+      1.84,
+      2.08
+     ],
+     "further_copies_visible": [
+      1.85,
+      1.73,
+      1.98
+     ],
+     "excess_over_the_limit": {
+      "all": [
+       -1.9,
+       -3.29,
+       -0.62
+      ],
+      "further_copies_visible": [
+       0.57,
+       -0.47,
+       1.43
+      ]
+     },
+     "after_the_same_calibration": {
+      "all": [
+       1.16,
+       1.08,
+       1.25
+      ],
+      "further_copies_visible": [
+       1.11,
+       1.02,
+       1.2
+      ],
+      "excess_over_the_limit": {
+       "all": [
+        -2.7,
+        -4.08,
+        -1.43
+       ],
+       "further_copies_visible": [
+        -0.18,
+        -1.22,
+        0.68
+       ]
+      }
+     }
+    },
+    "pxr": {
+     "all": [
+      1.1,
+      1.05,
+      1.16
+     ],
+     "further_copies_visible": [
+      1.05,
+      0.99,
+      1.12
+     ],
+     "excess_over_the_limit": {
+      "all": [
+       -2.76,
+       -4.14,
+       -1.49
+      ],
+      "further_copies_visible": [
+       -0.23,
+       -1.27,
+       0.61
+      ]
+     }
+    },
+    "reader": {
+     "all": [
+      1.06,
+      1.0,
+      1.13
+     ],
+     "further_copies_visible": [
+      0.98,
+      0.9,
+      1.07
+     ],
+     "excess_over_the_limit": {
+      "all": [
+       -2.79,
+       -4.18,
+       -1.53
+      ],
+      "further_copies_visible": [
+       -0.3,
+       -1.34,
+       0.55
+      ]
+     },
+     "after_the_same_calibration": {
+      "all": [
+       0.8,
+       0.73,
+       0.88
+      ],
+      "further_copies_visible": [
+       0.74,
+       0.66,
+       0.83
+      ],
+      "excess_over_the_limit": {
+       "all": [
+        -3.06,
+        -4.45,
+        -1.8
+       ],
+       "further_copies_visible": [
+        -0.54,
+        -1.58,
+        0.3
+       ]
+      }
+     }
+    }
+   },
+   "held_only_as_a_red_five": {
+    "positions": 430,
+    "changed_5pp_when_included": {
+     "mortal": 374,
+     "miai": 197,
+     "pxr_as_stated": 80,
+     "pxr": 6,
+     "reader": 5
+    }
+   },
+   "changed_5pp_after_the_same_calibration_of_all": {
+    "mortal": 243,
+    "miai": 113,
+    "pxr_as_stated": 6,
+    "reader": 2
+   },
+   "limit_of_a_legitimate_change": {
+    "formula": "2p(1-p)/q in points; p: share of positions in which an opponent could win or declare a quad in at least one version, q: share of admissible positions",
+    "all": {
+     "positions_without_a_choice_for_the_observer": 3080,
+     "games": 1762,
+     "an_opponent_has_an_option_in_at_least_one_version": 58,
+     "admissible": 2949,
+     "average_limit_pp": [
+      3.86,
+      2.6,
+      5.25
+     ]
+    },
+    "further_copies_visible": {
+     "positions_without_a_choice_for_the_observer": 2233,
+     "games": 1445,
+     "an_opponent_has_an_option_in_at_least_one_version": 14,
+     "admissible": 2171,
+     "average_limit_pp": [
+      1.28,
+      0.46,
+      2.32
+     ]
+    }
+   }
+  }
+ },
+ "riichi_swap_suji_direction": {
+  "mortal": {
+   "pairs": 2176,
+   "games": 881,
+   "mean": 0.692,
+   "interval": [
+    0.618,
+    0.766
+   ],
+   "moved_5": 22,
+   "moved_5_up": 21
+  },
+  "miai": {
+   "pairs": 2176,
+   "games": 881,
+   "mean": 1.206,
+   "interval": [
+    1.044,
+    1.369
+   ],
+   "moved_5": 147,
+   "moved_5_up": 147
+  },
+  "pxr_as_stated": {
+   "pairs": 2176,
+   "games": 881,
+   "mean": 0.101,
+   "interval": [
+    0.038,
+    0.163
+   ],
+   "moved_5": 17,
+   "moved_5_up": 9
+  },
+  "pxr": {
+   "pairs": 2176,
+   "games": 881,
+   "mean": 0.103,
+   "interval": [
+    0.065,
+    0.14
+   ],
+   "moved_5": 3,
+   "moved_5_up": 1
+  },
+  "reader": {
+   "pairs": 2176,
+   "games": 881,
+   "mean": -0.146,
+   "interval": [
+    -0.18,
+    -0.113
+   ],
+   "moved_5": 1,
+   "moved_5_up": 0
+  }
+ },
+ "riichi_swap_positions": {
+  "eligible": 4241,
+  "kept_by_legality_check": 2949
+ },
+ "systems": {
+  "what": "version and SHA-256 checksum of the weights",
+  "miai": {
+   "version": "v2612, standard weights, bot C",
+   "sha256": "00c647edef44bccef45b5df36ee5f2181fc6070bd26253968461dcb3892bae04"
+  },
+  "mortal": {
+   "version": "third version of the network, mortal3-b40c192",
+   "sha256": "ce6c44cb25f9381cb31065a035556df2ea5e86107b44151a8eff8c266e40971e"
+  },
+  "mortal_danger_values": {
+   "version": "auxiliary network published with mortal3-b40c192",
+   "sha256": "50893ddca230bd90c678086bc8e3b9fe229492b5c9f15fe8145149464b8c1cea"
+  },
+  "pxr": {
+   "version": "7M v1.2",
+   "sha256": "4a1245db306cc0b650e9608cbb4c304ef03dde72ecaa6dfb708b65a0fb747924"
+  },
+  "reader": {
+   "version": "weights/our_reader.safetensors",
+   "sha256": "ca35d5e9d9966098b6ca5d7f6c1d802d3b2b06c5c4591f15e93d0632c888c776"
+  }
+ },
+ "human_games": {
+  "what": "the same tests on human games (Mahjong Soul); the games are not redistributed, totals only",
+  "renaming": {
+   "positions": 5000,
+   "first_choice_changed": {
+    "miai": 281,
+    "mortal": 188,
+    "pxr": 16
+   },
+   "contradictions_miai": 68
+  },
+  "exchange": {
+   "positions": 1024,
+   "danger_moved_5_points": {
+    "mortal": 244,
+    "miai": 112,
+    "pxr_as_stated": 58,
+    "pxr": 6,
+    "reader": 6
+   },
+   "largest_change_pp": {
+    "weights": "every position counts as often as there are admissible positions in its game; intervals from 20,000 resamples of whole games, with the calibration repeated in each",
+    "positions_with_a_further_copy_of_both_tiles_visible": 724,
+    "mortal": {
+     "all": [
+      3.45,
+      3.2,
+      3.71
+     ],
+     "further_copies_visible": [
+      3.02,
+      2.74,
+      3.31
+     ],
+     "excess_over_the_limit": {
+      "all": [
+       1.34,
+       0.41,
+       2.18
+      ],
+      "further_copies_visible": [
+       2.28,
+       1.58,
+       2.88
+      ]
+     },
+     "after_the_same_calibration": {
+      "all": [
+       3.21,
+       2.89,
+       3.55
+      ],
+      "further_copies_visible": [
+       2.83,
+       2.51,
+       3.17
+      ],
+      "excess_over_the_limit": {
+       "all": [
+        1.11,
+        0.15,
+        1.97
+       ],
+       "further_copies_visible": [
+        2.08,
+        1.37,
+        2.71
+       ]
+      }
+     }
+    },
+    "miai": {
+     "all": [
+      2.59,
+      2.4,
+      2.81
+     ],
+     "further_copies_visible": [
+      2.4,
+      2.18,
+      2.63
+     ],
+     "excess_over_the_limit": {
+      "all": [
+       0.49,
+       -0.42,
+       1.31
+      ],
+      "further_copies_visible": [
+       1.66,
+       0.98,
+       2.23
+      ]
+     },
+     "after_the_same_calibration": {
+      "all": [
+       2.4,
+       2.14,
+       2.7
+      ],
+      "further_copies_visible": [
+       2.22,
+       1.95,
+       2.52
+      ],
+      "excess_over_the_limit": {
+       "all": [
+        0.3,
+        -0.63,
+        1.14
+       ],
+       "further_copies_visible": [
+        1.47,
+        0.79,
+        2.08
+       ]
+      }
+     }
+    },
+    "pxr_as_stated": {
+     "all": [
+      2.02,
+      1.86,
+      2.18
+     ],
+     "further_copies_visible": [
+      1.88,
+      1.71,
+      2.07
+     ],
+     "excess_over_the_limit": {
+      "all": [
+       -0.09,
+       -1.0,
+       0.73
+      ],
+      "further_copies_visible": [
+       1.14,
+       0.48,
+       1.68
+      ]
+     },
+     "after_the_same_calibration": {
+      "all": [
+       1.3,
+       1.18,
+       1.44
+      ],
+      "further_copies_visible": [
+       1.22,
+       1.09,
+       1.36
+      ],
+      "excess_over_the_limit": {
+       "all": [
+        -0.81,
+        -1.71,
+        -0.0
+       ],
+       "further_copies_visible": [
+        0.48,
+        -0.16,
+        1.01
+       ]
+      }
+     }
+    },
+    "pxr": {
+     "all": [
+      1.13,
+      1.06,
+      1.22
+     ],
+     "further_copies_visible": [
+      1.07,
+      0.98,
+      1.16
+     ],
+     "excess_over_the_limit": {
+      "all": [
+       -0.98,
+       -1.88,
+       -0.17
+      ],
+      "further_copies_visible": [
+       0.32,
+       -0.31,
+       0.84
+      ]
+     }
+    },
+    "reader": {
+     "all": [
+      0.99,
+      0.92,
+      1.07
+     ],
+     "further_copies_visible": [
+      0.88,
+      0.8,
+      0.97
+     ],
+     "excess_over_the_limit": {
+      "all": [
+       -1.11,
+       -2.02,
+       -0.32
+      ],
+      "further_copies_visible": [
+       0.14,
+       -0.49,
+       0.65
+      ]
+     },
+     "after_the_same_calibration": {
+      "all": [
+       0.93,
+       0.83,
+       1.04
+      ],
+      "further_copies_visible": [
+       0.82,
+       0.72,
+       0.93
+      ],
+      "excess_over_the_limit": {
+       "all": [
+        -1.18,
+        -2.08,
+        -0.38
+       ],
+       "further_copies_visible": [
+        0.08,
+        -0.55,
+        0.6
+       ]
+      }
+     }
+    }
+   }
+  },
+  "suji_after_exchange": {
+   "what": "the 1,246 games not used to find the difference; Miai only",
+   "miai": {
+    "pairs": 1576,
+    "games": 636,
+    "mean": 1.086,
+    "interval": [
+     0.901,
+     1.271
+    ],
+    "moved_5": 108,
+    "moved_5_up": 108
+   },
+   "miai_further_copies_visible": {
+    "pairs": 1076,
+    "games": 443,
+    "mean": 1.004,
+    "interval": [
+     0.783,
+     1.226
+    ]
+   },
+   "miai_input_exchanged_in_part": {
+    "current_state_only": [
+     -0.001,
+     -0.003,
+     0.001
+    ],
+    "five_earlier_states_only": [
+     1.086,
+     0.901,
+     1.271
+    ],
+    "complete": [
+     1.086,
+     0.901,
+     1.271
+    ]
+   }
+  },
+  "paper_tables": {
+   "table_1_candidate_pairs": {
+    "three_riichi_positions_with_two_different_discards": 5518,
+    "no_choice_for_the_observer": 4087,
+    "removed": {
+     "an_opponent_could_win_or_declare_a_quad_in_at_least_one_version": 43,
+     "nagashi_mangan": 8
+    },
+    "usable_pairs": 4036,
+    "games": 2270,
+    "pairs_tested": 1024
+   },
+   "table_3_renaming_two_batches": {
+    "positions_per_batch": 5000,
+    "first_batch": {
+     "miai": 256,
+     "mortal": 184,
+     "pxr": 16,
+     "contradictions_miai": 69,
+     "miai_minus_mortal_pp": [
+      1.44,
+      0.388,
+      2.492
+     ]
+    },
+    "second_batch": {
+     "miai": 281,
+     "mortal": 188,
+     "pxr": 16,
+     "contradictions_miai": 68,
+     "miai_minus_mortal_pp": [
+      1.86,
+      0.782,
+      2.938
+     ]
+    }
+   },
+   "table_4_miai_switches_by_lead": [
+    {
+     "lead_points": [
+      0,
+      1
+     ],
+     "positions": 188,
+     "switched": 97,
+     "share_percent": 51.6,
+     "interval99": [
+      42.0,
+      61.1
+     ]
+    },
+    {
+     "lead_points": [
+      1,
+      5
+     ],
+     "positions": 540,
+     "switched": 131,
+     "share_percent": 24.3,
+     "interval99": [
+      19.7,
+      29.3
+     ]
+    },
+    {
+     "lead_points": [
+      5,
+      10
+     ],
+     "positions": 519,
+     "switched": 86,
+     "share_percent": 16.6,
+     "interval99": [
+      12.6,
+      21.2
+     ]
+    },
+    {
+     "lead_points": [
+      10,
+      25
+     ],
+     "positions": 1037,
+     "switched": 107,
+     "share_percent": 10.3,
+     "interval99": [
+      8.0,
+      13.0
+     ]
+    },
+    {
+     "lead_points": [
+      25,
+      50
+     ],
+     "positions": 1316,
+     "switched": 72,
+     "share_percent": 5.5,
+     "interval99": [
+      4.0,
+      7.3
+     ]
+    },
+    {
+     "lead_points": [
+      50,
+      90
+     ],
+     "positions": 2114,
+     "switched": 35,
+     "share_percent": 1.7,
+     "interval99": [
+      1.0,
+      2.5
+     ]
+    },
+    {
+     "lead_points": [
+      90,
+      100
+     ],
+     "positions": 4286,
+     "switched": 9,
+     "share_percent": 0.2,
+     "interval99": [
+      0.1,
+      0.5
+     ]
+    }
+   ],
+   "table_5_exchange_first_choice_changed": {
+    "positions": 1024,
+    "mortal": 15,
+    "miai": 52,
+    "pxr": 24,
+    "miai_with_both_margins_at_least_10": 11
+   },
+   "section_4_2": {
+    "lead_at_most_3_points": {
+     "switched": 180,
+     "positions": 475
+    },
+    "contradictions_by_threshold_points": {
+     "1": 398,
+     "5": 225,
+     "10": 137,
+     "25": 50,
+     "50": 14,
+     "90": 1
+    },
+    "contradictions_that_involve_riichi": 11,
+    "moves_rated_2_to_4_points_below_the_first_choice": {
+     "moves": 359,
+     "rated_above_it_after_the_interchange": 69
+    }
+   },
+   "section_4_5_averaging_two_descriptions": {
+    "first_choice_differs_from_original": 151,
+    "preferred_by_neither_version": 2
+   },
+   "section_2_1_discards_2019_to_2024": {
+    "games": 1520345,
+    "characters": 173243663,
+    "circles": 173913873,
+    "characters_percent_of_the_two": 49.9
+   },
+   "section_4_1": {
+    "positions_in_which_miai_and_mortal_both_switch_second_set": 15,
+    "danger_value_changed_by_5_points_or_more_after_the_interchange": {
+     "positions": 15000,
+     "mortal": 639,
+     "miai": 41,
+     "reader": 18
+    }
+   },
+   "section_4_5_reading_models": {
+    "positions": 15000,
+    "danger_value_changed_by_5_points_or_more": {
+     "reader": 18,
+     "earlier_network_trained_without_permutations": 172
+    },
+    "reader_most_dangerous_tile_changed": 1204,
+    "of_these_at_least_one_point_apart_in_both_versions": 9,
+    "jade_room": {
+     "positions": 5000,
+     "reader": 4
+    }
+   }
+  },
+  "limit_of_a_legitimate_change": {
+   "formula": "2p(1-p)/q in points; p: share of positions in which an opponent could win or declare a quad in at least one version, q: share of admissible positions",
+   "all": {
+    "positions_without_a_choice_for_the_observer": 4087,
+    "games": 2284,
+    "an_opponent_has_an_option_in_at_least_one_version": 43,
+    "admissible": 4036,
+    "average_limit_pp": [
+     2.11,
+     1.32,
+     2.99
+    ]
+   },
+   "further_copies_visible": {
+    "positions_without_a_choice_for_the_observer": 2957,
+    "games": 1860,
+    "an_opponent_has_an_option_in_at_least_one_version": 11,
+    "admissible": 2941,
+    "average_limit_pp": [
+     0.75,
+     0.26,
+     1.38
+    ]
+   }
+  },
+  "suji_direction_1024_games": {
+   "mortal": {
+    "pairs": 1378,
+    "games": 550,
+    "mean": 0.73,
+    "interval": [
+     0.627,
+     0.833
+    ],
+    "moved_5": 12,
+    "moved_5_up": 12
+   },
+   "miai": {
+    "pairs": 1378,
+    "games": 550,
+    "mean": 1.276,
+    "interval": [
+     1.069,
+     1.482
+    ],
+    "moved_5": 90,
+    "moved_5_up": 89
+   },
+   "pxr_as_stated": {
+    "pairs": 1378,
+    "games": 550,
+    "mean": 0.084,
+    "interval": [
+     0.005,
+     0.163
+    ],
+    "moved_5": 9,
+    "moved_5_up": 4
+   },
+   "pxr": {
+    "pairs": 1378,
+    "games": 550,
+    "mean": 0.079,
+    "interval": [
+     0.032,
+     0.127
+    ],
+    "moved_5": 2,
+    "moved_5_up": 0
+   },
+   "reader": {
+    "pairs": 1378,
+    "games": 550,
+    "mean": -0.139,
+    "interval": [
+     -0.173,
+     -0.104
+    ],
+    "moved_5": 1,
+    "moved_5_up": 0
+   }
+  },
+  "recorded_deal_in_rates_of_players_in_riichi": {
+   "at_least_two_in_riichi": {
+    "throne_room": {
+     "counterpart_discarded_by_another_player": {
+      "deal_ins": 4324,
+      "comparisons": 67345,
+      "matched_rate_percent": 6.2715
+     },
+     "counterpart_discarded_by_the_player_concerned": {
+      "deal_ins": 3615,
+      "comparisons": 57985,
+      "matched_rate_percent": 6.3508
+     },
+     "difference_pp": [
+      -0.079,
+      -0.466,
+      0.307
+     ]
+    },
+    "jade_room": {
+     "counterpart_discarded_by_another_player": {
+      "deal_ins": 4090,
+      "comparisons": 64339,
+      "matched_rate_percent": 6.191
+     },
+     "counterpart_discarded_by_the_player_concerned": {
+      "deal_ins": 3344,
+      "comparisons": 53723,
+      "matched_rate_percent": 6.3203
+     },
+     "difference_pp": [
+      -0.129,
+      -0.526,
+      0.267
+     ]
+    },
+    "both_rooms_pp": [
+     -0.104,
+     -0.38,
+     0.173
+    ]
+   },
+   "at_least_three_in_riichi": {
+    "throne_room": {
+     "counterpart_discarded_by_another_player": {
+      "deal_ins": 569,
+      "comparisons": 9073,
+      "matched_rate_percent": 6.3975
+     },
+     "counterpart_discarded_by_the_player_concerned": {
+      "deal_ins": 309,
+      "comparisons": 5126,
+      "matched_rate_percent": 6.0048
+     },
+     "difference_pp": [
+      0.393,
+      -0.703,
+      1.489
+     ]
+    },
+    "jade_room": {
+     "counterpart_discarded_by_another_player": {
+      "deal_ins": 525,
+      "comparisons": 8720,
+      "matched_rate_percent": 6.1389
+     },
+     "counterpart_discarded_by_the_player_concerned": {
+      "deal_ins": 313,
+      "comparisons": 4787,
+      "matched_rate_percent": 6.4961
+     },
+     "difference_pp": [
+      -0.357,
+      -1.552,
+      0.837
+     ]
+    },
+    "both_rooms_pp": [
+     0.05,
+     -0.758,
+     0.858
+    ]
+   },
+   "comparisons": 243392,
+   "different_discards": 237095,
+   "unit": "one discard and one opponent in riichi; a discard facing two of them is compared twice"
+  }
+ },
+ "pxr_calibration": {
+  "what": "log-odds of the stated probability: new = intercept + slope * old; fitted beforehand on other human games",
+  "intercept": -0.7742830665273389,
+  "slope": 0.5687617223560771,
+  "fitted_on": "1,510 positions with a player in riichi from 350 other games of the Throne Room"
+ },
+ "miai_suit_swap_contradictions": {
+  "count": 67,
+  "n": 5000,
+  "rate99": [
+   0.0134,
+   0.0092,
+   0.0176
+  ]
+ },
+ "mortal_margins": {
+  "what": "interchange of two suits; margins of Mortal. Displayed margin: difference between the two highest probabilities in the original position after a softmax of the action values with temperature 0.1, the default of mjai-reviewer. The last block compares by rank: as many positions with the smallest differences between the two highest action values as there are positions in which the margin of Miai is below ten points.",
+  "human_games_both_sets": {
+   "positions": 10000,
+   "switches": 372,
+   "switches_by_displayed_margin": [
+    {
+     "margin_points": [
+      0,
+      1
+     ],
+     "positions": 10,
+     "switched": 3,
+     "share_percent": 30.0
+    },
+    {
+     "margin_points": [
+      1,
+      5
+     ],
+     "positions": 48,
+     "switched": 25,
+     "share_percent": 52.1
+    },
+    {
+     "margin_points": [
+      5,
+      10
+     ],
+     "positions": 47,
+     "switched": 29,
+     "share_percent": 61.7
+    },
+    {
+     "margin_points": [
+      10,
+      25
+     ],
+     "positions": 165,
+     "switched": 73,
+     "share_percent": 44.2
+    },
+    {
+     "margin_points": [
+      25,
+      50
+     ],
+     "positions": 303,
+     "switched": 89,
+     "share_percent": 29.4
+    },
+    {
+     "margin_points": [
+      50,
+      90
+     ],
+     "positions": 807,
+     "switched": 111,
+     "share_percent": 13.8
+    },
+    {
+     "margin_points": [
+      90,
+      100
+     ],
+     "positions": 8620,
+     "switched": 42,
+     "share_percent": 0.5
+    }
+   ],
+   "contradictions_by_temperature": {
+    "0.05": 319,
+    "0.1": 267,
+    "0.2": 195,
+    "0.5": 68,
+    "1.0": 12
+   },
+   "same_number_of_positions_with_the_smallest_margins": {
+    "positions": 1247,
+    "mortal_switched": 317,
+    "mortal_margin_above_it_in_both_versions": 9,
+    "miai_margin_of_at_least_10_points_in_both_versions": 137
+   }
+  },
+  "public_games": {
+   "positions": 5000,
+   "switches": 173,
+   "switches_by_displayed_margin": [
+    {
+     "margin_points": [
+      0,
+      1
+     ],
+     "positions": 3,
+     "switched": 1,
+     "share_percent": 33.3
+    },
+    {
+     "margin_points": [
+      1,
+      5
+     ],
+     "positions": 24,
+     "switched": 15,
+     "share_percent": 62.5
+    },
+    {
+     "margin_points": [
+      5,
+      10
+     ],
+     "positions": 24,
+     "switched": 11,
+     "share_percent": 45.8
+    },
+    {
+     "margin_points": [
+      10,
+      25
+     ],
+     "positions": 83,
+     "switched": 39,
+     "share_percent": 47.0
+    },
+    {
+     "margin_points": [
+      25,
+      50
+     ],
+     "positions": 135,
+     "switched": 50,
+     "share_percent": 37.0
+    },
+    {
+     "margin_points": [
+      50,
+      90
+     ],
+     "positions": 378,
+     "switched": 37,
+     "share_percent": 9.8
+    },
+    {
+     "margin_points": [
+      90,
+      100
+     ],
+     "positions": 4353,
+     "switched": 20,
+     "share_percent": 0.5
+    }
+   ],
+   "contradictions_by_temperature": {
+    "0.05": 149,
+    "0.1": 132,
+    "0.2": 90,
+    "0.5": 31,
+    "1.0": 5
+   },
+   "same_number_of_positions_with_the_smallest_margins": {
+    "positions": 588,
+    "mortal_switched": 150,
+    "mortal_margin_above_it_in_both_versions": 3,
+    "miai_margin_of_at_least_10_points_in_both_versions": 67
+   }
+  }
+ }
+}

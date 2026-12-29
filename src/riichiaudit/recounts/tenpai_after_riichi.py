@@ -3,10 +3,14 @@
     python -m riichiaudit.recounts.tenpai_after_riichi --base DIR
 
 The numbers behind Section 5.6 and Table D7 of the tile-reading paper.  Players without riichi, by the class of the tile
-they have just thrown (safe against every riichi player, honour, suji, without suji by number, dora), by whether it was
-their own 1st-6th, 7th-9th, 10th-12th or a later discard, and by whether it came from the hand or was the drawn tile.
-The 99% half-widths treat part files (which hold whole games) as units.  The same program counts, for players with three
-or more sets of triplets or quads and no chi, how often a tenpai wait includes a two-sided or a sequence wait.
+they have just discarded (safe against every riichi player, honour, suji, without suji by number, dora), by whether it
+was their own 1st-6th, 7th-9th, 10th-12th or a later discard, and by whether it came from the hand or was the drawn
+tile.  A player counts as "without riichi" until the riichi has been accepted, so that the tile with which a riichi is
+declared is included.  With several players in riichi, suji refers to the one with the lowest seat number.  The 99%
+half-widths treat part files (which hold whole games) as units.
+
+The same program counts, for players with three or more open triplets or quads (concealed quads are not counted) and no
+chi, how often a tenpai wait includes a two-sided or a sequence wait.
 
 Reads ``seat_history`` and ``riichi_samples`` of the layout described in ``recounts/README.md``; only test games.
 """
@@ -14,7 +18,6 @@ Reads ``seat_history`` and ``riichi_samples`` of the layout described in ``recou
 from __future__ import annotations
 
 import time
-from concurrent.futures import ProcessPoolExecutor
 from functools import lru_cache, partial
 
 import pyarrow.parquet as pq
@@ -82,7 +85,10 @@ def part(base, piece):
     rows = pq.read_table(C.part_file(base, "seat_history", piece), columns=cols,
                          filters=[("split", "=", "test")]).to_pylist()
     riichi = pq.read_table(C.part_file(base, "riichi_samples", piece),
-                           columns=["game_id", "kyoku_idx", "dora_markers"], filters=[("split", "=", "test")]).to_pylist()
+                           columns=["game_id", "kyoku_idx", "dora_markers"],
+                           filters=[("split", "=", "test")]).to_pylist()
+    if not rows:
+        return None
     dora = {(x["game_id"], x["kyoku_idx"]): C.dora_of(int(KIND[x["dora_markers"][0]])) for x in riichi}
     room = rows[0]["source"]
     games = {}
@@ -134,22 +140,18 @@ def part(base, piece):
     return room, after_riichi, melded
 
 
-def pick(n_parts: int, per_room: int) -> list[int]:
-    """``per_room`` part files of each half, evenly stepped."""
-    numbers = list(range(n_parts))
-    half = n_parts // 2
-    first = numbers[:half][::max(1, half // per_room)][:per_room]
-    second = numbers[half:][::max(1, (n_parts - half) // per_room)][:per_room]
-    return first + second
+def evenly_stepped(n: int, k: int) -> list[int]:
+    """The choice behind the stored results: k part files of each half, from the first one on."""
+    return [p for half in C.halves(n) for p in half[::max(1, len(half) // k)][:k]]
 
 
 def main(argv=None):
     args = C.arguments(__doc__, parts=100, procs=5, argv=argv)
     start = time.time()
-    chosen = pick(C.number_of_parts(args.base), args.parts)
+    chosen = C.chosen_parts(args, choose=evenly_stepped)
     total, melded, units = {}, {}, {}
-    with ProcessPoolExecutor(args.procs) as pool:
-        for room, after, meld in pool.map(partial(part, args.base), chosen):
+    with C.workers(args.procs) as pool:
+        for room, after, meld in C.not_empty(pool.map(partial(part, args.base), chosen)):
             room = C.room_name(room)
             for key, v in after.items():
                 z = total.setdefault(room, {}).setdefault(key, [0, 0])
@@ -162,20 +164,21 @@ def main(argv=None):
                 z[i] += meld[i]
 
     def half_width(room, key):
-        """99% half-width from the part files as units."""
+        """99% half-width from the part files of the room as units; None for a single one."""
         n, y = total[room][key]
         rate = y / n
-        m = len(chosen) // 2
-        v = units[room, key]
-        return 100 * 2.5758 * (m / (m - 1) * sum((b - rate * a) ** 2 for a, b in v)) ** .5 / n
+        m = melded[room][3]
+        if m < 2:
+            return None
+        return round(100 * 2.5758 * (m / (m - 1) * sum((b - rate * a) ** 2 for a, b in units[room, key])) ** .5 / n, 2)
 
     report = {}
-    for room in total:
+    for room in sorted(total):
         n, two, seq = melded[room][:3]
         d = report[room] = {"parts": melded[room][3],
                             "three_or_more_triplets_no_chi": {"tenpai_discards": n,
-                                                              "with_two_sided_percent": round(100 * two / n, 1),
-                                                              "with_sequence_wait_percent": round(100 * seq / n, 1)},
+                                                              "with_two_sided_percent": C.percent(two, n, 1),
+                                                              "with_sequence_wait_percent": C.percent(seq, n, 1)},
                             "tenpai_percent_after_riichi": {}}
         for c in CLASSES:
             table = d["tenpai_percent_after_riichi"][c] = {}
@@ -185,9 +188,9 @@ def main(argv=None):
                     key = (c, b, manner)
                     if key in total[room]:
                         count, ready = total[room][key]
-                        table[b][manner] = [round(100 * ready / count, 1), count, round(half_width(room, key), 2)]
-    report["run"] = {"parts_per_room": args.parts, "seconds": round(time.time() - start)}
-    C.write(args.out, "tenpai_after_riichi", report, full=args.parts >= 100)
+                        table[b][manner] = [C.percent(ready, count, 1), count, half_width(room, key)]
+    report["run"] = {"part_files": len(chosen), "seconds": round(time.time() - start)}
+    C.write(args.out, "tenpai_after_riichi", report, full=C.full_run(args))
 
 
 if __name__ == "__main__":

@@ -43,7 +43,8 @@ def main(argv=None):
             if not (weights["index"][at] == index).all():
                 raise ValueError("moments without a weight")
             facing[f"{kind}, {room.capitalize()}"] = {"games": n, "sampled_moments": len(index),
-                                                     "per_player_per_game": round(float(weights["w"][at].sum() / n / 2), 2)}
+                                                     "per_player_per_game": round(float(weights["w"][at].sum() / n / 2),
+                                                                                  2)}
     role = games["role"]
     rows = json.loads(args.wall.read_text(encoding="utf-8"))["wall_clues_turn9"]
     n = {s: sum(x["n_rows"] for x in rows if x["split"] == s) for s in ("disc", "test")}

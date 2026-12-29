@@ -15,7 +15,6 @@ text file with game ids to leave out, one per line.
 from __future__ import annotations
 
 import hashlib
-from concurrent.futures import ProcessPoolExecutor
 from functools import partial
 from pathlib import Path
 
@@ -77,14 +76,11 @@ def percent(cell: np.ndarray) -> list:
 
 
 def main(argv=None):
-    args = C.arguments(__doc__, parts=0, argv=argv,
-                       extra=[C.EXCLUDE])
+    args = C.arguments(__doc__, parts=0, argv=argv, extra=[C.EXCLUDE])
     exclude = C.excluded(args)
     total: dict[str, np.ndarray] = {}
-    paths = sorted((args.base / "seat_history").glob("*.parquet"))
-    if args.parts:                                                   # a trial run on part of the files
-        paths = [paths[i] for half in C.halves(len(paths)) for i in C.spread(half, args.parts)]
-    with ProcessPoolExecutor(args.procs) as pool:
+    paths = [C.part_file(args.base, "seat_history", piece) for piece in C.chosen_parts(args)]
+    with C.workers(args.procs) as pool:
         for part in pool.map(partial(one, exclude=exclude), paths, chunksize=8):
             for source, counts in part.items():
                 total[source] = total.get(source, 0) + counts
@@ -97,7 +93,7 @@ def main(argv=None):
                     for k, b in enumerate(BANDS)}
                 for j, m in enumerate(MELDS)}
             for i, r in enumerate(RIICHI[:2])}
-    C.write(args.out, "tsumogiri_run", report, full=not args.parts)
+    C.write(args.out, "tsumogiri_run", report, full=C.full_run(args))
 
 
 if __name__ == "__main__":

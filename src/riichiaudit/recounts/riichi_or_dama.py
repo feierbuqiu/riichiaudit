@@ -12,7 +12,7 @@ and policy: ``pid`` "...:seat", ``arm`` "A" riichi or "C" dama, ``dadj`` points 
 ``rc`` riichi declared, ``win`` winning seats, ``end``, ``los``), next to ``points_{train,test}_run.csv`` (one row
 per position: ``pid``, ``game_id``, ``own_gen``, ``cell_gen``, ``self_is_dealer``, ``tkcls`` wait class 1-3,
 ``dtier`` value step 1-9, ``turnA`` turn step 1-3) and ``a2/pool_gen_counts_{disc,test}.csv`` (``cell_gen``,
-``n_pool``).
+``n_pool``).  A position has one record per policy; a second one is refused, because it would replace the first.
 """
 
 from __future__ import annotations
@@ -74,6 +74,8 @@ def main(argv=None):
                      if not f.endswith(".points.jsonl")]
             for part in pool.imap_unordered(read, files):
                 for pid, arm, delta, riichi, win, deal, end in part:
+                    if arm in sim[pid]:
+                        raise ValueError(f"position {pid} has more than one record of policy {arm} in {folder}/")
                     sim[pid][arm] = (delta, riichi, win, deal)
                     ends.add(end)
             with open(args.sims / points, encoding="utf-8") as f:

@@ -1,13 +1,16 @@
-"""Shared pieces of the recounts: tile codes, the base tables, a tenpai test and the safety classes.
+"""Shared pieces of the recounts: tile codes, the record tables, a tenpai test and the safety classes.
 
-Nothing here comes from the rest of the package: the recounts are meant to be independent second counts.
+Nothing here comes from the rest of the package: the recounts are meant to be independent second counts.  Only
+``tables``, which makes the record tables from game logs, uses the replay in ``riichiaudit.logs``.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+from concurrent.futures import ProcessPoolExecutor
 from functools import lru_cache
+from multiprocessing import get_context
 from pathlib import Path
 
 import numpy as np
@@ -24,17 +27,24 @@ def room_name(source: str) -> str:
     return ROOMS.get(source, source)
 
 
-def arguments(doc: str, parts: int, procs: int = 8, argv=None, extra=()) -> argparse.Namespace:
+def arguments(doc: str, parts: int, procs: int = 8, argv=None, extra=(), per: str = "each half") -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=doc, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--base", type=Path, required=True,
                         help="folder with seat_history/, riichi_samples/, open_samples/ and kyoku_summary.parquet")
-    parser.add_argument("--parts", type=int, default=parts,
-                        help=f"part files used from each half of the files (default {parts}; fewer is a trial run)")
+    default = f"default {parts}; fewer is a trial run; 0: all" if parts else "default 0: all; otherwise a trial run"
+    parser.add_argument("--parts", type=int, default=parts, help=f"part files used from {per} ({default})")
+    parser.set_defaults(usual_parts=parts)
     parser.add_argument("--procs", type=int, default=procs)
     parser.add_argument("--out", type=Path, default=Path("."), help="folder for the result file")
     for flags, options in extra:
         parser.add_argument(*flags, **options)
     return parser.parse_args(argv)
+
+
+def workers(procs: int) -> ProcessPoolExecutor:
+    """Fresh processes on every system.  The copies that Linux makes by default lack the threads of Arrow and could wait
+    for them forever."""
+    return ProcessPoolExecutor(procs, mp_context=get_context("spawn"))
 
 
 def part_file(base: Path, table: str, piece: int) -> Path:
@@ -76,8 +86,32 @@ def halves(n: int) -> list[range]:
 
 
 def spread(part_range: range, k: int) -> list[int]:
-    """k part numbers spread evenly over a range, leaving out both ends."""
-    return [part_range[int(i)] for i in np.linspace(0, len(part_range) - 1, k + 2)[1:-1]]
+    """k part numbers spread evenly over a range, leaving out both ends; all of them if there are no more than k."""
+    if k >= len(part_range):
+        return list(part_range)
+    return sorted({part_range[int(i)] for i in np.linspace(0, len(part_range) - 1, k + 2)[1:-1]})
+
+
+def chosen_parts(args: argparse.Namespace, table: str = "seat_history", choose=None) -> list[int]:
+    """``--parts`` part files of each half, or all of them for 0.  No file is used twice, however few there are.
+    ``choose(n, k)`` picks the files of the stored results in another way than ``spread``; where it does not find enough
+    of them, because the collection is too small, ``spread`` is used."""
+    n = number_of_parts(args.base, table)
+    if not n:
+        raise SystemExit(f"no part files in {args.base / table}")
+    k = args.parts or n
+    chosen = [p for half in halves(n) for p in spread(half, k)]
+    if choose is not None and 2 * k < n:
+        others = sorted(set(choose(n, k)))
+        if len(others) == 2 * k and 0 <= others[0] and others[-1] < n:
+            chosen = others
+    print(f"{len(chosen)} of {n} part files")
+    return chosen
+
+
+def full_run(args: argparse.Namespace) -> bool:
+    """At least as many part files as for the stored results, or all of them."""
+    return not args.parts or 0 < args.usual_parts <= args.parts
 
 
 def opening_dora(base: Path, piece: int) -> dict:
@@ -98,12 +132,22 @@ def dora_of(k: int) -> int:
     return 31 + (k - 31 + 1) % 3
 
 
+def percent(count, total, digits: int = 2) -> float | None:
+    """100 count / total; None without any case."""
+    return round(100 * count / total, digits) if total else None
+
+
+def not_empty(results):
+    """The results of the part files without those that hold no row of the table asked for."""
+    return (result for result in results if result is not None)
+
+
 def write(out: Path, name: str, report: dict, full: bool) -> None:
-    """Full runs write name.json, trial runs name_trial.json."""
+    """Full runs write name.json, trial runs name_trial.json.  What too few cases leave undefined is null there."""
+    text = json.dumps(report, indent=1, allow_nan=False)
     out.mkdir(parents=True, exist_ok=True)
-    path = out / (name + ("" if full else "_trial") + ".json")
-    path.write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8", newline="\n")
-    print(json.dumps(report, indent=1))
+    (out / (name + ("" if full else "_trial") + ".json")).write_text(text + "\n", encoding="utf-8", newline="\n")
+    print(text)
 
 
 # ---------- a tenpai test written for the recounts: groups and one pair ----------

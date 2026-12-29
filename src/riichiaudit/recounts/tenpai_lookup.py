@@ -25,7 +25,7 @@ KEY = "disc_cls, tsumogiri, cum_push, called_post_r, n_open_melds, turn_bin"
 
 def room_result(con, fields: str, source: str) -> dict:
     con.execute(f"create or replace table t as select split, {KEY}, y_stance s, y_tenpai y, count(*) n "
-                f"from read_parquet('{fields}') where source = ? group by all", [source])
+                "from read_parquet(?) where source = ? group by all", [fields, source])
     n = con.execute("select sum(n) from t where split='test'").fetchone()[0]
     stance = dict(con.execute("select s, sum(n) from t where split='test' group by s").fetchall())
     # a safe tile can only be weaving, that is mawashi (1), or folding (2); another tile only pushing (0) or 3
@@ -52,7 +52,8 @@ def room_result(con, fields: str, source: str) -> dict:
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--fields", required=True, help="parquet files (a glob) with one row per discard after a riichi")
+    parser.add_argument("--fields", required=True,
+                        help="parquet files (a glob) with one row per discard after a riichi")
     parser.add_argument("--rooms", nargs="+", default=list(C.ROOMS), help="values of the source column")
     parser.add_argument("--out", type=Path, default=Path("."))
     args = parser.parse_args(argv)

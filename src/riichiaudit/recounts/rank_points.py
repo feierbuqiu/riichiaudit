@@ -4,8 +4,8 @@
 
 The placement bonus and penalty plus the score term (final score minus 25,000, divided by 1,000), with the average
 final scores of first and fourth place taken from real games.  ``games.parquet`` has the columns ``source`` (room),
-``final_scores`` and ``final_ranks`` (lists of four) and, optionally, ``settled``: false for a record whose final scores do
-not include the payments of the last hand. Such games are left out.
+``final_scores`` and ``final_ranks`` (lists of four) and, optionally, ``settled``: false for a record whose final scores
+do not include the payments of the last hand.  Such games are left out.
 """
 
 from __future__ import annotations

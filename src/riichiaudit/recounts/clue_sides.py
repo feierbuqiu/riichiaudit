@@ -2,10 +2,10 @@
 
     python -m riichiaudit.recounts.clue_sides
 
-Reads ``recounts/results/clue_multipliers.json``, the multipliers of the clues fitted together (33 behind a riichi, 32
-for open hands; for two-sided and gukei waits, with 99% intervals, in both rooms), and counts the clues that are clear
-in both rooms (interval without 1 and a change of at least 5%): how many move only two-sided waits, only gukei waits, or
-both, in the same or in opposite directions.
+Reads ``recounts/results/clue_multipliers.json``, the multipliers of the clues fitted together (33 behind a riichi; 31
+for open hands, with one empty column; for two-sided and gukei waits, with 99% intervals, in both rooms), and counts the
+clues that are clear in both rooms (interval without 1 and a change of at least 5%): how many move only two-sided waits,
+only gukei waits, or both, in the same or in opposite directions.
 """
 
 from __future__ import annotations

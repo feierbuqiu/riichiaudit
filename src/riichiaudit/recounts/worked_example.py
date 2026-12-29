@@ -69,7 +69,8 @@ def read(path: Path = EXAMPLE) -> tuple[list[str], dict[str, dict]]:
     for k, copies in sorted(hand_after(data["events"], me).items()):
         if copies > 0 and not safe[k]:
             on = sum(k in pair for pair in live)
-            out[names[k]] = {"suji": on, "rule": rule(k, on, len(live), int(visible[k])), "share": 100 * float(share[k])}
+            out[names[k]] = {"suji": on, "rule": rule(k, on, len(live), int(visible[k])),
+                             "share": 100 * float(share[k])}
     return [f"{names[a]}-{names[b]}" for a, b in live], out
 
 

@@ -12,7 +12,6 @@ discarded by the player, and the number of discards so far.
 from __future__ import annotations
 
 import time
-from concurrent.futures import ProcessPoolExecutor
 from functools import partial
 
 import numpy as np
@@ -30,6 +29,8 @@ def part(base, piece):
                       columns=["source", "seat", "river_len", "river_tile", "river_flag", "public_seen_n34",
                                "hand13_n34", "melds_n"],
                       filters=[("split", "=", "test")]).to_pydict()
+    if not t["source"]:
+        return None
     room = t["source"][0]
     out = {}
     for seat, length, rivers, flags, seen, hand, melds in zip(t["seat"], t["river_len"], t["river_tile"],
@@ -95,6 +96,8 @@ def ratio(table, name, clue, near=False):
             s_sum += b * n1 / total
             variance += ((a + b) * n1 * n0 - a * b * total) / total ** 2
             events += a
+    if not r_sum or not s_sum:
+        return [None, None, None, events]
     r = r_sum / s_sum
     q = (variance / (r_sum * s_sum)) ** .5
     return [round(r, 3), round(float(r * np.exp(-2.576 * q)), 3), round(float(r * np.exp(2.576 * q)), 3), events]
@@ -110,10 +113,10 @@ def ratios(table, near):
 def main(argv=None):
     args = C.arguments(__doc__, parts=60, argv=argv)
     start = time.time()
-    picks = [p for half in C.halves(C.number_of_parts(args.base)) for p in C.spread(half, args.parts)]
+    picks = C.chosen_parts(args)
     total = {}
-    with ProcessPoolExecutor(args.procs) as pool:
-        for room, out in pool.map(partial(part, args.base), picks):
+    with C.workers(args.procs) as pool:
+        for room, out in C.not_empty(pool.map(partial(part, args.base), picks)):
             for k, v in out.items():
                 c = total.setdefault(C.room_name(room), {}).setdefault(k, [0, 0])
                 c[0] += v[0]
@@ -121,8 +124,8 @@ def main(argv=None):
     report = {room: ratios(x, False) for room, x in sorted(total.items())}
     for room, x in sorted(total.items()):
         report[room]["compared_with_patterns_without_any_neighbour_discarded"] = ratios(x, True)
-    report["run"] = {"parts_per_half": args.parts, "seconds": round(time.time() - start)}
-    C.write(args.out, "block_ratios", report, full=args.parts >= 60)
+    report["run"] = {"part_files": len(picks), "seconds": round(time.time() - start)}
+    C.write(args.out, "block_ratios", report, full=C.full_run(args))
 
 
 if __name__ == "__main__":

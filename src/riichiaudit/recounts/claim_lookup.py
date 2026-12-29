@@ -22,9 +22,11 @@ from riichiaudit.recounts import common as C
 KEY = "call_kind, n_open_melds, turn_bin, tile_type, is_dora, flush_rel, tanyao_clue, toitoi_clue, pub_seen"
 
 
-def room_result(con, fields: str, source: str, label: str) -> dict:
-    con.execute(f"create or replace table t as select split, {KEY}, {label} y, count(*) n "
-                f"from read_parquet('{fields}') where source = ? group by all", [source])
+def room_result(con, fields: str, source: str) -> dict:
+    con.execute(f"create or replace table t as select split, {KEY}, y_called y, count(*) n "
+                "from read_parquet(?) where source = ? group by all", [fields, source])
+    if con.execute("select count(*) from t where y is null or y not in (0, 1)").fetchone()[0]:
+        raise ValueError("y_called must be 0 or 1 in every row")
     cells = con.execute(f"""
         with a as (select {KEY}, sum(n*y) h, sum(n) m from t where split='disc' group by {KEY}),
              g as (select sum(n*y)*1.0/sum(n) p from t where split='disc')
@@ -39,7 +41,7 @@ def room_result(con, fields: str, source: str, label: str) -> dict:
     negatives = m - h
     below = np.cumsum(negatives) - negatives
     auc = (h * (below + negatives / 2)).sum() / (h.sum() * negatives.sum())
-    return {"label": label, "test_half_chances": int(m.sum()), "claimed_percent": round(100 * float(base), 2),
+    return {"label": "y_called", "test_half_chances": int(m.sum()), "claimed_percent": round(100 * float(base), 2),
             "table_auc": round(float(auc), 4), "uncertainty_removed_percent": round(100 * float(1 - loss / loss0), 1)}
 
 
@@ -53,12 +55,9 @@ def main(argv=None):
 
     con = duckdb.connect()
     con.execute("set threads=4")
-    fields = Path(args.fields).as_posix()
-    columns = [x[0] for x in con.execute(f"describe select * from read_parquet('{fields}')").fetchall()]
-    label = next(c for c in columns if c.startswith("y"))
     report = {}
     for source in args.rooms:
-        report[C.room_name(source)] = room_result(con, fields, source, label)
+        report[C.room_name(source)] = room_result(con, Path(args.fields).as_posix(), source)
         print(C.room_name(source), report[C.room_name(source)])
     C.write(args.out, "claim_lookup", report, full=True)
 

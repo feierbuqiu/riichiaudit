@@ -12,7 +12,6 @@
 from __future__ import annotations
 
 import time
-from concurrent.futures import ProcessPoolExecutor
 from functools import partial
 
 import numpy as np
@@ -33,6 +32,8 @@ def open_part(base, piece, exclude=frozenset()):
                     ["source", "seat", "seat_wind", "round_wind", "river_len", "river_tile", "melds",
                      "public_seen_n34", "yaku_ron_mask", "furiten"], exclude)
     n = t.num_rows
+    if not n:
+        return None
     room = t["source"][0].as_py()
     a = np.arange(n)
     seat = t["seat"].to_numpy().astype(np.int64)
@@ -108,6 +109,8 @@ def seat_part(base, piece, exclude=frozenset()):
     riichi = C.test_rows(base, "riichi_samples", piece,
                          ["kyoku_idx", "seat", "is_first_riichi", "accept_event_idx", "river_len", "river_tile",
                           "public_seen_n34", "wait_mask", "furiten"], exclude).to_pylist()
+    if not rows:
+        return None
     marker = C.opening_dora(base, piece)
     room = rows[0]["source"]
     games = {}
@@ -124,7 +127,8 @@ def seat_part(base, piece, exclude=frozenset()):
         safe = {int(KIND[x["river_tile"][x["seat"] * 32 + c]]) for c in range(x["river_len"][x["seat"]])}
         seen = list(x["public_seen_n34"])
         furiten = bool(x["furiten"])
-        flow = sorted((e, s, i) for s in range(4) for i, e in enumerate(g[s]["d_event_idx"]) if e > x["accept_event_idx"])
+        flow = sorted((e, s, i) for s in range(4) for i,
+                      e in enumerate(g[s]["d_event_idx"]) if e > x["accept_event_idx"])
         k = 0
         for q, (e, s, i) in enumerate(flow):
             b = int(KIND[g[s]["d_tile"][i]])
@@ -181,17 +185,17 @@ def main(argv=None):
     args = C.arguments(__doc__, parts=40, argv=argv, extra=[C.EXCLUDE])
     exclude = C.excluded(args)
     start = time.time()
-    picks = [p for half in C.halves(C.number_of_parts(args.base)) for p in C.spread(half, args.parts)]
+    picks = C.chosen_parts(args)
     opened, riichi, steps = {}, {}, {}
-    with ProcessPoolExecutor(args.procs) as pool:
+    with C.workers(args.procs) as pool:
         a = pool.map(partial(open_part, args.base, exclude=exclude), picks)
         b = pool.map(partial(seat_part, args.base, exclude=exclude), picks)
-        for room, out in a:
+        for room, out in C.not_empty(a):
             for k, v in out.items():
                 q = opened.setdefault((C.room_name(room), k), [0, 0])
                 q[0] += v[0]
                 q[1] += v[1]
-        for room, left, step in b:
+        for room, left, step in C.not_empty(b):
             room = C.room_name(room)
             for k, v in left.items():
                 q = riichi.setdefault((room, k), [0, 0])
@@ -202,12 +206,12 @@ def main(argv=None):
                 q[0] += v[0]
                 q[1] += v[1]
     report = {}
-    for room in sorted({k[0] for k in opened}):
+    for room in sorted({k[0] for k in (*opened, *riichi, *steps)}):
         x = report[room] = {}
         x["open_hands_deal_in_rate_of_unsafe_tiles [tiles, deal-in %]"] = {
-            k: [v[0], round(100 * v[1] / max(1, v[0]), 3)] for (r, k), v in opened.items() if r == room}
+            k: [v[0], C.percent(v[1], v[0], 3)] for (r, k), v in opened.items() if r == room}
         x["after_riichi_deal_in_rate_by_new_kinds_passed [tiles, deal-in %]"] = {
-            str(k): [v[0], round(100 * v[1] / v[0], 3)] for (r, k), v in sorted(riichi.items()) if r == room}
+            str(k): [v[0], C.percent(v[1], v[0], 3)] for (r, k), v in sorted(riichi.items()) if r == room}
         survival = {}
         for name in sorted({k[1] for k in steps if k[0] == room}):
             alive = 1.
@@ -216,8 +220,8 @@ def main(argv=None):
                 alive *= 1 - v[1] / v[0]
             survival[name] = [steps[(room, name, 1)][0], round(100 * (1 - alive), 2)]
         x["no_riichi_discarded_within_five_turns [tiles, adjusted %]"] = survival
-    report["run"] = {"parts_per_half": args.parts, "seconds": round(time.time() - start)}
-    C.write(args.out, "supplement", report, full=args.parts >= 40)
+    report["run"] = {"part_files": len(picks), "seconds": round(time.time() - start)}
+    C.write(args.out, "supplement", report, full=C.full_run(args))
 
 
 if __name__ == "__main__":

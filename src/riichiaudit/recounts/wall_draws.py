@@ -5,8 +5,8 @@
 Before each draw, the tiles that nobody has seen yet follow from the four starting hands, the first dora indicator and
 the draws so far. The program calculates which share of them would bring the drawing player closer to tenpai and
 compares it with the draws that did so: before any claim in the hand; in a player's first draw after the latest claim,
-separately for a claim of their own and one of another player; in the later draws; and by whether the first discard was a
-terminal or honour.
+separately for a claim of their own and one of another player; in the later draws; and by whether the first discard was
+a terminal or honour.
 
 Only draws by players at least one step from tenpai are counted; a win by self-draw is not followed by a discard and is
 therefore missing from the table. The drawing player must have discarded before, because in games before 25 May 2023 the
@@ -20,7 +20,6 @@ in the file given with --exclude are left out.
 
 from __future__ import annotations
 
-from concurrent.futures import ProcessPoolExecutor
 from functools import lru_cache
 
 import numpy as np
@@ -28,8 +27,8 @@ import pyarrow.parquet as pq
 
 from riichiaudit.recounts import common as C
 
-COLUMNS = ["game_id", "source", "kyoku_idx", "seat", "deal_hand_n34", "d_event_idx", "d_tile", "d_pre_kind", "d_in_tile",
-           "d_in_event_idx", "d_hand_n34", "d_shanten", "m_event_idx", "m_kind", "m_tiles"]
+COLUMNS = ["game_id", "source", "kyoku_idx", "seat", "deal_hand_n34", "d_event_idx", "d_tile", "d_pre_kind",
+           "d_in_tile", "d_in_event_idx", "d_hand_n34", "d_shanten", "m_event_idx", "m_kind", "m_tiles"]
 GROUPS = ("before any claim", "first draw after an own claim", "first draw after a claim by another player",
           "later draws after a claim", "first discard a terminal or honour", "first discard a 2 to 8")
 ORPHANS = (0, 8, 9, 17, 18, 26, *range(27, 34))
@@ -194,26 +193,32 @@ def one(job):
 
 
 def main(argv=None):
-    args = C.arguments(__doc__, parts=28, argv=argv, extra=[C.EXCLUDE])
+    args = C.arguments(__doc__, parts=28, argv=argv, extra=[C.EXCLUDE], per="the whole collection")
     exclude = C.excluded(args)
     n = C.number_of_parts(args.base)
-    chosen = sorted({int(i) for i in np.linspace(min(3, n - 1), max(n - 4, 0), args.parts)})
+    if not n:
+        raise SystemExit(f"no part files in {args.base / 'seat_history'}")
+    chosen = range(n)
+    if 0 < args.parts < n:
+        chosen = sorted({int(i) for i in np.linspace(min(3, n - 1), max(n - 4, 0), args.parts)})
+    print(f"{len(chosen)} of {n} part files")
     rooms: dict[str, np.ndarray] = {}
     size = np.zeros(2, int)
-    with ProcessPoolExecutor(args.procs) as pool:
+    with C.workers(args.procs) as pool:
         for found, *counts in pool.map(one, [(args.base, piece, exclude) for piece in chosen]):
             size += counts
             for source, total in found.items():
                 rooms[source] = rooms.get(source, 0) + total
     tables = {"Both rooms": sum(rooms.values())} if len(rooms) > 1 else {}
     tables.update({C.room_name(source): rooms[source] for source in sorted(rooms)})
-    report = {name: {group: {"draws": int(t[0]), "improving": int(t[1]), "observed_percent": round(100 * t[1] / t[0], 4),
+    report = {name: {group: {"draws": int(t[0]), "improving": int(t[1]),
+                             "observed_percent": round(100 * t[1] / t[0], 4),
                              "expected_percent": round(100 * t[2] / t[0], 4),
                              "random_error_99": round(257.6 * t[3] ** 0.5 / t[0], 4)}
                      for group, t in zip(GROUPS, table) if t[0]} for name, table in tables.items()}
     draws = sum(int(t[:4, 0].sum()) for t in rooms.values())
     report = {"Sample": {"games": int(size[0]), "hands": int(size[1]), "draws": draws}, **report}
-    C.write(args.out, "wall_draws", report, full=args.parts >= 28)
+    C.write(args.out, "wall_draws", report, full=C.full_run(args))
 
 
 if __name__ == "__main__":

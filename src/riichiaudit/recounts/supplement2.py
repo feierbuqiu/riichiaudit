@@ -11,7 +11,6 @@
 from __future__ import annotations
 
 import time
-from concurrent.futures import ProcessPoolExecutor
 from functools import partial
 
 import numpy as np
@@ -28,6 +27,8 @@ def pairs(base, piece):
                       filters=[("split", "=", "test")])
     t = t.filter(t["is_first_riichi"])
     n = t.num_rows
+    if not n:
+        return None
     a = np.arange(n)
     seat = t["seat"].to_numpy().astype(int)
     rivers = np.asarray(t["river_tile"].combine_chunks().flatten()).reshape(n, 4, 32).astype(int)[a, seat]
@@ -62,6 +63,8 @@ def feed(base, piece):
             "riichi_accept_event_idx"]
     rows = pq.read_table(C.part_file(base, "seat_history", piece), columns=cols,
                          filters=[("split", "=", "test")]).to_pylist()
+    if not rows:
+        return None
     room = rows[0]["source"]
     games = {}
     out = {"looks like a flush": [0, 0], "other moments": [0, 0]}
@@ -111,24 +114,24 @@ def feed(base, piece):
 def main(argv=None):
     args = C.arguments(__doc__, parts=40, argv=argv)
     start = time.time()
-    picks = [p for half in C.halves(C.number_of_parts(args.base)) for p in C.spread(half, args.parts)]
+    picks = C.chosen_parts(args)
     both, calls = {}, {}
-    with ProcessPoolExecutor(args.procs) as pool:
-        for room, out in pool.map(partial(pairs, args.base), picks):
+    with C.workers(args.procs) as pool:
+        for room, out in C.not_empty(pool.map(partial(pairs, args.base), picks)):
             for k, v in out.items():
                 both[C.room_name(room), k] = both.get((C.room_name(room), k), 0) + np.array(v)
-        for room, out in pool.map(partial(feed, args.base), picks):
+        for room, out in C.not_empty(pool.map(partial(feed, args.base), picks)):
             for k, v in out.items():
                 calls[C.room_name(room), k] = calls.get((C.room_name(room), k), 0) + np.array(v)
     report = {}
-    for (room, k), v in both.items():
+    for (room, k), v in sorted(both.items()):
         entry = report.setdefault(room, {}).setdefault("both_tiles_waited_times_independent [pairs, ratio]", {})
-        entry[k] = [int(v[0]), round(float(v[3] / v[0] / (v[1] / v[0] * v[2] / v[0])), 3)]
-    for (room, k), v in calls.items():
+        entry[k] = [int(v[0]), round(float(v[3] / v[0] / (v[1] / v[0] * v[2] / v[0])), 3) if v[1] * v[2] else None]
+    for (room, k), v in sorted(calls.items()):
         entry = report.setdefault(room, {}).setdefault("next_player_can_claim_into_tenpai [tiles, %]", {})
-        entry[k] = [int(v[0]), round(100 * float(v[1] / v[0]), 2)]
-    report["run"] = {"parts_per_half": args.parts, "seconds": round(time.time() - start)}
-    C.write(args.out, "supplement2", report, full=args.parts >= 40)
+        entry[k] = [int(v[0]), round(100 * float(v[1] / v[0]), 2) if v[0] else None]
+    report["run"] = {"part_files": len(picks), "seconds": round(time.time() - start)}
+    C.write(args.out, "supplement2", report, full=C.full_run(args))
 
 
 if __name__ == "__main__":

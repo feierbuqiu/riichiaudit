@@ -7,18 +7,16 @@ A second method beside the paper's Poisson regression on real discards: at the m
 riichi player, closed hand), and after each discard of an open-meld player (seven or more discards, nobody in
 riichi), every number tile the player has not discarded and not all of which are visible is classed as a winning tile
 or not (hands in furiten cannot win on any tile), through a two-sided shape or through a gukei one (closed, edge,
-triplet or pair wait).  Tiles alike in
-everything else are compared cell by cell and the cells are combined by Mantel-Haenszel (99% interval after
-Greenland and Robins).  Alike means: rank (mirrored), number of suji sides already passed, two-sided shapes still
-possible, copies visible, discards so far, live suji lines on the whole table, and which of the other six clues are
-present.  A tile is waited on two-sided when the hand, without one two-sided pattern for it, is complete groups and
-one pair.
+triplet or pair wait).  Tiles alike in everything else are compared cell by cell and the cells are combined by
+Mantel-Haenszel (99% interval after Greenland and Robins).  Alike means: rank (mirrored), number of suji sides already
+passed, two-sided shapes still possible, copies visible, discards so far, live suji lines on the whole table, and
+which of the other six clues are present.  A tile is waited on two-sided when the hand, without one two-sided pattern
+for it, is complete groups and one pair.
 """
 
 from __future__ import annotations
 
 import time
-from concurrent.futures import ProcessPoolExecutor
 from functools import partial
 
 import numpy as np
@@ -49,10 +47,13 @@ def part(base, exclude, job):
     who, piece = job
     mine_col = "hand13_n34" if who == "riichi" else "hand_n34"
     cols = ["source", "seat", "river_len", "river_tile", "river_flag", "public_seen_n34", mine_col, "dora_markers"]
-    cols += ["wait_mask", "furiten", "melds_n"] if who == "riichi" else ["yaku_ron_mask", "furiten", "n_riichi_others", "n_open_melds"]
+    cols += ["wait_mask", "furiten", "melds_n"] if who == "riichi" else ["yaku_ron_mask", "furiten", "n_riichi_others",
+                                                                         "n_open_melds"]
     table = "riichi_samples" if who == "riichi" else "open_samples"
     t = C.test_rows(base, table, piece, cols, exclude)
     n = t.num_rows
+    if not n:
+        return None
     a = np.arange(n)
     room = t["source"][0].as_py()
 
@@ -129,7 +130,8 @@ def part(base, exclude, job):
             same_suit = (dora >= s * 9) & (dora < s * 9 + 9)
             clues = [at(1), at(2), at(4),
                      same_suit & (((dora_number == 2) & (number == 3)) | ((dora_number == 8) & (number == 7))),
-                     same_suit & (((dora_number == 1) & (number in (2, 3))) | ((dora_number == 9) & (number in (8, 7)))),
+                     same_suit
+                     & (((dora_number == 1) & (number in (2, 3))) | ((dora_number == 9) & (number in (8, 7)))),
                      red[:, s] & (number in (3, 7)), red[:, s] & (number in (1, 9))]
             index = np.ravel_multi_index(
                 [np.full(n, min(number, 10 - number) - 1), np.broadcast_to(passed, n), np.broadcast_to(alive, n),
@@ -150,21 +152,25 @@ def mantel_haenszel(n, events, axis):
     n0, n1, b, a = tiles[0, ok], tiles[1, ok], hits[0, ok], hits[1, ok]
     total = n0 + n1
     r_sum, s_sum = (a * n0 / total).sum(), (b * n1 / total).sum()
-    v = ((((a + b) * n1 * n0 - a * b * total) / total ** 2).sum() / (r_sum * s_sum)
-         if r_sum and s_sum else np.nan)
-    ratio = r_sum / s_sum if s_sum else np.nan
+    counts = [int(a.sum()), int(n1.sum())]
+    if not r_sum or not s_sum:
+        return [None, None, None, *counts]
+    ratio = r_sum / s_sum
+    v = (((a + b) * n1 * n0 - a * b * total) / total ** 2).sum() / (r_sum * s_sum)
     return [round(ratio, 5), round(ratio * np.exp(-2.576 * v ** .5), 5), round(ratio * np.exp(2.576 * v ** .5), 5),
-            int(a.sum()), int(n1.sum())]
+            *counts]
 
 
 def main(argv=None):
     args = C.arguments(__doc__, parts=60, argv=argv, extra=[C.EXCLUDE])
     start = time.time()
-    picks = [p for half in C.halves(C.number_of_parts(args.base)) for p in C.spread(half, args.parts)]
-    jobs = [("riichi", p) for p in picks] + [("open hand", p) for p in picks[::3]]
+    picks = C.chosen_parts(args)
+    # there are many more open hands: the stored results use every third part file for them
+    fewer = picks[::3] if args.parts == args.usual_parts and len(picks) == 2 * args.parts else picks
+    jobs = [("riichi", p) for p in picks] + [("open hand", p) for p in fewer]
     total = {}
-    with ProcessPoolExecutor(args.procs) as pool:
-        for who, room, out in pool.map(partial(part, args.base, C.excluded(args)), jobs):
+    with C.workers(args.procs) as pool:
+        for who, room, out in C.not_empty(pool.map(partial(part, args.base, C.excluded(args)), jobs)):
             z = total.setdefault((who, C.room_name(room)), [np.zeros_like(x) for x in out])
             for i, x in enumerate(out):
                 z[i] += x
@@ -176,9 +182,9 @@ def main(argv=None):
                                              "gukei": mantel_haenszel(n, gukei, 6 + i)}
                                          for i, c in enumerate(CLUES)}
             print(who, room, "tiles", int(n.sum()), "two-sided", int(two.sum()), "gukei", int(gukei.sum()))
-    report["run"] = {"parts_per_half": args.parts, "open_parts_per_half": len(picks[::3]) // 2,
+    report["run"] = {"part_files": len(picks), "part_files_for_open_hands": len(fewer),
                      "seconds": round(time.time() - start)}
-    C.write(args.out, "clue_ratios", report, full=args.parts >= 60)
+    C.write(args.out, "clue_ratios", report, full=C.full_run(args))
 
 
 if __name__ == "__main__":

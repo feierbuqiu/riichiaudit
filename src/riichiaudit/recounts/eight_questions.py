@@ -1,6 +1,11 @@
-"""Second count of the numbers of the eight reading questions that enter the paper (questions 2 to 8).
+"""Second count of the numbers of the eight dimensions of reading that enter the paper.
 
     python -m riichiaudit.recounts.eight_questions --base DIR
+
+The letters q2 to q8 are the older numbers of the questions.  In the order of the paper (Table 5): q3 dimension 1,
+tenpai status; q4 dimension 3, deal-in cost; q5 dimension 4, claim probability; q2 dimension 5, wall content; q6
+dimension 6, release probability; q7 dimension 7, push/fold stance; q8 dimension 8, updating after a safe passage.
+Dimension 2, the deal-in probability, is counted by ``block_share``.
 
 q2  at a player's ninth discard: how often an unseen 3-7 is still in the wall, by how many of its four neighbouring
     kinds the other three players have discarded (only tiles whose suit all three have discarded)
@@ -11,13 +16,16 @@ q4  average points an unsafe tile loses, by the number of dora shown in the oppo
 q5  how often a 1-shanten player claims a discard that would make them tenpai
 q6  how often a tile is discarded within five turns after someone's riichi (with and without survival adjustment)
 q7  whether the player who discards a tile after someone's riichi is tenpai
-q8  after one tile has passed a riichi: how dangerous another tile is
+q8  after one tile has passed a riichi: how dangerous another tile is (every riichi, also those in furiten)
+
+A player counts as "without riichi" until the riichi has been accepted, so that the tile with which a riichi is
+declared is included in q7.  With several players in riichi, a tile is safe if all of them have passed it, and suji
+refers to the one with the lowest seat number.  Dora are those of the first indicator.
 """
 
 from __future__ import annotations
 
 import time
-from concurrent.futures import ProcessPoolExecutor
 from functools import partial
 
 import numpy as np
@@ -34,6 +42,8 @@ def seats_part(base, piece, exclude=frozenset()):
             "riichi_accept_event_idx", "dealt_in"]
     rows = C.test_rows(base, "seat_history", piece, cols, exclude).to_pylist()
     riichi = C.test_rows(base, "riichi_samples", piece, ["kyoku_idx", "dora_markers"], exclude).to_pylist()
+    if not rows:
+        return None
     dora = {(x["game_id"], x["kyoku_idx"]): C.dora_of(int(KIND[x["dora_markers"][0]])) for x in riichi}
     room = rows[0]["source"]
     marker = C.opening_dora(base, piece)
@@ -84,7 +94,7 @@ def seats_part(base, piece, exclude=frozenset()):
             x = g[s]
             k = int(KIND[x["d_tile"][i]])
             live = [r for r in range(4) if r != s and accepted[r] is not None and accepted[r] < e]
-            # q7 and q6: after somebody else's riichi, players who have not declared themselves
+            # q7 and q6: after somebody else's riichi, players whose own riichi has not been accepted before
             if live and (accepted[s] is None or e < accepted[s]):
                 both = set.intersection(*[own[r] | passed[r] for r in live])
                 c = C.safety(k, both, own[live[0]], seen)
@@ -156,6 +166,8 @@ def riichi_part(base, piece, exclude=frozenset()):
     t = C.test_rows(base, "riichi_samples", piece,
                     ["source", "seat", "river_len", "river_tile", "public_seen_n34", "wait_mask"], exclude)
     n = t.num_rows
+    if not n:
+        return None
     room = t["source"][0].as_py()
     rivers = np.array(t["river_tile"].to_pylist(), dtype=np.int64).reshape(n, 4, 32)
     lengths = np.array(t["river_len"].to_pylist(), dtype=np.int64)
@@ -197,6 +209,8 @@ def open_part(base, piece, exclude=frozenset()):
                      "n_markers", "dora_markers", "river_len", "river_tile", "melds", "public_seen_n34",
                      "yaku_ron_mask", "furiten", "ron_pay"], exclude)
     n = t.num_rows
+    if not n:
+        return None
     room = t["source"][0].as_py()
 
     def column(name):
@@ -260,7 +274,7 @@ def merge(into, more):
 
 
 def rate(a):
-    return round(100 * a[1] / a[0], 2) if a[0] else None
+    return C.percent(a[1], a[0])
 
 
 def report_room(box):
@@ -280,34 +294,41 @@ def report_room(box):
         "q3_tenpai_rate_open_hands_by_melds_and_last_discard": {
             f"{m} melds, {how[a]}": [v[0], rate(v)] for (m, a), v in sorted(q3.items())},
         "q4_points_lost_per_unsafe_tile_by_dora_shown [tiles, points per tile, points per deal-in]": {
-            f'{"dealer" if d else "non-dealer"}, {v} dora shown': [x[0], round(x[1] / x[0], 1), round(x[1] / max(x[2], 1))]
-            for (v, d), x in sorted(q4.items(), key=lambda z: (z[0][1], z[0][0]))},
+            f'{"dealer" if d else "non-dealer"}, {v} dora shown': [x[0], round(x[1] / x[0], 1),
+                                                                   round(x[1] / max(x[2], 1))]
+            for (v, d), x in sorted(q4.items(), key=lambda z: (z[0][1], z[0][0])) if x[0]},
         "q5_claim_rate_when_the_claim_gives_tenpai": {
             f"{k}, {m} melds": [v[0], rate(v)] for (k, m), v in sorted(call.items())},
         "q6_discarded_within_five_turns_after_riichi [tiles, adjusted %, raw %]": dict(sorted(adjusted.items())),
         "q7_tenpai_of_the_player_discarding_after_riichi": {
-            f'{c}, {"drawn tile" if t else "from hand"}': [v[0], rate(v)] for (c, t), v in sorted(after_riichi.items())},
+            f'{c}, {"drawn tile" if t else "from hand"}': [v[0], rate(v)]
+            for (c, t), v in sorted(after_riichi.items())},
         "q8_after_one_tile_passes [pairs, deal-in %, deal-in % after the pass]": {
-            k: [v[0], round(100 * v[1] / v[0], 3), round(100 * v[3] / v[2], 3)] for k, v in box["r"][0].items()},
+            k: [v[0], C.percent(v[1], v[0], 3), C.percent(v[3], v[2], 3)] for k, v in box["r"][0].items()},
     }
+
+
+def away_from_the_ends(n: int, k: int) -> list[int]:
+    """The choice behind the stored results: k part files of each half, a few files away from both ends."""
+    return [int(x) for x in (*np.linspace(3, n // 2 - 5, k), *np.linspace(n // 2 + 5, n - 4, k))]
 
 
 def main(argv=None):
     args = C.arguments(__doc__, parts=40, argv=argv, extra=[C.EXCLUDE])
-    n = C.number_of_parts(args.base)
-    pick = [*np.linspace(3, n // 2 - 5, args.parts), *np.linspace(n // 2 + 5, n - 4, args.parts)]
-    pick = sorted({min(max(int(x), 0), n - 1) for x in pick})          # with few part files, each one only once
+    pick = C.chosen_parts(args, choose=away_from_the_ends)
     start = time.time()
     rooms = {}
-    with ProcessPoolExecutor(args.procs) as pool:
+    with C.workers(args.procs) as pool:
         for kind, result in pool.map(partial(work, args.base, C.excluded(args)), [(k, p) for p in pick for k in "sro"]):
+            if result is None:
+                continue
             room = rooms.setdefault(C.room_name(result[0]),
                                     {"s": [{}, {}, {}, {}, {}, {}], "r": [{}], "o": [{}, {}]})
             for d, e in zip(room[kind], result[1:]):
                 merge(d, e)
     out = {room: report_room(box) for room, box in sorted(rooms.items())}
-    out["run"] = {"parts": pick, "seconds": round(time.time() - start)}
-    C.write(args.out, "eight_questions", out, full=args.parts >= 40)
+    out["run"] = {"part_files": len(pick), "seconds": round(time.time() - start)}
+    C.write(args.out, "eight_questions", out, full=C.full_run(args))
 
 
 if __name__ == "__main__":

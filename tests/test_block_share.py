@@ -26,7 +26,8 @@ def test_scale():
 def test_rooms_have_equal_weight():
     rng = np.random.default_rng(2)
     large, small = room(rng, n=8000), room(rng, n=800)
-    expected = 100 * sum((S.bits(r["base"], r["wait"]) - S.bits(z["noisy"], r["wait"])).mean() for r, z in (large, small)) / sum(
+    expected = 100 * sum((S.bits(r["base"], r["wait"]) - S.bits(z["noisy"], r["wait"])).mean() for r,
+                         z in (large, small)) / sum(
         (S.bits(r["base"], r["wait"]) - S.bits(r["top"], r["wait"])).mean() for r, _ in (large, small))
     assert S.shares({"Jade": large, "Throne": small})["noisy"][0] == pytest.approx(expected, abs=0.06)
 

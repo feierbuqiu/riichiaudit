@@ -28,8 +28,8 @@ Files (``.npz``), one pair per room:
   are) and ``game`` (a number for each game; with it every share comes with its 99% interval).
 
 The multipliers are the published parameters (``counting_model/parameters.json``) unless ``--book`` names an
-``.npz`` file (``riichiaudit.benchmark.wait_patterns.Book``).  In the paper, "open" opponents here are those with claimed tiles
-and at least seven discards.
+``.npz`` file (``riichiaudit.benchmark.wait_patterns.Book``).  In the paper, "open" opponents here are those with
+claimed tiles and at least seven discards.
 """
 
 from __future__ import annotations

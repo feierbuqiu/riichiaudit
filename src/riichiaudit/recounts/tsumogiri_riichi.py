@@ -8,8 +8,6 @@ separately; only riichi_samples is read.
 
 from __future__ import annotations
 
-from concurrent.futures import ProcessPoolExecutor
-
 import pyarrow.parquet as pq
 
 from riichiaudit.recounts import common as C
@@ -28,15 +26,18 @@ def one(path):
 
 def main(argv=None):
     args = C.arguments(__doc__, parts=0, argv=argv)
+    paths = [C.part_file(args.base, "riichi_samples", piece) for piece in C.chosen_parts(args, "riichi_samples")]
     total = {}
-    with ProcessPoolExecutor(args.procs) as pool:
-        for d in pool.map(one, sorted((args.base / "riichi_samples").glob("*.parquet")), chunksize=16):
+    with C.workers(args.procs) as pool:
+        for d in pool.map(one, paths, chunksize=16):
             for k, v in d.items():
                 total[k] = total.get(k, 0) + v
     report = {}
     for source in sorted({k[0] for k in total}):
         for tsumogiri, name in ((True, "riichi on the drawn tile"), (False, "riichi from hand")):
             n = sum(v for k, v in total.items() if k[0] == source and k[1] == tsumogiri)
+            if not n:
+                continue
             good = sum(v for k, v in total.items() if k[0] == source and k[1] == tsumogiri and k[2])
             classes = {}
             for k, v in total.items():
@@ -46,7 +47,7 @@ def main(argv=None):
                 "count": n, "good_shape_percent": round(100 * good / n, 2),
                 "by_wait_class_percent": {c: round(100 * v / n, 1)
                                           for c, v in sorted(classes.items(), key=lambda z: -z[1])[:9]}}
-    C.write(args.out, "tsumogiri_riichi", report, full=True)
+    C.write(args.out, "tsumogiri_riichi", report, full=C.full_run(args))
 
 
 if __name__ == "__main__":

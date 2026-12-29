@@ -6,6 +6,9 @@
 The weights are those of our reading model (``weights/our_reader.safetensors``) unless ``--weights`` names another file.
 Every problem is answered twice, once for each version, and each version in its own tile names.  The answers are
 compared with the stored ones (``consistency/answers/reader_*.npz``), which were computed on a graphics card.
+
+``--out`` writes them twice: as ``reader_*.npz``, like the stored ones, and as ``suit.jsonl`` and ``riichi.jsonl``, the
+format in which ``riichiaudit.consistency.score`` takes the answers of any model.
 """
 
 from __future__ import annotations
@@ -15,7 +18,8 @@ from pathlib import Path
 
 import numpy as np
 
-from riichiaudit.consistency.score import DATA_DIR, load
+from riichiaudit.benchmark import at_least_one, refuse_published
+from riichiaudit.consistency.score import DATA_DIR, load, write_answers
 from riichiaudit.reader import view
 from riichiaudit.reader.live import WEIGHTS, Reader
 
@@ -36,13 +40,12 @@ def main(argv=None) -> int:
     parser.add_argument("--data", type=Path, default=DATA_DIR)
     parser.add_argument("--device", default="cpu")
     parser.add_argument("--batch", type=int, default=256)
-    parser.add_argument("--limit", type=int, help="answer only the first problems of each test")
+    parser.add_argument("--limit", type=at_least_one, help="answer only the first problems of each test")
     parser.add_argument("--out", type=Path, help="folder for the answer files")
     args = parser.parse_args(argv)
     if args.out and args.limit:
         parser.error("--limit answers only a part of the problems and cannot be combined with --out")
-    if args.out and args.out.resolve() == (args.data / "answers").resolve():
-        parser.error("choose another folder than that of the stored answers")
+    refuse_published(parser, args.out, DATA_DIR)
     reader = Reader(args.weights, args.device)
     for name, file in STORED.items():
         problems = load(name, args.data)[:args.limit]
@@ -55,6 +58,7 @@ def main(argv=None) -> int:
             args.out.mkdir(parents=True, exist_ok=True)
             np.savez_compressed(args.out / file, id=np.array([p["id"] for p in problems]),
                                 danger=danger.astype(np.float32))
+            write_answers(args.out / f"{name}.jsonl", problems, danger)
     return 0
 
 

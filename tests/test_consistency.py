@@ -53,7 +53,8 @@ def test_exact_interval_matches_scipy():
 
 
 def test_an_added_kan_takes_one_tile_from_the_hand():
-    start = {"type": "start_kyoku", "dora_marker": "E", "tehais": [["1m", "1m", "5mr", "9p"], ["?"] * 13, ["?"] * 13, ["?"] * 13]}
+    hidden = ["?"] * 13
+    start = {"type": "start_kyoku", "dora_marker": "E", "tehais": [["1m", "1m", "5mr", "9p"], hidden, hidden, hidden]}
     events = [start, {"type": "dahai", "actor": 1, "pai": "1m"},
               {"type": "pon", "actor": 0, "target": 1, "pai": "1m", "consumed": ["1m", "1m"]},
               {"type": "tsumo", "actor": 0, "pai": "1m"},
@@ -112,6 +113,15 @@ def test_margin_counts_red_and_ordinary_fives_as_one_choice():
     assert score.margin({"riichi": 0.7}) == pytest.approx(0.7)
 
 
+def test_thresholds_are_met_by_decimal_fractions_that_equal_them():
+    """0.35 - 0.25 and 0.15 - 0.10 fall short of 0.10 and 0.05 in binary; they count like 0.40 - 0.30 and 0.05 - 0."""
+    assert 0.35 - 0.25 < score.LEAD and 0.15 - 0.10 < score.MOVED
+    for top, second in ((0.35, 0.25), (0.40, 0.30)):
+        assert score.reaches(score.margin({"1m": top, "9m": second}), score.LEAD)
+    assert score.reaches(np.array([0.15 - 0.10, 0.05 - 0.0]), score.MOVED).all()
+    assert not score.reaches(np.array([0.049999, 0.0]), score.MOVED).any()
+
+
 def answer_lines(tmp_path, rows):
     path = tmp_path / "answers.jsonl"
     path.write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
@@ -130,6 +140,15 @@ def first_legal_moves(name, **more):
     return rows
 
 
+def test_our_answers_in_the_format_for_other_models(tmp_path):
+    """The stored answers of our model, written as JSON lines and scored like those of any other model."""
+    rows = score.load("riichi")
+    with np.load(score.DATA_DIR / "answers" / "reader_riichi_swap.npz") as z:
+        score.write_answers(tmp_path / "riichi.jsonl", rows, z["danger"])
+    text = score.score_answers(tmp_path / "riichi.jsonl", "riichi")
+    assert "five points or more: 5 of 1712" in text and "as stated: 1.06 (1.00 to 1.13)" in text
+
+
 def test_scoring_the_answers_of_another_model(tmp_path):
     """A model that always makes the same choice and states 10% for every tile changes nothing."""
     rows = first_legal_moves("riichi", danger=[[0.1] * 34] * 3)
@@ -141,13 +160,17 @@ def test_scoring_the_answers_of_another_model(tmp_path):
     (lambda rows: rows.pop(), "1 answers are missing"),
     (lambda rows: rows.append(rows[0]), "answered twice"),
     (lambda rows: rows[0].update(id=-1), "unknown problem"),
+    (lambda rows: rows[2].update(id=True), "unknown problem"),
     (lambda rows: rows[0].update(discard="9z"), "not legal"),
+    (lambda rows: rows[0].update(discard=rows[0]["discard"] + "r"), "not legal"),
     (lambda rows: rows[0].pop("discard"), "needs a discard"),
     (lambda rows: rows[0].update(danger=[[0.1] * 34]), "danger must be"),
     (lambda rows: rows[0].update(danger=[[0.1] * 34, [0.1] * 34, [0.1] * 33 + [None]]), "danger must be"),
     (lambda rows: rows[0].update(danger=[[0.1] * 34, [0.1] * 34, [0.1] * 33 + [float("nan")]]), "danger must be"),
     (lambda rows: rows[0].update(probabilities={rows[0]["discard"]: 1.2}), "between 0 and 1"),
     (lambda rows: rows[0].update(probabilities={"9z": 0.5}), "not legal"),
+    (lambda rows: rows[0].update(probabilities={rows[0]["discard"]: 0.0}), "highest one"),
+    (lambda rows: rows[0].update(probabilities={rows[0]["discard"]: 0.35}), "left out"),
     (lambda rows: rows[1].update(danger=[[0.1] * 34] * 3), "the first one has"),
 ])
 def test_impossible_answers_are_refused(tmp_path, change, message):
@@ -155,6 +178,46 @@ def test_impossible_answers_are_refused(tmp_path, change, message):
     change(rows)
     with pytest.raises(ValueError, match=message):
         score.score_answers(answer_lines(tmp_path, rows), "suit")
+
+
+@pytest.mark.parametrize("scale", [1.0, 0.1])
+def test_probabilities_of_all_moves_must_add_up(tmp_path, scale):
+    """Numbers that are all ten times too small would hide every contradiction."""
+    rows = first_legal_moves("riichi")
+    for i, row in enumerate(rows):
+        p = problems("riichi_swap")[i // 2]
+        others = {score.choice(t) for t in p["can_discard"]} - {row["discard"]}
+        others |= {"riichi"} if p["can_riichi"] else set()
+        row["probabilities"] = {row["discard"]: 0.7 * scale, **{t: 0.3 * scale / len(others) for t in others}}
+    path = answer_lines(tmp_path, rows)
+    if scale == 1:
+        assert "first choice changed: 0 of 1712" in score.score_answers(path, "riichi")
+    else:
+        with pytest.raises(ValueError, match="add up to 0.10 on average"):
+            score.score_answers(path, "riichi")
+
+
+@pytest.mark.parametrize("content, message", [
+    (b"id,version,discard\n", "not JSON"),
+    (b"[1, 2]\n", "one answer"),
+    ("{}\n".encode("utf-16"), "not a text file in UTF-8"),
+    (None, "No such file"),
+])
+def test_files_of_another_kind_are_explained(tmp_path, capsys, content, message):
+    path = tmp_path / "answers.jsonl"
+    if content is not None:
+        path.write_bytes(content)
+    with pytest.raises(SystemExit) as stop:
+        score.main([str(path), "riichi"])
+    error = capsys.readouterr().err
+    assert stop.value.code == 2 and message in error and "'riichi'" in error and "answers.jsonl" in error
+
+
+def test_a_byte_order_mark_does_no_harm(tmp_path):
+    """Windows PowerShell writes one."""
+    path = answer_lines(tmp_path, first_legal_moves("riichi"))
+    path.write_bytes(b"\xef\xbb\xbf" + path.read_bytes())
+    assert "first choice changed: 0 of 1712" in score.score_answers(path, "riichi")
 
 
 def test_the_discard_must_be_the_most_probable_move(tmp_path):
@@ -166,6 +229,19 @@ def test_the_discard_must_be_the_most_probable_move(tmp_path):
     rows = [{**r, "probabilities": r.get("probabilities", {r["discard"]: 1.0})} for r in rows]
     with pytest.raises(ValueError, match="highest one"):
         score.score_answers(answer_lines(tmp_path, rows), "riichi")
+
+
+def test_contradictions_need_a_known_margin_on_both_sides(tmp_path):
+    """The first two choices trade places: a contradiction if both margins reach ten points, whatever the binary
+    rounding, and otherwise a change with a small margin."""
+    a, b, c, d = sorted({score.choice(t) for t in problems("riichi_swap")[0]["can_discard"]})[:4]
+    for top, second, contradictions in ((0.35, 0.25, 1), (0.35, 0.34, 0)):
+        rows = [{**r, "probabilities": {r["discard"]: 1.0}} for r in first_legal_moves("riichi")]
+        rows[0].update(discard=a, probabilities={a: top, b: second, c: 0.15, d: 0.15})
+        rows[1].update(discard=b, probabilities={b: top, a: second, c: 0.15, d: 0.15})
+        text = score.score_answers(answer_lines(tmp_path, rows), "riichi")
+        assert "first choice changed: 1 of 1712" in text
+        assert f"and {contradictions} had a margin of at least 10 points in both" in text
 
 
 def test_calibration_has_no_step_at_the_smallest_probability():

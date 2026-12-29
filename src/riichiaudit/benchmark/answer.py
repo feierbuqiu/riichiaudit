@@ -17,7 +17,7 @@ from pathlib import Path
 
 import numpy as np
 
-from riichiaudit.benchmark import DATA_DIR, questions
+from riichiaudit.benchmark import DATA_DIR, at_least_one, questions, refuse_published
 from riichiaudit.reader import view
 from riichiaudit.reader.live import WEIGHTS, Reader
 
@@ -43,11 +43,12 @@ def main(argv=None) -> int:
     parser.add_argument("--data", type=Path, default=DATA_DIR)
     parser.add_argument("--device", default="cpu")
     parser.add_argument("--batch", type=int, default=256)
-    parser.add_argument("--limit", type=int)
+    parser.add_argument("--limit", type=at_least_one, help="answer only the first questions")
     parser.add_argument("--out", type=Path, help="answer file for riichiaudit.benchmark.score --answers")
     args = parser.parse_args(argv)
     if args.out and args.limit:
         parser.error("--limit answers only a part of the questions and cannot be combined with --out")
+    refuse_published(parser, args.out)
     r = answer(Reader(args.weights, args.device), args.data, args.limit, args.batch)
     stored = args.data / "answers" / "our_reader.npz"
     if not stored.exists():  # a set of questions of your own

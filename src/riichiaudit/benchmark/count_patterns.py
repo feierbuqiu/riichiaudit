@@ -25,7 +25,7 @@ from pathlib import Path
 
 import numpy as np
 
-from riichiaudit.benchmark import DATA_DIR, questions
+from riichiaudit.benchmark import DATA_DIR, at_least_one, questions, refuse_published
 from riichiaudit.benchmark import wait_patterns as B
 from riichiaudit.benchmark.score import load_answers, load_key
 from riichiaudit.reader import view
@@ -61,6 +61,8 @@ def answer(data: Path = DATA_DIR, parameters: Path = B.PARAMETERS, limit: int | 
     start = 0
     while start < total:
         some = list(itertools.islice(items, batch))
+        if not some:
+            raise ValueError(f"questions.jsonl.gz ends after {start} questions; the answer key has {total}")
         if [x["i"] for x in some] != list(range(start, start + len(some))):
             raise ValueError("questions out of order")
         positions = view.pack([view.look(x["ev"], x["seat"], ROOM) for x in some])
@@ -97,8 +99,11 @@ def main(argv=None) -> int:
     parser.add_argument("--parameters", type=Path, default=B.PARAMETERS)
     parser.add_argument("--combinations-only", action="store_true", help="every multiplier one")
     parser.add_argument("--out", type=Path, help="write the answers (question, tile held, three numbers)")
-    parser.add_argument("--limit", type=int, help="answer only the first questions")
+    parser.add_argument("--limit", type=at_least_one, help="answer only the first questions")
     args = parser.parse_args(argv)
+    if args.out and args.limit:
+        parser.error("--limit answers only a part of the questions and cannot be combined with --out")
+    refuse_published(parser, args.out)
     name = "combinations_only.npz" if args.combinations_only else "counting_model.npz"
     q, kind, p = answer(args.data, args.parameters, args.limit, combinations_only=args.combinations_only)
     print(f"{len(np.unique(q))} questions, {len(q)} tiles answered")

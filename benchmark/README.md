@@ -19,18 +19,18 @@ on that tile if it is discarded now. The results below are those of Table 12 of 
 | PXR | 66.3% | 71.9% | 76.0% |
 | Miai | 65.7% | 69.1% | 74.9% |
 
-The **rule table** says how often an opponent can win on a tile, by suji, kabe and visible copies, counted on human games
-([`rule_table.json`](rule_table.json)). A row is one tile and one opponent. An open hand is early with at most six
+The **rule table** says how often an opponent can win on a tile, by suji, kabe and visible copies, counted on human
+games ([`rule_table.json`](rule_table.json)). A row is one tile and one opponent. An open hand is early with at most six
 discards and late with seven or more. The probabilities of every model are first calibrated in the same way on the games
-of 21 December; the games of 22 to 24 December are scored. Hands of opponents that are themselves versions of PXR or Miai
-are not scored, so that no program is tested on its own relatives. The games were played after PXR and Miai had been
-published; our reading model was trained on human games only.
+of 21 December; the games of 22 to 24 December are scored. Hands of opponents that are themselves versions of PXR or
+Miai are not scored, so that no program is tested on its own relatives. The games were played after PXR and Miai had
+been published; our reading model was trained on human games only.
 
 ## Source and licence
 
 The games are ranked game records of **RiichiLab** (<https://riichi.dev>), published under **CC BY 4.0**
-(<https://creativecommons.org/licenses/by/4.0/>). All four players at every table are AI bots.
-The files in this folder are offered under the same licence.
+(<https://creativecommons.org/licenses/by/4.0/>). All four players at every table are AI bots. The files in this folder
+are offered under the same licence.
 
 Changes made:
 
@@ -69,7 +69,11 @@ python -m riichiaudit.benchmark.answer --out ours.npz      # the answers of our 
 Another model is scored by answering the same rows as the files above (`q`, `kind`, `p`) or by giving the whole array
 `p` [56381, 3, 34]. The recalibration, the metric, the intervals and the share of our reading model's information are
 described in [`src/riichiaudit/benchmark/score.py`](../src/riichiaudit/benchmark/score.py). Answers that are not
-probabilities, or that belong to other rows, are refused.
+probabilities, or that belong to other rows, are refused. The programs never write over the published files: `--out`
+needs a name of your own, and `--limit`, which answers only the first questions for a quick look, cannot be combined
+with it.
 
 `riichiaudit.benchmark.build` makes questions of the same form from other game records in mjai format; its description
-explains how the answers of the models are added and scored.
+explains how the answers of the models are added and scored. A group with fewer than two scored games has no interval
+("too few games"), and the shares are not defined where our own model gains nothing over the base level ("our model
+gains too little").

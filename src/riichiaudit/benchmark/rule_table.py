@@ -4,11 +4,11 @@
     python -m riichiaudit.benchmark.rule_table --data DIR --out FILE    answers other questions of the same form
 
 The rule table (``benchmark/rule_table.json``) gives the rate at which an opponent can win on a tile that the player
-holds, counted on human games.  A number tile is described by its distance from the end of the suit, by the number of two-sided waits that can still win on it, and by
-its visible copies; an honour by its visible copies.  A two-sided wait is excluded when its other end is safe against
-the opponent (suji) or when all four copies of a tile that it contains are visible (kabe).  There is a table for each
-state of the opponent and each of four stages of the wall, one set for positions with a player in riichi and one for
-the others.  Tiles already safe against the opponent get 0.
+holds, counted on human games.  A number tile is described by its distance from the end of the suit, by the number of
+two-sided waits that can still win on it, and by its visible copies; an honour by its visible copies.  A two-sided wait
+is excluded when its other end is safe against the opponent (suji) or when all four copies of a tile that it contains
+are visible (kabe).  There is a table for each state of the opponent and each of four stages of the wall, one set for
+positions with a player in riichi and one for the others.  Tiles already safe against the opponent get 0.
 """
 
 from __future__ import annotations
@@ -20,7 +20,7 @@ from pathlib import Path
 
 import numpy as np
 
-from riichiaudit.benchmark import DATA_DIR, questions
+from riichiaudit.benchmark import DATA_DIR, questions, refuse_published
 from riichiaudit.reader import view as views
 
 TABLE = Path(__file__).resolve().parents[3] / "benchmark" / "rule_table.json"
@@ -67,6 +67,7 @@ def main(argv=None) -> int:
     parser.add_argument("--data", type=Path, default=DATA_DIR, help="folder with questions.jsonl.gz")
     parser.add_argument("--out", type=Path, help="write the answers (question, tile held, three probabilities)")
     args = parser.parse_args(argv)
+    refuse_published(parser, args.out)
     table = json.loads(TABLE.read_text(encoding="utf-8"))
     numbers, honours = (np.array(table[part]["rates"]) for part in ("number_tiles", "honours"))
     items, start, columns = questions(args.data), 0, []

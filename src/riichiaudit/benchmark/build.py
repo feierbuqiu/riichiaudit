@@ -4,7 +4,8 @@
 
 Each folder holds one mjai log per game (``.jsonl``, ``.jsonl.gz``, or a JSON list of events), with all four players'
 tiles visible; a zip of such files works too.  The calibration games only fit the scorer's two-parameter recalibration,
-the test games are scored.
+the test games are scored.  Three-player games and logs that hide tiles or contradict themselves are left out and
+reported.
 
 For each hand (kyoku) one seat is chosen by a hash of the game's file name, and for that seat at most one moment in each
 of the three groups (an opponent in riichi; no riichi and an open opponent with at most six discards; with seven or
@@ -26,14 +27,15 @@ from __future__ import annotations
 import argparse
 import gzip
 import hashlib
-import io
 import json
-import zipfile
+from collections import Counter
 from pathlib import Path
 
 import numpy as np
 
+from riichiaudit.benchmark import at_least_one, refuse_published
 from riichiaudit.consistency.rewrite import FIELDS
+from riichiaudit.logs import files
 from riichiaudit.logs.corpus import evcore
 from riichiaudit.reader import view as views
 
@@ -187,47 +189,25 @@ def questions_of_game(game_id: str, events: list[dict], salt: str = SALT):
                        kinds=sum(1 << t for t in kinds), kyoku=k)
 
 
-def read_events(text: str) -> list[dict]:
-    text = text.strip()
-    if text.startswith("["):
-        return json.loads(text)
-    return [json.loads(line) for line in text.splitlines() if line.strip()]
-
-
-def read_games(source: Path):
-    """(game id, events) for every game in a folder or zip, ordered by the hash of the id."""
-    source = Path(source)
-
-    def stem(name: str) -> str:
-        return Path(name).name.split(".")[0]
-
-    if source.suffix == ".zip":
-        with zipfile.ZipFile(source) as z:
-            names = sorted((n for n in z.namelist() if n.endswith((".jsonl", ".jsonl.gz", ".json", ".json.gz"))
-                            and Path(n).name != "games.json"), key=lambda n: _hash(SALT, stem(n)))
-            for name in names:
-                raw = z.read(name)
-                yield stem(name), read_events(gzip.decompress(raw).decode() if name.endswith(".gz") else raw.decode())
-        return
-    files = [p for p in source.iterdir() if p.name.endswith((".jsonl", ".jsonl.gz", ".json", ".json.gz"))]
-    for path in sorted(files, key=lambda p: _hash(SALT, stem(p.name))):
-        opener = gzip.open if path.name.endswith(".gz") else io.open
-        with opener(path, "rt", encoding="utf-8") as handle:
-            yield stem(path.name), read_events(handle.read())
-
-
-def build(splits, exclude: set[str] = frozenset(), salt: str = SALT, limit: int | None = None):
-    """splits: [(split number, iterable of (game id, events))]; the smallest number is the calibration set.
-    Returns (questions, key arrays)."""
+def build(splits, left_out: Counter, exclude: set[str] = frozenset(), salt: str = SALT, limit: int | None = None):
+    """splits: [(split number, iterable of (game id, events))]; the smallest number is the calibration set.  Games that
+    contradict themselves are counted in ``left_out``.  Returns (questions, key arrays)."""
     questions, cols = [], {k: [] for k in ("game", "day", "truth", "gen", "ost", "cuts", "kinds", "family", "kyoku")}
     games = 0
     for split, source in splits:
-        for count, (game_id, events) in enumerate(source):
-            if limit is not None and count >= limit:
+        taken = 0
+        for game_id, events in source:
+            if limit is not None and taken >= limit:
                 break
+            try:
+                found = list(questions_of_game(game_id, events, salt))
+            except files.CONTRADICTIONS as problem:
+                left_out[files.contradiction(problem)] += 1
+                continue
+            taken += 1
             start = next((e for e in events if e["type"] == "start_game"), {})
             names = start.get("names") or ["", "", "", ""]
-            for q in questions_of_game(game_id, events, salt):
+            for q in found:
                 seat = q["seat"]
                 family = [names[(seat + 1 + r) % 4] in exclude for r in range(3)]
                 questions.append(dict(i=len(questions), seat=seat, ev=q["ev"]))
@@ -256,11 +236,20 @@ def main(argv=None) -> int:
     parser.add_argument("--calibration", type=Path, required=True, help="folder or zip of games for calibration")
     parser.add_argument("--test", type=Path, required=True, help="folder or zip of games for scoring")
     parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument("--limit", type=int, help="use at most this many games of each set")
+    parser.add_argument("--limit", type=at_least_one, help="use at most this many games of each set")
     parser.add_argument("--exclude", action="append", default=[], help="player name whose seat is not scored")
     args = parser.parse_args(argv)
-    splits = [(0, read_games(args.calibration)), (1, read_games(args.test))]
-    questions, key = build(splits, set(args.exclude), limit=args.limit)
+    refuse_published(parser, args.out)
+    left_out: Counter = Counter()
+    splits = [(0, files.usable_games(args.calibration, left_out)), (1, files.usable_games(args.test, left_out))]
+    try:
+        questions, key = build(splits, left_out, set(args.exclude), limit=args.limit)
+    except (OSError, ValueError) as problem:
+        parser.exit(2, f"nothing written: {problem}\n")
+    for reason, count in left_out.items():
+        print(f"{count} games left out: {reason}")
+    if set(key["day"]) != {0, 1}:
+        parser.exit(2, "nothing written: the calibration set and the test set both need at least one question\n")
     save(args.out, questions, key)
     counts = [int((key["kinds"] >> t & 1).sum()) for t in range(3)]
     print(f"{len(questions)} questions from {len(np.unique(key['game']))} games "

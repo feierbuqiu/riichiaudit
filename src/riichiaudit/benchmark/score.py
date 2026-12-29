@@ -6,17 +6,16 @@
 The stored answers are those of the rule table, the wait-pattern counting model and our reading model.
 
 The rule table (``riichiaudit.benchmark.rule_table``) says how often an opponent can win on a tile, by suji, kabe and
-visible copies.  A question is a moment at which a player
-has just drawn.  For each of the three opponents and each tile the player holds that is not already safe against that
-opponent, a reading model says how likely the discard of that tile is to be claimed for a win by that opponent.
-Opponents are grouped into riichi hands, open hands with at most six discards ("early") and open hands with seven or
-more ("late").
+visible copies.  A question is a moment at which a player has just drawn.  For each of the three opponents and each
+tile the player holds that is not already safe against that opponent, a reading model says how likely the discard of
+that tile is to be claimed for a win by that opponent.  Opponents are grouped into riichi hands, open hands with at
+most six discards ("early") and open hands with seven or more ("late").  A row is one tile and one opponent.
 
 Scoring:
   * each model's numbers are first recalibrated by a two-parameter logistic fit on the games of 21 December, one fit for
     riichi opponents and one for open hands, so that models are compared on information and not on their scale;
-  * the games of 22-24 December are scored by log loss in bits; the result is the number of bits per 10,000 rows that a
-    model saves over the rule table;
+  * the games of 22-24 December are scored by log loss in bits, with every probability kept between 0.0001 and 0.95; the
+    result is the number of bits per 10,000 rows that a model saves over the rule table;
   * opponents played by bots of the PXR and Miai families are left out, so that neither of those engines is tested
     on its own relatives;
   * the 99% interval treats whole games as the sampling unit.
@@ -29,7 +28,8 @@ rows chosen as above:
     group's rows of 21 December (the calibration rows include opponents of the PXR and Miai families, as above);
   * on 22-24 December, share = 100 * (bits of the base - bits of the model) / (bits of the base - bits of our model),
     bits summed over the rows: the base level is 0 and our reading model 100;
-  * the 99% interval resamples whole games with replacement (10,000 times, percentiles 0.5 and 99.5).
+  * the 99% interval resamples whole games with replacement (10,000 times, percentiles 0.5 and 99.5).  Where our model
+    itself gains nothing over the base level in one of the resamples, the share is not defined.
 
 The shares are printed for the rule table, the wait-pattern counting model (``riichiaudit.benchmark.count_patterns``)
 and the same with every multiplier one (``answers/combinations_only.npz``).
@@ -49,11 +49,12 @@ from __future__ import annotations
 
 import argparse
 import json
+import zipfile
 from pathlib import Path
 
 import numpy as np
 
-from riichiaudit.benchmark import DATA_DIR
+from riichiaudit.benchmark import DATA_DIR, refuse_published
 from riichiaudit.calibration import fit_calibration, log_odds, sigmoid
 
 Z99 = 2.5758293
@@ -63,6 +64,7 @@ READERS = ("rule_table", "counting_model", "our_reader")
 TOP = "our_reader"  # our reading model: 100 in the shares
 SCORES_ONLY = ("PXR", "Miai")  # published scores without published answers
 DRAWS, SEED = 10000, 20261228
+TOO_FEW = "too few games"
 
 
 def log_loss_bits(y: np.ndarray, p: np.ndarray) -> np.ndarray:
@@ -70,9 +72,12 @@ def log_loss_bits(y: np.ndarray, p: np.ndarray) -> np.ndarray:
     return -(y * np.log2(p) + (1 - y) * np.log2(1 - p))
 
 
-def game_interval(values: np.ndarray, game: np.ndarray, scale: float = 1e4) -> list[float]:
-    """[mean, low, high] per ``scale`` rows with a 99% interval that resamples whole games."""
+def game_interval(values: np.ndarray, game: np.ndarray, scale: float = 1e4) -> list[float] | None:
+    """[mean, low, high] per ``scale`` rows with a 99% interval that resamples whole games; None for fewer than two
+    games."""
     games, at = np.unique(game, return_inverse=True)
+    if len(games) < 2:
+        return None
     rows = np.bincount(at).astype(float)
     sums = np.bincount(at, values) * scale
     mean = sums.sum() / rows.sum()
@@ -84,6 +89,8 @@ def ranking_accuracy(hand: np.ndarray, y: np.ndarray, p: np.ndarray) -> tuple[np
     """For each hand (one player against one opponent) with both a tile that deals in and a tile that does not: the
     share of such pairs in which the tile that deals in got the higher number, ties counting one half.  "Hand" here
     means those tiles of one player against one opponent.  Returns (share per hand, the hand ids)."""
+    if not len(hand):
+        return np.zeros(0), hand
     order = np.lexsort((p, hand))
     hand, y, p = hand[order], y[order], p[order]
     new_hand = np.r_[True, hand[1:] != hand[:-1]]
@@ -103,29 +110,38 @@ def ranking_accuracy(hand: np.ndarray, y: np.ndarray, p: np.ndarray) -> tuple[np
     return share, hand[new_hand][use]
 
 
+def load_arrays(path: Path) -> dict[str, np.ndarray]:
+    """The arrays of an ``.npz`` file; a ValueError that names the file if it cannot be read as one."""
+    if not path.is_file():
+        raise ValueError(f"{path} does not exist")
+    try:
+        with np.load(path, allow_pickle=False) as z:
+            return {name: z[name] for name in z.files}
+    except (ValueError, TypeError, OSError, EOFError, zipfile.BadZipFile) as problem:
+        raise ValueError(f"{path} is not a complete .npz file") from problem
+
+
 def load_key(data: Path) -> dict[str, np.ndarray]:
-    with np.load(data / "key.npz") as z:
-        return {k: z[k] for k in z.files}
+    return load_arrays(data / "key.npz")
 
 
 def load_answers(path: Path, key: dict, rows: tuple[np.ndarray, np.ndarray] | None = None):
     """Returns (question, tile kind, p of shape [rows, 3])."""
-    with np.load(path) as z:
-        files = set(z.files)
-        if files >= {"q", "kind", "p"}:
-            q, kind, p = z["q"], z["kind"], z["p"]
-        elif "p" in files and z["p"].shape == (len(key["day"]), 3, 34):
-            if rows is None:
-                raise ValueError("a full [questions, 3, 34] answer file needs the rows of the benchmark")
-            q, kind = rows
-            p = z["p"][q, :, kind]
-        else:
-            raise ValueError(f"{path}: expected q, kind and p[rows, 3], or p[{len(key['day'])}, 3, 34]")
+    z = load_arrays(path)
+    if z.keys() >= {"q", "kind", "p"}:
+        q, kind, p = z["q"], z["kind"], z["p"]
+    elif "p" in z and z["p"].shape == (len(key["day"]), 3, 34):
+        if rows is None:
+            raise ValueError("a full [questions, 3, 34] answer file needs the rows of the benchmark")
+        q, kind = rows
+        p = z["p"][q, :, kind]
+    else:
+        raise ValueError(f"{path}: expected q, kind and p[rows, 3], or p[{len(key['day'])}, 3, 34]")
     if p.ndim != 2 or p.shape[1] != 3 or len(p) != len(q):
         raise ValueError(f"{path}: answer array has shape {p.shape}")
     if rows is not None and not (np.array_equal(q, rows[0]) and np.array_equal(kind, rows[1])):
         raise ValueError(f"{path}: rows differ from the benchmark rows (see benchmark/README.md)")
-    wrong = np.argwhere(~((p >= 0) & (p <= 1)))  # also true for nan
+    wrong = np.argwhere(~((p >= 0) & (p <= 1 + 1e-6)))  # also true for nan; single precision can exceed 1 a little
     if len(wrong):
         row, r = wrong[0]
         raise ValueError(f"{path}: {len(wrong)} values are not probabilities, the first for question {q[row]}, "
@@ -161,11 +177,14 @@ def score(key: dict, answers: dict[str, tuple[np.ndarray, np.ndarray, np.ndarray
     z = scored_rows(key, q, kind)
     g, y, day = z["group"], z["y"], z["day"]
     calibration_day = int(key["day"].min())
+    for part, title in ((g == 0, "an opponent in riichi"), (g > 0, "an open hand")):
+        if part.any() and not (part & (day == calibration_day)).any():
+            raise ValueError(f"the calibration games contain no question about {title}; more games are needed")
     calibrated = {}
     for name, (_, _, p) in answers.items():
         raw = p[z["row"], z["r"]].astype(np.float64)
-        fits = [fit_calibration(raw[part & (day == calibration_day)], y[part & (day == calibration_day)])
-                for part in (g == 0, g > 0)]
+        fits = [fit_calibration(raw[part], y[part]) if part.any() else (0.0, 1.0)
+                for part in ((g == 0) & (day == calibration_day), (g > 0) & (day == calibration_day))]
         calibrated[name] = np.where(g == 0, sigmoid(fits[0][0] + fits[0][1] * log_odds(raw)),
                                     sigmoid(fits[1][0] + fits[1][1] * log_odds(raw)))
     others = [a for a in answers if a != "rule_table"]
@@ -174,13 +193,15 @@ def score(key: dict, answers: dict[str, tuple[np.ndarray, np.ndarray, np.ndarray
         use = (day > calibration_day) & (g == i) & ~z["family"]
         game = z["game"][use]
         loss = {a: log_loss_bits(y[use], calibrated[a][use]) for a in answers}
-        entry = dict(rows=int(use.sum()), games=int(len(np.unique(game))), deal_in_rate=float(y[use].mean()))
+        entry = dict(rows=int(use.sum()), games=int(len(np.unique(game))),
+                     deal_in_rate=float(y[use].mean()) if use.any() else None)
         for a in others:
             entry[a] = game_interval(loss["rule_table"] - loss[a], game)
         ranks = {}
         for a, (_, _, p) in answers.items():
             share, hands = ranking_accuracy(z["hand"][use], y[use], p[z["row"], z["r"]][use])
-            ranks[a] = game_interval(share, key["game"][hands // 3], 100)
+            value = game_interval(share, key["game"][hands // 3], 100)
+            ranks[a] = value and [value[0], max(value[1], 0.0), min(value[2], 100.0)]
             entry["ranked_hands"] = int(len(hands))
         entry["ranking_accuracy"] = ranks
         out[name] = entry
@@ -189,7 +210,8 @@ def score(key: dict, answers: dict[str, tuple[np.ndarray, np.ndarray, np.ndarray
 
 def information_shares(key: dict, answers: dict, draws: int = DRAWS, seed: int = SEED) -> dict:
     """Per group, the share of the information our reading model reads, [value, low, high] in per cent, for every
-    model in ``answers`` (the definition is above); "base_rate" is the constant of the base level."""
+    model in ``answers`` (the definition is above); "base_rate" is the constant of the base level.  Where the shares are
+    None, "undefined" says why."""
     q, kind, _ = answers["rule_table"]
     z = scored_rows(key, q, kind)
     g, y, day = z["group"], z["y"], z["day"]
@@ -199,6 +221,10 @@ def information_shares(key: dict, answers: dict, draws: int = DRAWS, seed: int =
     for i, name in enumerate(GROUPS):
         fit = (day == calibration_day) & (g == i)
         use = (day > calibration_day) & (g == i) & ~z["family"]
+        out[name] = {**dict.fromkeys(answers), "base_rate": float(y[fit].mean()) if fit.any() else None}
+        if not fit.any() or len(np.unique(z["game"][use])) < 2:
+            out[name]["undefined"] = TOO_FEW
+            continue
         base = log_loss_bits(y[use], np.full(use.sum(), y[fit].mean()))
         gain = {}
         for a, (_, _, p) in answers.items():
@@ -210,15 +236,17 @@ def information_shares(key: dict, answers: dict, draws: int = DRAWS, seed: int =
         totals = np.concatenate([rng.multinomial(len(games), np.full(len(games), 1 / len(games)), size=500) @ sums
                                  for _ in range(draws // 500)])
         top = list(gain).index(TOP)
+        if totals[:, top].min() <= 0:
+            out[name]["undefined"] = "our model gains too little"
+            continue
         low, high = np.percentile(100 * totals / totals[:, [top]], [0.5, 99.5], axis=0)
         value = 100 * sums.sum(0) / sums[:, top].sum()
-        out[name] = {a: [float(value[j]), float(low[j]), float(high[j])] for j, a in enumerate(gain)}
-        out[name]["base_rate"] = float(y[fit].mean())
+        out[name].update({a: [float(value[j]), float(low[j]), float(high[j])] for j, a in enumerate(gain)})
     return out
 
 
-def _fmt(v: list[float], digits: int = 1) -> str:
-    return "%.*f (%.*f to %.*f)" % (digits, v[0], digits, v[1], digits, v[2])
+def _fmt(v: list[float] | None, undefined: str) -> str:
+    return undefined if v is None else "%.1f (%.1f to %.1f)" % tuple(v)
 
 
 HEADERS = {"rule_table": "rule table", "combinations_only": "combinations only", "counting_model": "counting model",
@@ -228,7 +256,8 @@ HEADERS = {"rule_table": "rule table", "combinations_only": "combinations only",
 def _table(title: str, columns: list[str], rows: dict) -> list[str]:
     lines = [title, "%-18s" % "" + "".join("%-28s" % HEADERS.get(c, c) for c in columns)]
     for group in GROUPS:
-        lines.append("%-18s" % GROUP_LABELS[group] + "".join("%-28s" % _fmt(rows[group][c]) for c in columns))
+        why = rows[group].get("undefined", TOO_FEW)
+        lines.append("%-18s" % GROUP_LABELS[group] + "".join("%-28s" % _fmt(rows[group][c], why) for c in columns))
     return lines + [""]
 
 
@@ -251,13 +280,17 @@ def report(result: dict) -> str:
 
 def compare_with_published(result: dict, published: dict) -> tuple[int, int, float]:
     """How many of the published numbers of the stored answers were reproduced, each with its interval; how many there
-    are; and the largest difference.  The answers of PXR and Miai are not distributed, so theirs are left out."""
+    are; and the largest difference.  Every number must be there on both sides.  The answers of PXR and Miai are not
+    distributed, so theirs are left out."""
     gaps = []
     for group in GROUPS:
         here, there = result[group], published["groups"][group]
-        pairs = [(here[a], v) for a, v in there.items() if isinstance(v, list) and a not in SCORES_ONLY]
-        pairs += [(here["ranking_accuracy"][a], v) for a, v in there["ranking_accuracy"].items() if a not in SCORES_ONLY]
-        gaps += [max(abs(a - b) for a, b in zip(*pair)) for pair in pairs]
+        pairs = [(here.get(a), there.get(a)) for a in READERS[1:]]
+        pairs += [(here["ranking_accuracy"].get(a), there["ranking_accuracy"].get(a)) for a in READERS]
+        for pair in pairs:
+            if not all(v is not None and len(v) == 3 and np.isfinite(v).all() for v in pair):
+                raise ValueError(f"a score of the stored answers is missing or incomplete ({GROUP_LABELS[group]})")
+            gaps.append(max(abs(a - b) for a, b in zip(*pair, strict=True)))
     return sum(gap < 1e-6 for gap in gaps), len(gaps), max(gaps)
 
 
@@ -267,34 +300,37 @@ def main(argv=None) -> int:
     parser.add_argument("--answers", type=Path, help="answer file of another model")
     parser.add_argument("--out", type=Path, help="also write the result as JSON")
     args = parser.parse_args(argv)
-    key = load_key(args.data)
-    first = load_answers(args.data / "answers" / "rule_table.npz", key)
-    rows = (first[0], first[1])
-    answers = {"rule_table": first}
-    stored = {name: args.data / "answers" / f"{name}.npz" for name in (*READERS[1:], "combinations_only")}
-    stored = {name: load_answers(file, key, rows) for name, file in stored.items() if file.exists()}
-    answers |= {name: stored[name] for name in READERS[1:] if name in stored}
-    if args.answers:
-        try:
+    refuse_published(parser, args.out)
+    try:
+        key = load_key(args.data)
+        first = load_answers(args.data / "answers" / "rule_table.npz", key)
+        rows = (first[0], first[1])
+        answers = {"rule_table": first}
+        stored = {name: args.data / "answers" / f"{name}.npz" for name in (*READERS[1:], "combinations_only")}
+        stored = {name: load_answers(file, key, rows) for name, file in stored.items() if file.exists()}
+        answers |= {name: stored[name] for name in READERS[1:] if name in stored}
+        if args.answers:
             answers["yours"] = load_answers(args.answers, key, rows)
-        except ValueError as problem:
-            parser.exit(2, f"not scored: {problem}\n")
-    result = score(key, answers)
+        result = score(key, answers)
+    except ValueError as problem:
+        parser.exit(2, f"not scored: {problem}\n")
     if TOP in answers:
         result["share_of_our_reading_model"] = information_shares(key, answers | stored)
-    print(f"{len(key['day'])} questions from {len(np.unique(key['game']))} games.  Calibration on the games of the first "
-          "day, scores on the others;\nopponents marked in the key as versions of PXR or Miai are left out.  The rule "
-          "table: how often an opponent can win\non a tile, by suji, kabe and visible copies.\n")
+    print(f"{len(key['day'])} questions from {len(np.unique(key['game']))} games.  Calibration on the games of the "
+          "first day, scores on the others;\nopponents marked in the key as versions of PXR or Miai are left out.  "
+          "The rule table: how often an opponent can win\non a tile, by suji, kabe and visible copies.\n")
     if args.answers:
         print(f"New model: {args.answers}\n")
     print(report(result))
     if args.out:
-        args.out.write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8")
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        args.out.write_text(json.dumps(result, indent=1, allow_nan=False) + "\n", encoding="utf-8")
     published = args.data / "published_scores.json"
     if not published.exists():
         return 0
     matched, total, worst = compare_with_published(result, json.loads(published.read_text(encoding="utf-8")))
-    print(f"\nCheck of the stored answers: {matched} of {total} published numbers reproduced (largest difference {worst:.2g}).")
+    print(f"\nCheck of the stored answers: {matched} of {total} published numbers reproduced "
+          f"(largest difference {worst:.2g}).")
     return 0 if matched == total else 1
 
 

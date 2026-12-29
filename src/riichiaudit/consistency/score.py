@@ -22,11 +22,13 @@ from riichiaudit.calibration import fit_calibration, log_odds, sigmoid
 
 DATA_DIR = Path(__file__).resolve().parents[3] / "consistency"
 KINDS = [f"{n}{s}" for s in "mps" for n in range(1, 10)] + ["E", "S", "W", "N", "P", "F", "C"]
+RED = {"5mr": "5m", "5pr": "5p", "5sr": "5s"}
 SWAP = str.maketrans("mp", "pm")
 FILES = {"suit": "suit_swap", "riichi": "riichi_swap"}
 TITLES = {"suit": "Interchange of two suits", "riichi": "Exchange of two forced discards"}
 MOVED = 0.05          # "changed by five points or more"
 LEAD = 0.10           # "both leads at least ten points"
+ROUNDING = 1e-9       # differences of decimal fractions: 0.35 - 0.25 is a little less than 0.10 in binary
 Z99 = 2.5758293035
 RESAMPLES, SEED = 20_000, 20261229
 
@@ -83,6 +85,11 @@ def further_copies_visible(p: dict) -> bool:
     hold three copies of either, and the rules leave little room for a change (Section 2.2 of the paper)."""
     seen = visible_copies(p)
     return all(seen[kind(p["events"][i]["pai"])] >= 2 for i in (-6, -4))
+
+
+def reaches(value, threshold: float):
+    """``value >= threshold``, with allowance for the rounding of decimal fractions."""
+    return value >= threshold - ROUNDING
 
 
 def exact_interval(k: int, n: int, level: float = 0.99) -> tuple[float, float]:
@@ -243,7 +250,7 @@ def suji_direction(problems: list[dict], danger: np.ndarray) -> dict:
     half = 2.576 * per_game.std(ddof=1) / len(per_game) ** 0.5
     return {"pairs": len(v), "games": len(per_game), "mean": float(per_game.mean()),
             "interval": [float(per_game.mean() - half), float(per_game.mean() + half)],
-            "moved_5": int((np.abs(v) >= 5).sum()), "moved_5_up": int((v >= 5).sum())}
+            "moved_5": int(reaches(np.abs(v), 5).sum()), "moved_5_up": int(reaches(v, 5).sum())}
 
 
 def our_reader(data: Path = DATA_DIR) -> dict:
@@ -256,7 +263,7 @@ def our_reader(data: Path = DATA_DIR) -> dict:
                 raise ValueError("answers and problems do not match")
             danger = z["danger"].astype(float)
         change = largest_change(short, problems, danger)
-        flags = change >= MOVED
+        flags = reaches(change, MOVED)
         out[stem] = {"count": int(flags.sum()), "n": len(flags),
                      "rate99": list(interval(flags, [p["game"] for p in problems]))}
         if short == "riichi":
@@ -320,7 +327,8 @@ def table7(data: Path = DATA_DIR) -> str:
     lines += [f"{a:{width}}  {b:>16}  {c}".rstrip() for a, b, c in rows]
     k = mine["suit_swap"]
     lines.append("")
-    lines.append("* public games: recomputed from the stored answers; all other numbers are published totals.")
+    lines.append("* public games: recomputed from the stored answers; the last digit of the intervals depends on the "
+                 "resampling.  All other numbers are published totals.")
     lines.append("Our model after the interchange of two suits: a danger value changed by five points or more in "
                  f"{k['count']} of {k['n']} positions ({100 * k['rate99'][0]:.2f}%, {100 * k['rate99'][1]:.2f} to "
                  f"{100 * k['rate99'][2]:.2f}).")
@@ -362,7 +370,7 @@ FIELDS = ("discard", "probabilities", "danger")
 
 def choice(move: str) -> str:
     """The name under which a move is counted: a red five is the same choice as an ordinary five."""
-    return move if move == "riichi" else move.rstrip("r")
+    return RED.get(move, move)
 
 
 def by_choice(probabilities: dict) -> dict[str, float]:
@@ -380,7 +388,18 @@ def margin(probabilities: dict) -> float:
 
 
 def is_probability(x) -> bool:
-    return isinstance(x, (int, float)) and not isinstance(x, bool) and 0 <= x <= 1
+    """A number from 0 to 1; a softmax in single precision can exceed 1 by a ten-millionth or so."""
+    return isinstance(x, (int, float)) and not isinstance(x, bool) and 0 <= x <= 1 + 1e-6
+
+
+def second_choice_is_known(probabilities: dict, legal: set[str]) -> bool:
+    """Whether the margin follows from the numbers given: no legal move that was left out can be more probable than the
+    second choice.  A single number for the first choice, for example, says nothing about the margin."""
+    best = by_choice(probabilities)
+    if legal <= best.keys():
+        return True
+    second = sorted(best.values(), reverse=True)[1] if len(best) > 1 else 0.0
+    return 1 - sum(probabilities.values()) <= second + 0.001
 
 
 def check_answer(a: dict, legal: set[str]) -> None:
@@ -390,13 +409,20 @@ def check_answer(a: dict, legal: set[str]) -> None:
             raise ValueError(f"the discard {a['discard']!r} is not legal here; legal are {', '.join(sorted(legal))}")
     if "probabilities" in a:
         given = a["probabilities"]
-        if "discard" not in a or not isinstance(given, dict) or not given or not all(map(is_probability, given.values())):
-            raise ValueError("probabilities must be numbers between 0 and 1 for the legal moves, given with the discard")
-        if {choice(m) for m in given} - legal:
-            raise ValueError(f"probabilities for moves that are not legal: {sorted({choice(m) for m in given} - legal)}")
+        if ("discard" not in a or not isinstance(given, dict) or not given
+                or not all(map(is_probability, given.values()))):
+            raise ValueError("probabilities must be numbers between 0 and 1 for the legal moves, given with the "
+                             "discard")
         best = by_choice(given)
-        if sum(given.values()) > 1.001 or best.get(choice(a["discard"]), 0.0) < max(best.values()) - 1e-9:
-            raise ValueError("probabilities must sum to at most 1, and the discard must be the move with the highest one")
+        if best.keys() - legal:
+            raise ValueError(f"probabilities for moves that are not legal: {sorted(best.keys() - legal)}")
+        highest = max(best.values())
+        if sum(given.values()) > 1.001 or highest == 0 or best.get(choice(a["discard"]), 0.0) < highest - ROUNDING:
+            raise ValueError("probabilities must sum to at most 1, and the discard must be the move with the highest "
+                             "one")
+        if not second_choice_is_known(given, legal):
+            raise ValueError("a move left out of probabilities could be more probable than the second choice; give at "
+                             "least the two most probable moves, or leave probabilities out")
     if "danger" in a:
         rows = a["danger"]
         if not (isinstance(rows, list) and len(rows) == 3 and all(isinstance(r, list) and len(r) == 34 for r in rows)
@@ -410,36 +436,61 @@ def read_answers(path: Path, problems: list[dict], name: str) -> dict:
     known = {p["id"]: p for p in problems}
     answers: dict = {}
     fields = None
-    with open(path, encoding="utf-8") as f:
-        for number, line in enumerate(f, 1):
-            if not line.strip():
-                continue
+    sums = []                                     # of the probabilities, where every legal move is listed
+    try:
+        lines = path.read_text(encoding="utf-8-sig").splitlines()
+    except UnicodeDecodeError:
+        raise ValueError(f"{path} is not a text file in UTF-8") from None
+    for number, line in enumerate(lines, 1):
+        if not line.strip():
+            continue
+        try:
             try:
                 a = json.loads(line)
-                if a.get("id") not in known or a.get("version") not in VERSIONS:
-                    raise ValueError("unknown problem id or version")
-                key = a["id"], VERSIONS.index(a["version"])
-                if key in answers:
-                    raise ValueError(f"problem {key[0]}, {a['version']} version, is answered twice")
-                here = tuple(x for x in FIELDS if x in a)
-                if "discard" not in here and "danger" not in here:
-                    raise ValueError("an answer needs a discard, danger values, or both")
-                if fields is not None and here != fields:
-                    raise ValueError(f"this answer has {here}, the first one has {fields}")
-                fields = here
-                p = known[key[0]]
-                legal = {choice(t) for t in p["can_discard"]}
-                if name == "suit" and key[1] == 1:
-                    legal = {t.translate(SWAP) for t in legal}
-                check_answer(a, legal | ({"riichi"} if p["can_riichi"] else set()))
-            except (ValueError, AttributeError, TypeError) as problem:
-                raise ValueError(f"{path}, line {number}: {problem}") from None
-            answers[key] = a
+            except json.JSONDecodeError as problem:
+                raise ValueError(f"not JSON ({problem})") from None
+            if not isinstance(a, dict):
+                raise ValueError("every line must be one answer, {...}")
+            if type(a.get("id")) is not int or a["id"] not in known or a.get("version") not in VERSIONS:
+                raise ValueError("unknown problem id or version")
+            key = a["id"], VERSIONS.index(a["version"])
+            if key in answers:
+                raise ValueError(f"problem {key[0]}, {a['version']} version, is answered twice")
+            here = tuple(x for x in FIELDS if x in a)
+            if "discard" not in here and "danger" not in here:
+                raise ValueError("an answer needs a discard, danger values, or both")
+            if fields is not None and here != fields:
+                raise ValueError(f"this answer has {here}, the first one has {fields}")
+            fields = here
+            p = known[key[0]]
+            legal = {choice(t) for t in p["can_discard"]}
+            if name == "suit" and key[1] == 1:
+                legal = {t.translate(SWAP) for t in legal}
+            legal |= {"riichi"} if p["can_riichi"] else set()
+            check_answer(a, legal)
+            if "probabilities" in a and legal <= by_choice(a["probabilities"]).keys():
+                sums.append(sum(a["probabilities"].values()))
+        except ValueError as problem:
+            raise ValueError(f"{path}, line {number}: {problem}") from None
+        answers[key] = a
     missing = [(p["id"], v) for p in problems for v in (0, 1) if (p["id"], v) not in answers]
     if missing:
         raise ValueError(f"{path}: {len(missing)} answers are missing, the first for problem {missing[0][0]}, "
                          f"{VERSIONS[missing[0][1]]} version; both versions of all {len(problems)} problems are needed")
+    # single answers may fall short, for example where only the likelier of two riichi discards is counted
+    if sums and np.mean(sums) < 0.9:
+        raise ValueError(f"{path}: the probabilities of all legal moves add up to {np.mean(sums):.2f} on average and "
+                         "not to 1")
     return answers
+
+
+def write_answers(path: Path, problems: list[dict], danger: np.ndarray) -> None:
+    """Danger values [problem, version, opponent, tile kind] as the JSON lines that ``read_answers`` takes."""
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        for p, versions in zip(problems, danger, strict=True):
+            for version, rows in zip(VERSIONS, versions, strict=True):
+                answer = {"id": p["id"], "version": version, "danger": np.round(rows.astype(float), 6).tolist()}
+                f.write(json.dumps(answer, separators=(",", ":")) + "\n")
 
 
 def score_answers(path: Path, name: str, data: Path = DATA_DIR) -> str:
@@ -467,8 +518,8 @@ def score_answers(path: Path, name: str, data: Path = DATA_DIR) -> str:
             flags.append(got[0] != got[1])
             if flags[-1] and "probabilities" in first:
                 least = min(margin(answers[p["id"], v]["probabilities"]) for v in (0, 1))
-                unclear.append(least < LEAD)
-                contradictions.append(least >= LEAD)
+                unclear.append(not reaches(least, LEAD))
+                contradictions.append(reaches(least, LEAD))
         report("first choice changed", flags)
         if unclear:
             lines.append(f"    of those, {sum(unclear)} had the top two within 10 points in at least one version, "
@@ -476,7 +527,7 @@ def score_answers(path: Path, name: str, data: Path = DATA_DIR) -> str:
     if "danger" in first:
         danger = np.array([[answers[p["id"], v]["danger"] for v in (0, 1)] for p in problems], float)
         change = largest_change(name, problems, danger)
-        report("a danger value changed by five points or more", change >= MOVED)
+        report("a danger value changed by five points or more", reaches(change, MOVED))
         if name == "riichi":
             further = np.array([further_copies_visible(p) for p in problems])
             after = largest_change(name, problems, calibrated(problems, danger))
@@ -491,7 +542,8 @@ def score_answers(path: Path, name: str, data: Path = DATA_DIR) -> str:
             d = suji_direction(problems, danger)
             lines.append(f"  suji pairs: {d['pairs']} from {d['games']} games, mean difference {d['mean']:+.2f} points "
                          f"(99% {d['interval'][0]:+.2f} to {d['interval'][1]:+.2f}); changed by five points or more: "
-                         f"{d['moved_5']}, of which higher when another player discarded the partner: {d['moved_5_up']}")
+                         f"{d['moved_5']}, of which higher when another player discarded the counterpart: "
+                         f"{d['moved_5_up']}")
     return "\n".join(lines)
 
 
@@ -504,12 +556,12 @@ def main(argv=None) -> int:
     if args.answers is None:
         print(table7(args.data))
     elif args.test is None:
-        parser.error("say which set the answers belong to: suit or riichi")
+        parser.error("two arguments are needed: the answer file and the test it belongs to (suit or riichi)")
     else:
         try:
             print(score_answers(args.answers, args.test, args.data))
-        except ValueError as problem:
-            parser.exit(2, f"not scored: {problem}\n")
+        except (OSError, ValueError) as problem:
+            parser.exit(2, f"not scored as answers to the test '{args.test}': {problem}\n")
     return 0
 
 

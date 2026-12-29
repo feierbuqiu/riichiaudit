@@ -183,9 +183,9 @@ def test_impossible_answers_are_refused(tmp_path, change, message):
 @pytest.mark.parametrize("scale", [1.0, 0.1])
 def test_probabilities_of_all_moves_must_add_up(tmp_path, scale):
     """Numbers that are all ten times too small would hide every contradiction."""
-    rows = first_legal_moves("riichi")
+    rows, asked = first_legal_moves("riichi"), problems("riichi_swap")
     for i, row in enumerate(rows):
-        p = problems("riichi_swap")[i // 2]
+        p = asked[i // 2]
         others = {score.choice(t) for t in p["can_discard"]} - {row["discard"]}
         others |= {"riichi"} if p["can_riichi"] else set()
         row["probabilities"] = {row["discard"]: 0.7 * scale, **{t: 0.3 * scale / len(others) for t in others}}

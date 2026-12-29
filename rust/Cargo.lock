@@ -4,16 +4,16 @@ version = 4
 
 [[package]]
 name = "habit"
-version = "0.1.0"
+version = "1.0.0"
 
 [[package]]
 name = "shape-kernel"
-version = "0.1.0"
+version = "1.0.0"
 
 [[package]]
 name = "ukeire-census"
-version = "0.1.0"
+version = "1.0.0"
 
 [[package]]
 name = "ukeire-shapes"
-version = "0.1.0"
+version = "1.0.0"

@@ -2,7 +2,8 @@
 
 [![tests](https://github.com/feierbuqiu/riichiaudit/actions/workflows/tests.yml/badge.svg)](https://github.com/feierbuqiu/riichiaudit/actions/workflows/tests.yml)
 
-**An evidence-based study of tile reading in riichi mahjong, and tests of the AI programs that advise on it.**
+**An evidence-based study of tile reading in riichi mahjong (Japanese mahjong), and tests of the AI programs that advise
+on it.**
 
 Advice about riichi mahjong usually rests on authority: a strong player, a book or an AI program says so. This
 repository holds two papers that test such advice, and everything they release.
@@ -12,8 +13,8 @@ repository holds two papers that test such advice, and everything they release.
 | **[Tile Reading in Riichi Mahjong: An Evidence-Based Method, Eight Dimensions, and a Theoretical Limit](paper/tile-reading/paper.md)** | What can be inferred about the hidden tiles from what everyone sees, how far this can go, and what it is worth. Claims are tested by proof or enumeration, by counts on 1.52 million human games, or by playing the same position out in two ways on the same wall. |
 | **[A Gold-Standard Test for Decision Hallucinations in Riichi Mahjong AI: Consistency across Equivalent Positions](paper/decision-consistency/paper.md)** | Whether a program judges the same position consistently. The position is presented in two equivalent forms and the answers are compared; neither an expert nor a stronger program is needed. |
 
-Both papers are by feierbuqiu (2026). They are written in GitHub Markdown and read best here on GitHub, which renders
-their formulas.
+Both papers are by feierbuqiu (2026). They can be read here on GitHub or as
+[web pages](https://feierbuqiu.github.io/riichiaudit/).
 
 ![Eight dimensions of tile reading](paper/tile-reading/figures/fig03_eight_dimensions.png)
 
@@ -63,8 +64,8 @@ the conditions of each.*
   After adjustment for the value of the hands and for the wins of a folding player, which the book does not count, the
   gain of the chasing riichi is about 200 points smaller than in the book.
 
-Statements of our own that did not survive a second examination are listed with the reasons in [Appendix
-E](paper/tile-reading/paper.md#appendix-e-withdrawn-claims).
+Statements of our own that did not survive a second examination are listed with the reasons in
+[Appendix E](paper/tile-reading/paper.md#appendix-e-withdrawn-claims).
 
 ### Consistency of AI programs
 
@@ -136,9 +137,9 @@ python -m riichiaudit.consistency.answer --limit 200    # the same for the consi
 | [`weights/`](weights/) | the weights of our reading model and of the habit models |
 | [`counting_model/`](counting_model/) | the parameters of the wait-pattern counting model, with their meaning, and the worked example |
 | [`recounts/`](recounts/) | independent counts of numbers in the tile-reading paper: results, how to repeat them on other game logs, two irregularities of the records |
-| [`src/riichiaudit/`](src/riichiaudit/) | the Python package |
+| `src/riichiaudit/` | the Python package |
 | [`rust/`](rust/) | kernels for shanten and enumeration, and the program that infers hands from playing habits |
-| [`tests/`](tests/) | tests that run without any human game records |
+| `tests/` | tests that run without any human game records |
 
 | Package | Purpose | Installation |
 |---|---|---|
@@ -152,17 +153,17 @@ python -m riichiaudit.consistency.answer --limit 200    # the same for the consi
 | `riichiaudit.guards` | safeguards for long studies: records of what was fixed in advance, checks of resumed runs, a register of what rests on what, an error when a withdrawn function is called | `pip install -e .` |
 
 The tests run with `pip install -e ".[test,reader,boost]"` followed by `pytest` (without `boost` those of the rule
-ensemble are skipped); on GitHub they run under Linux after every
-change, and they have been run under Windows as well. The shanten kernel, which `riichiaudit.tiles` and parts of
-`riichiaudit.logs` use, is compiled on first use and needs a [Rust toolchain](https://rustup.rs); without one its test
-is skipped. To redraw the figures, install `".[figures]"` and run the program `make_figures.py` in
-`paper/*/figure-data/`. The other Rust programs are built as described in [`rust/README.md`](rust/README.md).
+ensemble are skipped); on GitHub they run under Linux after every change, and they have been run under Windows as well.
+The shanten kernel, which `riichiaudit.tiles` and parts of `riichiaudit.logs` use, is compiled on first use and needs a
+[Rust toolchain](https://rustup.rs); without one its test is skipped. To redraw the figures, install `".[figures]"` and
+run the program `make_figures.py` in `paper/*/figure-data/`. The other Rust programs are built as described in
+[`rust/README.md`](rust/README.md).
 
 ## Reproducing the results
 
-[Appendix F of the first paper](paper/tile-reading/paper.md#appendix-f-reproduction-map) and [Appendix B of the
-second](paper/decision-consistency/paper.md#appendix-b-reproduction-map) state for every table and figure which program
-or file belongs to it and to which of these degrees it can be reproduced:
+[Appendix F of the first paper](paper/tile-reading/paper.md#appendix-f-reproduction-map) and
+[Appendix B of the second](paper/decision-consistency/paper.md#appendix-b-reproduction-map) state for every table and
+figure which program or file belongs to it and to which of these degrees it can be reproduced:
 
 | Degree in the appendices | What the repository contains | Examples |
 |---|---|---|
@@ -203,13 +204,15 @@ This project is independent of every game platform and its operator.
 
 ## Citation
 
-Please cite the paper that you use.
+Please cite the paper that you use; for the benchmark, the consistency problems, the model or the programs, cite the
+repository as well. Release 1.0.0 is archived on Zenodo, whose record states the DOI.
 
 ```bibtex
 @misc{feierbuqiu2026tilereading,
   author       = {feierbuqiu},
   title        = {Tile Reading in Riichi Mahjong: An Evidence-Based Method, Eight Dimensions, and a Theoretical Limit},
   year         = {2026},
+  version      = {1.0.0},
   howpublished = {\url{https://github.com/feierbuqiu/riichiaudit/blob/main/paper/tile-reading/paper.md}}
 }
 
@@ -217,7 +220,17 @@ Please cite the paper that you use.
   author       = {feierbuqiu},
   title        = {A Gold-Standard Test for Decision Hallucinations in Riichi Mahjong AI: Consistency across Equivalent Positions},
   year         = {2026},
+  version      = {1.0.0},
   howpublished = {\url{https://github.com/feierbuqiu/riichiaudit/blob/main/paper/decision-consistency/paper.md}}
+}
+
+@software{feierbuqiu2026riichiaudit,
+  author       = {feierbuqiu},
+  title        = {RiichiAudit: Tile Reading in Riichi Mahjong and Consistency Tests for Mahjong AI},
+  year         = {2026},
+  version      = {1.0.0},
+  publisher    = {Zenodo},
+  url          = {https://github.com/feierbuqiu/riichiaudit}
 }
 ```
 

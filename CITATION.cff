@@ -3,19 +3,27 @@ message: "Please cite the paper that you use: the one on tile reading (preferred
 title: "RiichiAudit: Tile Reading in Riichi Mahjong and Consistency Tests for Mahjong AI"
 abstract: "RiichiAudit tests advice about riichi mahjong. The repository holds two papers with their data and programs: an evidence-based study of tile reading on 1.52 million human games, with proofs, replays on the same wall and a theoretical limit; and two tests of whether a program judges equivalent positions consistently, with 6,712 public pairs of positions. It also holds a public benchmark of 56,381 positions for deal-in prediction, built from games between AI players, and a tile-reading model with its weights and training code. It contains no human game records and no account names."
 type: software
+version: "1.0.0"
+date-released: "2026-12-30"
 authors:
   - name: feierbuqiu
 repository-code: "https://github.com/feierbuqiu/riichiaudit"
 license: MIT  # the source code; README.md lists the licences of the papers, the data and the weights
 keywords:
   - riichi mahjong
+  - Japanese mahjong
+  - mahjong AI
   - tile reading
+  - deal-in prediction
+  - push/fold decisions
   - opponent modelling
   - imperfect-information games
   - matched replay
   - consistency testing
   - metamorphic testing
+  - decision hallucination
   - game AI evaluation
+  - public benchmark
 preferred-citation:
   type: generic
   title: "Tile Reading in Riichi Mahjong: An Evidence-Based Method, Eight Dimensions, and a Theoretical Limit"

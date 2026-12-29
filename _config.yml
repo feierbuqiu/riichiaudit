@@ -1,0 +1,32 @@
+# GitHub Pages, https://feierbuqiu.github.io/riichiaudit/
+title: RiichiAudit
+tagline: Tile reading in riichi mahjong and consistency tests for mahjong AI
+description: >-
+  An evidence-based study of tile reading in riichi mahjong (Japanese mahjong) on 1.52 million games, and consistency
+  tests for mahjong AI. Two papers with programs, results, a public benchmark and a tile-reading model.
+author: feierbuqiu
+theme: jekyll-theme-primer
+plugins:
+  - jekyll-sitemap
+defaults:
+  - scope:
+      path: paper/tile-reading/paper.md
+    values:
+      description: >-
+        What can be inferred about the hidden tiles in riichi mahjong, how far tile reading can go, and what it is
+        worth: an evidence-based method, eight dimensions measured on 1.52 million games, and a proof that reading has
+        a limit.
+      publication_date: 2026/12/29
+      keywords: >-
+        riichi mahjong; Japanese mahjong; tile reading; danger of a tile; suji; push/fold decisions; opponent modelling;
+        imperfect-information games; matched replay; game AI
+  - scope:
+      path: paper/decision-consistency/paper.md
+    values:
+      description: >-
+        Do riichi mahjong AI programs judge the same position consistently? Two tests on equivalent positions, applied to
+        Miai, Mortal and PXR, find contradictions without an expert or a stronger program.
+      publication_date: 2026/12/28
+      keywords: >-
+        riichi mahjong; Japanese mahjong; mahjong AI; consistency testing; metamorphic testing; decision hallucination;
+        symmetry; imperfect-information games; evaluation of game AI

@@ -38,8 +38,8 @@ def check_exchange(events: list[dict], observer: int, seed_key: str = "exchange"
 
     Returns ``reasons`` (empty when the exchange is allowed), ``options`` (what a player could have done before the
     observer's turn instead of the forced discards: 0 for the recorded version or 1 for the exchanged one, the seat, the
-    action) and, when the exchange is allowed, ``ron`` (discard -> the opponents, 1 next, 2 across, 3 previous, who would
-    win on it) and ``legal`` (what the observer may do).
+    action) and, when the exchange is allowed, ``ron`` (discard -> the opponents, 1 next, 2 across, 3 previous, who
+    would win on it) and ``legal`` (what the observer may do).
     """
     start = len(events) - 1 - 2 * FORCED  # the next player's draw
     wall, n_live = build_wall(events, seed_key)
@@ -112,7 +112,8 @@ def check_exchange(events: list[dict], observer: int, seed_key: str = "exchange"
             claims = []
             if "WaitResponse" in str(branch.phase):
                 for seat, obs in view.items():
-                    claims += [((seat - observer) % 4, _shape(x)) for x in obs.legal_actions() if action_name(x) != "PASS"]
+                    claims += [((seat - observer) % 4, _shape(x)) for x in obs.legal_actions()
+                               if action_name(x) != "PASS"]
             responses[tid_to_mjai(a.tile)] = sorted(claims)
         if responses_before is None:
             responses_before = responses
@@ -120,5 +121,6 @@ def check_exchange(events: list[dict], observer: int, seed_key: str = "exchange"
             reasons.add("next_response_mismatch")
     if reasons:
         return {"reasons": sorted(reasons), "options": options}
-    ron = {tile: sorted({who for who, shape in claims if shape[0] == "RON"}) for tile, claims in responses_before.items()}
+    ron = {tile: sorted({who for who, shape in claims if shape[0] == "RON"}) for tile,
+           claims in responses_before.items()}
     return {"reasons": [], "options": options, "ron": ron, "legal": legal}

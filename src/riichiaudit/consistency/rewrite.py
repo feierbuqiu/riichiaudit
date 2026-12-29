@@ -44,7 +44,8 @@ def exchange(events: list[dict], end: int | None = None) -> list[dict]:
 
 
 #: The fields of an event that enter a problem; anything else in a record (names, times, notes) is left out.
-FIELDS = frozenset(("type", "actor", "target", "pai", "consumed", "tsumogiri", "bakaze", "kyoku", "honba", "kyotaku", "oya",
+FIELDS = frozenset(("type", "actor", "target", "pai", "consumed", "tsumogiri", "bakaze", "kyoku", "honba", "kyotaku",
+                    "oya",
                     "scores", "tehais", "dora_marker"))
 
 

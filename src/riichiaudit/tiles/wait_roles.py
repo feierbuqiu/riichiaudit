@@ -19,9 +19,9 @@ pairs, or the thirteen orphans) together with the group that contains the winnin
     chiitoi_tanki completes the seventh pair
     kokushi       the thirteen orphans
 
-Han and fu follow Tenhou's rules for a concealed ron: all four double yakuman of the engine count once, and a
-double-wind pair gives ``DOUBLE_WIND_PAIR_FU`` fu.  Han is returned without riichi, dora, red fives, ura dora,
-ippatsu, houtei or chankan; the caller adds them.
+Han and fu follow Tenhou's rules for a concealed ron: the four yakuman that other rules count double count once, and
+a double-wind pair gives ``DOUBLE_WIND_PAIR_FU`` fu.  Han is returned without riichi, dora, red fives, ura dora,
+ippatsu, houtei or chankan; the caller adds them.  "The engine" below is RiichiEnv, whose numbers for the yaku are used.
 """
 
 from __future__ import annotations

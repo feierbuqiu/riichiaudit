@@ -13,6 +13,7 @@ from riichiaudit.rules import engine as E
 from riichiaudit.rules.engine import (BASE, CompiledClue, Flt, Meld, View, evaluate_clue, eval_tiles,
                                       mask_of, parse_river, parse_tile, when_mask)
 
+
 def K(name: str) -> int:
     return BASE[parse_tile(name)]
 
@@ -40,10 +41,12 @@ class SlotTests(unittest.TestCase):
         return evaluate_clue(CompiledClue(clue), v), v
 
     def test_decl_cur_pre1(self):
-        r, _ = self.evalc({"slots": {"D": {"at": "decl", "tile": {"kind": "number", "num": [5], "red": True}, "tsu": "tedashi"}}},
+        r, _ = self.evalc({"slots": {"D": {"at": "decl", "tile": {"kind": "number", "num": [5], "red": True},
+                                           "tsu": "tedashi"}}},
                           ["1m", "5mr"])
         self.assertTrue(r.hit)
-        r, _ = self.evalc({"slots": {"D": {"at": "decl", "tile": {"kind": "number", "num": [5], "red": True}, "tsu": "tedashi"}}},
+        r, _ = self.evalc({"slots": {"D": {"at": "decl", "tile": {"kind": "number", "num": [5], "red": True},
+                                           "tsu": "tedashi"}}},
                           ["1m", "5mr*"])
         self.assertFalse(r.hit)
         r, _ = self.evalc({"slots": {"D": {"at": "decl", "tile": {"kind": "number"}}}}, ["1m", "2m"], scope="open")
@@ -80,10 +83,12 @@ class SlotTests(unittest.TestCase):
         self.assertEqual([a["X"] for a in r.assignments], [6])
         # before / after another slot
         clue = {"slots": {"B": {"at": "lt1", "tile": {"kind": "number"}},
-                          "A": {"at": {"scan": {"before": "B", "pick": "last"}}, "tile": {"kind": "number", "suit": {"same_as": "B"}}, "tsu": "tedashi"}}}
+                          "A": {"at": {"scan": {"before": "B", "pick": "last"}},
+                                "tile": {"kind": "number", "suit": {"same_as": "B"}}, "tsu": "tedashi"}}}
         r, _ = self.evalc(clue, river)
         self.assertEqual([(a["B"], a["A"]) for a in r.assignments], [(6, 4)])
-        clue = {"slots": {"B": {"at": {"scan": {"idx": [1, 1]}}}, "A": {"at": {"scan": {"after": "B", "pick": "each"}}, "tile": {"kind": "honor"}}}}
+        clue = {"slots": {"B": {"at": {"scan": {"idx": [1, 1]}}},
+                          "A": {"at": {"scan": {"after": "B", "pick": "each"}}, "tile": {"kind": "honor"}}}}
         r, _ = self.evalc(clue, river)
         self.assertEqual([(a["B"], a["A"]) for a in r.assignments], [(0, 1)])
 
@@ -94,7 +99,8 @@ class SlotTests(unittest.TestCase):
         r, _ = self.evalc({"slots": {"X": dict(base)}}, river, scope="open", melds=melds)
         # 4p (the chi discard) counts without exclusion
         self.assertEqual([a["X"] for a in r.assignments], [3, 5])
-        ex = {"slots": {"X": {"at": {"scan": {"after_last_meld": True, "exclude_call_discard": True}}, "tile": {"kind": "number"}}}}
+        ex = {"slots": {"X": {"at": {"scan": {"after_last_meld": True, "exclude_call_discard": True}},
+                              "tile": {"kind": "number"}}}}
         r, _ = self.evalc(ex, river, scope="open", melds=melds)
         self.assertEqual([a["X"] for a in r.assignments], [5])
         first = {"slots": {"X": {"at": {"scan": {"after_first_meld": True}}}}}
@@ -105,7 +111,8 @@ class SlotTests(unittest.TestCase):
         river = ["3m", "4m", "E", "5m"]
         melds = [{"after_idx": 3, "kind": "pon"}]
         clue = {"slots": {"M": {"meld": "last", "kind": "pon"},
-                          "X": {"at": {"before_meld": "M", "pick": "last"}, "tile": {"kind": "honor"}, "tsu": "tedashi"}}}
+                          "X": {"at": {"before_meld": "M", "pick": "last"}, "tile": {"kind": "honor"},
+                                "tsu": "tedashi"}}}
         r, _ = self.evalc(clue, river, scope="open", melds=melds)
         self.assertEqual([a["X"] for a in r.assignments], [2])
         melds = [{"after_idx": 2, "kind": "pon"}]
@@ -146,7 +153,8 @@ class SlotTests(unittest.TestCase):
         self.assertEqual(sorted(a["S"][1] for a in r.assignments), [1, 2])
 
     def test_suit_by_melds_single_suit(self):
-        mk = lambda ks: [Meld("chi" if k[0] == "c" else "pon", tuple(parse_tile(t) for t in k[1:]), parse_tile(k[1]), 1, i) for i, k in enumerate(ks)]
+        mk = lambda ks: [Meld("chi" if k[0] == "c" else "pon", tuple(parse_tile(t) for t in k[1:]), parse_tile(k[1]), 1,
+                              i) for i, k in enumerate(ks)]
         sb = {"slots": {"S": {"suit_by": {"fn": "melds_single_suit", "min_melds_with_suit": 1}}}}
         v = make_view(["1m"], "open")
         v.melds = mk([("c", "3s", "4s", "5s"), ("p", "E", "E", "E")])
@@ -195,9 +203,11 @@ class SlotTests(unittest.TestCase):
         v = make_view(["1m", "2m"], "open")
         v.passed_fn = lambda: [(K("3m"), 1, 0), (K("5m"), 3, 0), (K("7m"), 5, 0), (K("8m"), 2, 2)]
         clue = lambda t, s: {"slots": {"Y": {"passed": {"from": "kamicha", "own_turns": t, "own_tedashi_since": s}}}}
-        self.assertEqual([a["Y"][1] for a in evaluate_clue(CompiledClue(clue([0, 3], 0)), v).assignments], [K("3m"), K("5m")])
+        self.assertEqual([a["Y"][1] for a in evaluate_clue(CompiledClue(clue([0, 3], 0)), v).assignments],
+                         [K("3m"), K("5m")])
         self.assertEqual([a["Y"][1] for a in evaluate_clue(CompiledClue(clue([4, 99], 0)), v).assignments], [K("7m")])
-        self.assertEqual([a["Y"][1] for a in evaluate_clue(CompiledClue(clue([0, 3], [1, 99])), v).assignments], [K("8m")])
+        self.assertEqual([a["Y"][1] for a in evaluate_clue(CompiledClue(clue([0, 3], [1, 99])), v).assignments],
+                         [K("8m")])
 
 
 class RequireTests(unittest.TestCase):
@@ -207,25 +217,35 @@ class RequireTests(unittest.TestCase):
     def test_count_ratio(self):
         river = ["3m", "E", "4p", "5s*", "6m", "7m"]
         mid = {"kind": "number", "num": [3, 4, 5, 6, 7]}
-        self.assertTrue(self.hit({"require": [{"count": {"tile": mid, "tsu": "tedashi", "idx": [1, 6], "ge": 4}}]}, river))
-        self.assertFalse(self.hit({"require": [{"count": {"tile": mid, "tsu": "tedashi", "idx": [1, 6], "ge": 5}}]}, river))
-        self.assertTrue(self.hit({"require": [{"count": {"tile": mid, "tsu": "any", "idx": [1, 6], "ge": 5, "le": 5}}]}, river))
+        self.assertTrue(self.hit({"require": [{"count": {"tile": mid, "tsu": "tedashi", "idx": [1, 6], "ge": 4}}]},
+                                 river))
+        self.assertFalse(self.hit({"require": [{"count": {"tile": mid, "tsu": "tedashi", "idx": [1, 6], "ge": 5}}]},
+                                  river))
+        self.assertTrue(self.hit({"require": [{"count": {"tile": mid, "tsu": "any", "idx": [1, 6], "ge": 5, "le": 5}}]},
+                                 river))
         self.assertTrue(self.hit({"require": [{"count": {"tile": mid, "idx": [1, 3], "le": 2}}]}, river))
-        self.assertTrue(self.hit({"require": [{"ratio": {"tile": mid, "tsu": "any", "idx": [1, 99], "ge": 0.8}}]}, river))
-        self.assertFalse(self.hit({"require": [{"ratio": {"tile": mid, "tsu": "any", "idx": [1, 99], "ge": 0.9}}]}, river))
+        self.assertTrue(self.hit({"require": [{"ratio": {"tile": mid, "tsu": "any", "idx": [1, 99], "ge": 0.8}}]},
+                                 river))
+        self.assertFalse(self.hit({"require": [{"ratio": {"tile": mid, "tsu": "any", "idx": [1, 99], "ge": 0.9}}]},
+                                  river))
         clue = {"slots": {"B": {"at": "lt1", "tile": {"kind": "number"}}},
-                "require": [{"count": {"tile": {"kind": "honor"}, "tsu": "tedashi", "side": "before", "of": "B", "ge": 1}},
+                "require": [{"count": {"tile": {"kind": "honor"}, "tsu": "tedashi", "side": "before", "of": "B",
+                                       "ge": 1}},
                             {"count": {"tile": {"kind": "number", "num": [7]}, "side": "after", "of": "B", "le": 0}}]}
         self.assertTrue(self.hit(clue, river))
 
     def test_gap_tedashi_after(self):
         river = ["1m", "2p", "3p", "4p", "2m"]
-        clue = lambda lo, hi: {"slots": {"B": {"at": "lt1"}, "A": {"at": {"scan": {"before": "B", "pick": "last"}}, "tile": {"kind": "number", "suit": {"same_as": "B"}}}},
+        clue = lambda lo, hi: {"slots": {"B": {"at": "lt1"},
+                                         "A": {"at": {"scan": {"before": "B", "pick": "last"}},
+                                               "tile": {"kind": "number", "suit": {"same_as": "B"}}}},
                                "require": [{"gap": {"between": ["A", "B"], "discards": [lo, hi]}}]}
         self.assertTrue(self.hit(clue(3, 3), river))
         self.assertFalse(self.hit(clue(0, 2), river))
-        ta = lambda ge=None, le=None: {"slots": {"X": {"at": {"scan": {"idx": [1, 1]}}}},
-                                       "require": [{"tedashi_after": {"slot": "X", **({"ge": ge} if ge is not None else {}), **({"le": le} if le is not None else {})}}]}
+        ta = lambda ge = None, le = None: {"slots": {"X": {"at": {"scan": {"idx": [1, 1]}}}},
+                                       "require": [{"tedashi_after": {"slot": "X",
+                                                                      **({"ge": ge} if ge is not None else {}),
+                                                                      **({"le": le} if le is not None else {})}}]}
         self.assertTrue(self.hit(ta(ge=4), river))
         self.assertFalse(self.hit(ta(ge=5), river))
         self.assertFalse(self.hit(ta(le=0), river))
@@ -258,16 +278,18 @@ class RequireTests(unittest.TestCase):
 
     def test_follow_and_extra_tedashi(self):
         v = make_view(["1m", "2m"])
-        v.follow_fn = lambda any_seat=False: 2
+        v.follow_fn = lambda any_seat = False: 2
         self.assertTrue(evaluate_clue(CompiledClue({"require": [{"follow_count": {"ge": 2}}]}), v).hit)
         self.assertFalse(evaluate_clue(CompiledClue({"require": [{"follow_count": {"ge": 3}}]}), v).hit)
         river = ["E", "N", "5p", "4p", "P*", "6p", "7p*", "8p"]
         melds = [{"after_idx": 1, "kind": "pon"}, {"after_idx": 3, "kind": "chi"}]
         for key, ge, want in (("extra_tedashi_since_last_meld", 2, True), ("extra_tedashi_since_last_meld", 3, False),
-                              ("extra_tedashi_since_first_meld", 3, True), ("extra_tedashi_since_first_meld", 4, False)):
+                              ("extra_tedashi_since_first_meld", 3, True),
+                              ("extra_tedashi_since_first_meld", 4, False)):
             clue = {"require": [{key: {"ge": ge}}]}
             self.assertEqual(self.hit(clue, river, "open", melds=melds), want, (key, ge))
-        self.assertTrue(self.hit({"require": [{"extra_tedashi_since_last_meld": {"le": 2}}]}, river, "open", melds=melds))
+        self.assertTrue(self.hit({"require": [{"extra_tedashi_since_last_meld": {"le": 2}}]}, river, "open",
+                                 melds=melds))
         self.assertFalse(self.hit({"require": [{"extra_tedashi_since_last_meld": {"ge": 0}}]}, ["1m"], "open"))
 
     def test_meld_discard_and_visible_before_call(self):
@@ -288,9 +310,9 @@ class RequireTests(unittest.TestCase):
         self.assertFalse(evaluate_clue(CompiledClue(clue), v4).hit)
         c2 = {"slots": {"M": {"meld": "last", "kind": "chi"}},
               "require": [{"visible_before_call": {"meld": "M", "tile": {"kind": "number", "num": [3]}, "ge": 3}}]}
-        v.call_seen_fn = lambda meld, k, kam=False: 1 if k in (K("3m"), K("3p")) else 0
+        v.call_seen_fn = lambda meld, k, kam = False: 1 if k in (K("3m"), K("3p")) else 0
         self.assertFalse(evaluate_clue(CompiledClue(c2), v).hit)
-        v.call_seen_fn = lambda meld, k, kam=False: 1 if k in (K("3m"), K("3p"), K("3s")) else 0
+        v.call_seen_fn = lambda meld, k, kam = False: 1 if k in (K("3m"), K("3p"), K("3s")) else 0
         self.assertTrue(evaluate_clue(CompiledClue(c2), v).hit)
 
 
@@ -319,7 +341,8 @@ class FilterTests(unittest.TestCase):
         v = make_view(["1m"], seat_wind=1, round_wind=0)                 # seat south, round east
         for tile, classes, want in (("P", ["yakuhai"], True), ("E", ["yakuhai"], True), ("S", ["yakuhai"], True),
                                     ("W", ["yakuhai"], False), ("W", ["guest_wind"], True), ("N", ["guest_wind"], True),
-                                    ("E", ["guest_wind"], False), ("W", ["non_yakuhai"], True), ("P", ["non_yakuhai"], False),
+                                    ("E", ["guest_wind"], False), ("W", ["non_yakuhai"], True),
+                                    ("P", ["non_yakuhai"], False),
                                     ("5m", ["yakuhai"], False)):
             self.assertEqual(self.ok({"kind": "honor", "honor": classes}, tile, v=v), want, (tile, classes))
         v = make_view(["1m"], dora=["5m", "E"])
@@ -387,8 +410,10 @@ class TileExpressionTests(unittest.TestCase):
         self.assertEqual(self.names(self.tiles({"of": "X", "fn": "around"}, ["E"])), [])
 
     def test_between_of_two_positions(self):
-        self.assertEqual(self.names(self.tiles({"of": ["A", "B"], "fn": "between"}, ["3m", "1m"], {"A": 0, "B": 1})), ["2m"])
-        self.assertEqual(self.names(self.tiles({"of": ["A", "B"], "fn": "between"}, ["3m", "1p"], {"A": 0, "B": 1})), [])
+        self.assertEqual(self.names(self.tiles({"of": ["A", "B"], "fn": "between"}, ["3m", "1m"], {"A": 0, "B": 1})),
+                         ["2m"])
+        self.assertEqual(self.names(self.tiles({"of": ["A", "B"], "fn": "between"}, ["3m", "1p"], {"A": 0, "B": 1})),
+                         [])
 
     def test_suit_nums_honors_all_number(self):
         env = {"Y": 1}
@@ -554,7 +579,8 @@ class WhenTests(unittest.TestCase):
         self.assertEqual(self.mask({"after_call": "none"}), [False, False, True])
         self.assertEqual(self.mask({"last_meld_yakuhai": True}), [False, True, True])
         self.assertEqual(self.mask({"dora_is_yakuhai": True}), [True, False, True])
-        self.assertEqual(self.mask({"meld_tiles_all": {"kind": "number", "num": [2, 3, 4, 5, 6, 7, 8]}}), [True, False, False])
+        self.assertEqual(self.mask({"meld_tiles_all": {"kind": "number", "num": [2, 3, 4, 5, 6, 7, 8]}}),
+                         [True, False, False])
         self.assertEqual(self.mask({"meld_tiles_any": {"kind": "yaochu"}}), [False, True, True])
         self.assertEqual(self.mask({"row_melds_cell": [[1, 3], [2, 2], [3, 1]]}), [True, True, True])
         self.assertEqual(self.mask({"row_melds_cell": [[1, 3]]}), [True, False, False])
@@ -617,12 +643,14 @@ class VariantExtensionTests(unittest.TestCase):
         river = ["3m", "E", "S*", "5m"]
         melds = [{"after_idx": 3, "kind": "pon"}]
         scan = {"slots": {"M": {"meld": "last", "kind": "pon"},
-                          "X": {"at": {"scan": {"before_meld": "M", "pick": "last"}}, "tile": {"kind": "number"}, "tsu": "tedashi"}}}
+                          "X": {"at": {"scan": {"before_meld": "M", "pick": "last"}}, "tile": {"kind": "number"},
+                                "tsu": "tedashi"}}}
         r = self.hit(scan, river, "open", melds=melds)
         # the last tedashi number before the claim, not only the one just before it
         self.assertEqual([a["X"] for a in r.assignments], [0])
         adjacent = {"slots": {"M": {"meld": "last", "kind": "pon"},
-                              "X": {"at": {"before_meld": "M", "pick": "last"}, "tile": {"kind": "number"}, "tsu": "tedashi"}}}
+                              "X": {"at": {"before_meld": "M", "pick": "last"}, "tile": {"kind": "number"},
+                                    "tsu": "tedashi"}}}
         self.assertFalse(self.hit(adjacent, river, "open", melds=melds).hit)
 
     def test_same_suit_relation(self):
@@ -637,13 +665,14 @@ class VariantExtensionTests(unittest.TestCase):
 
     def test_follow_any_seat_and_call_seen_kamicha(self):
         v = make_view(["1m", "2m"])
-        v.follow_fn = lambda any_seat=False: 5 if any_seat else 1
+        v.follow_fn = lambda any_seat = False: 5 if any_seat else 1
         self.assertFalse(evaluate_clue(CompiledClue({"require": [{"follow_count": {"ge": 2}}]}), v).hit)
-        self.assertTrue(evaluate_clue(CompiledClue({"require": [{"follow_count": {"ge": 2, "any_seat": True}}]}), v).hit)
+        self.assertTrue(evaluate_clue(CompiledClue({"require": [{"follow_count": {"ge": 2, "any_seat": True}}]}),
+                                      v).hit)
         m = Meld("chi", tuple(parse_tile(t) for t in ("6m", "7m", "8m")), parse_tile("6m"), 1, 0)
         v2 = make_view(["1m", "2m"], "open")
         v2.melds = [m]
-        v2.call_seen_fn = lambda meld, k, kam=False: (1 if kam else 3) if k == K("3m") else 0
+        v2.call_seen_fn = lambda meld, k, kam = False: (1 if kam else 3) if k == K("3m") else 0
         clue = lambda extra: {"slots": {"M": {"meld": "last", "kind": "chi"}},
                               "require": [{"visible_before_call": {"meld": "M", "tile": {"kind": "number", "num": [3]},
                                                                    "ge": 2, **extra}}]}
@@ -660,7 +689,8 @@ class VariantExtensionTests(unittest.TestCase):
             self.assertEqual(E.pattern_scattered_same_suit_last4(make_view(river), *kw), want, (river, kw))
         self.assertTrue(self.hit({"require": [{"pattern": "scattered_same_suit_last3"}]}, ["8s", "6s", "1s"]).hit)
         self.assertFalse(self.hit({"require": [{"pattern": "scattered_same_suit_last3_d3"}]}, ["8s", "6s", "1s"]).hit)
-        self.assertTrue(self.hit({"require": [{"pattern": "scattered_same_suit_last4_d3"}]}, ["8s", "4s", "9s", "5s"]).hit)
+        self.assertTrue(self.hit({"require": [{"pattern": "scattered_same_suit_last4_d3"}]},
+                                 ["8s", "4s", "9s", "5s"]).hit)
         self.assertTrue(self.hit({"require": [{"pattern": "crossed_kanchan_last3"}]}, ["2p", "5m", "4p"]).hit)
         with self.assertRaises(ValueError):
             CompiledClue({"require": [{"pattern": "nonsense"}]})
@@ -697,7 +727,8 @@ class VariantExtensionTests(unittest.TestCase):
             v.melds = [Meld("chi", tuple(parse_tile(t) for t in tiles), parse_tile(tiles[0]), 1, 0)]
             self.assertEqual(evaluate_clue(CompiledClue(slot), v).hit, want, tiles)
         v.melds = [Meld("pon", tuple(parse_tile(t) for t in ("1m",) * 3), parse_tile("1m"), 1, 0)]
-        self.assertFalse(evaluate_clue(CompiledClue({"slots": {"M": {"meld": "last", "edge_sequence": "terminal"}}}), v).hit)
+        self.assertFalse(evaluate_clue(CompiledClue({"slots": {"M": {"meld": "last", "edge_sequence": "terminal"}}}),
+                                       v).hit)
 
 
 class RoundWindTests(unittest.TestCase):

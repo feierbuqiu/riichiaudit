@@ -67,7 +67,8 @@ def main(argv=None) -> int:
     se = np.sqrt((residual ** 2).sum()) / (man + pin)
     result = {"packs": len(packs), "games": len(counts), "man": int(man), "pin": int(pin), "sou": int(sou),
               "man_share_of_man_and_pin_percent": round(float(100 * share), 2),
-              "interval99": [round(float(100 * (share - 2.5758 * se)), 2), round(float(100 * (share + 2.5758 * se)), 2)]}
+              "interval99": [round(float(100 * (share - 2.5758 * se)), 2),
+                             round(float(100 * (share + 2.5758 * se)), 2)]}
     print(json.dumps(result))
     if args.out:
         args.out.write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8", newline="\n")

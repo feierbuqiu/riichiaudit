@@ -13,6 +13,13 @@ receipt folder holds
 Reading checks every line, that no key repeats, that every seed has exactly its boards, that the seed follows from
 the index, that chunks do not overlap and that hashes and settings match.  Anything wrong raises ``ReceiptError``;
 nothing is skipped, overwritten or repaired silently.
+
+    settings = {"engines": ["a", "b"], "code": code_digest(".", ["play.py"])}
+    run = Receipts("runs/demo", settings, {("new", 0), ("old", 0)}, 1000, lambda row: (row["arm"], row["seat"]))
+    for low in range(0, 100, 10):                     # ten seeds a chunk; seed = 1000 + 1000 * index
+        if not run.done(low, low + 10):
+            run.save(low, low + 10, play(low, low + 10))
+    boards = run.load(walls=100)                      # {index: {("new", 0): row, ("old", 0): row}}
 """
 
 from __future__ import annotations

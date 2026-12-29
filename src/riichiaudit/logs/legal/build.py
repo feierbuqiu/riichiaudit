@@ -145,7 +145,8 @@ def build_scene(spec: dict, *, engines: Sequence[str] = ("library", "riichienv")
         raise ValueError(f"unknown kind {kind!r}")
     if counts != want:
         raise ValueError(
-            f"discard counts {counts} do not fit a history without claims (expected {want}) for oya {oya}, decider {decider}"
+            f"discard counts {counts} do not fit a history without claims (expected {want}) for oya {oya}, "
+            f"decider {decider}"
         )
     for seat, idx in riichi.items():
         if any(not tsumogiri for _, tsumogiri in ponds[seat][idx + 1 :]):

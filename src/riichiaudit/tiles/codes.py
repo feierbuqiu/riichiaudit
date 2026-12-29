@@ -16,9 +16,17 @@ TILE_ORDER = tuple(2 * BASE[tile] + (tile >= 34) for tile in range(37))
 YAOC = frozenset((0, 8, 9, 17, 18, 26, *range(27, 34)))
 
 
+def _checked(tiles):
+    """The codes as they are.  A negative one (the record tables write -1 for "no tile") would be read from the end of
+    the lists below, as a red five."""
+    if tiles and min(tiles) < 0:
+        raise ValueError(f"{min(tiles)} is not a tile code")
+    return tiles
+
+
 def dora_tile(tile: int) -> int:
     """The dora kind shown by an indicator."""
-    tile = BASE[tile]
+    tile = BASE[_checked((tile,))[0]]
     if tile < 27:
         return tile - 8 if tile % 9 == 8 else tile + 1
     if tile < 31:
@@ -27,15 +35,17 @@ def dora_tile(tile: int) -> int:
 
 
 def base_counts(hand: list[int] | tuple[int, ...]) -> tuple[int, ...]:
+    """Copies of each of the 34 kinds, red fives folded in."""
     counts = [0] * 34
-    for tile in hand:
+    for tile in _checked(hand):
         counts[BASE[tile]] += 1
     return tuple(counts)
 
 
 def physical_counts(tiles: list[int] | tuple[int, ...]) -> list[int]:
+    """Copies of each of the 37 codes, red fives apart."""
     counts = [0] * 37
-    for tile in tiles:
+    for tile in _checked(tiles):
         counts[tile] += 1
     return counts
 

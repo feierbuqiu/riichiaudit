@@ -3,7 +3,9 @@
 The linear shortcut overstates the chance to draw one of k winning tiles in t draws, because it ignores that draws are
 without replacement.  This module computes the exact error on a grid of k and t, the range of point ratios for which the
 shortcut ranks two discards the wrong way round, three hands on which it does (scored with ``mahjong`` and checked in
-``riichienv``), a small draw-graph example solved exactly, and draws two figures.
+``riichienv``), a small draw-graph example solved exactly, and draws two figures.  In the output, ``numeric_example``
+compares two waits of other values than the paper; the comparison of the paper (Table 2) is
+``numeric_example.example_of_the_paper``.
 
     python -m riichiaudit.tiles.linear_approx --assets-dir figures
 """
@@ -353,9 +355,11 @@ def dp_example() -> dict:
 
 def _svg(width: int, height: int, title: str, description: str) -> list[str]:
     return [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-labelledby="title desc">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" '
+        'role="img" aria-labelledby="title desc">',
         f'<title id="title">{title}</title><desc id="desc">{description}</desc>',
-        '<style>text{font-family:"Times New Roman",Times,serif;fill:#182944}.muted{fill:#50627a}.small{font-size:12px}.fine{font-size:13px}</style>',
+        '<style>text{font-family:"Times New Roman",Times,serif;fill:#182944}.muted{fill:#50627a}'
+        '.small{font-size:12px}.fine{font-size:13px}</style>',
         f'<rect width="{width}" height="{height}" fill="#f7f9fc"/>'
     ]
 
@@ -367,8 +371,11 @@ def _label(x: float, y: float, value: str, style: str = "") -> str:
 def write_svg(assets: Path) -> None:
     if not assets.is_dir():
         raise ValueError(f"output directory does not exist: {assets}")
-    model = "One player drawing from the four-player wall (three red fives), win value only; N = 122 unseen, t own draws"
-    chart = _svg(930, 570, "Chance to tsumo within a finite number of draws", "Solid: exact chance. Dashed: winning tiles times the single-tile chance. Fixed draw positions, without replacement.")
+    model = ("One player drawing from the four-player wall (three red fives), win value only; "
+             "N = 122 unseen, t own draws")
+    chart = _svg(930, 570, "Chance to tsumo within a finite number of draws",
+                 "Solid: exact chance. Dashed: winning tiles times the single-tile chance. Fixed draw positions, "
+                 "without replacement.")
     chart.extend((_label(62, 48, "Chance to tsumo within a finite number of draws", 'font-size="30" font-weight="650"'),
                   _label(62, 75, model, 'class="fine muted"')))
     x0, y0, w, h = 86, 122, 800, 340
@@ -401,13 +408,18 @@ def write_svg(assets: Path) -> None:
         xx, yy = x0 + w*k/16, y0 + h - h*p/2.5
         chart.append(f'<circle cx="{xx}" cy="{yy}" r="5" fill="white" stroke="#b64d2b" stroke-width="3"/>')
         chart.append(_label(xx + 10, yy - 9, f"{p:.1%}", 'class="fine" font-weight="650"'))
-    chart.append(_label(62, 548, "Solid lines are exact; dashed lines are the linear shortcut, which can exceed 100%. Other players' draws do not change a given t.", 'class="fine muted"'))
+    chart.append(_label(62, 548,
+                        "Solid lines are exact; dashed lines are the linear shortcut, which can exceed 100%. "
+                        "Other players' draws do not change a given t.", 'class="fine muted"'))
     (assets / "win_probability_curve.svg").write_text("\n".join((*chart, "</svg>")) + "\n", encoding="utf-8")
 
-    heat = _svg(1070, 541, "Relative error of the linear win-rate shortcut", "Each cell shows the exact relative error rounded to a percentage; the red outline encloses errors above 10%.")
+    heat = _svg(1070, 541, "Relative error of the linear win-rate shortcut",
+                "Each cell shows the exact relative error rounded to a percentage; the red outline encloses errors "
+                "above 10%.")
     heat.extend((_label(60, 48, "Relative error of the linear win-rate shortcut", 'font-size="30" font-weight="650"'),
                  _label(60, 75, model, 'class="fine muted"'),
-                 _label(60, 96, "Columns: winning tiles still unseen, k. Rows: own draws left, t.", 'class="small muted"')))
+                 _label(60, 96, "Columns: winning tiles still unseen, k. Rows: own draws left, t.",
+                        'class="small muted"')))
     x0, y0, dx, dy = 128, 130, 54, 46
     palette = ("#e9f1fa", "#fce4db", "#f6b7a7", "#a83e2d")
     cells = {(row, col): relative_error(k, t) for row, t in enumerate(TURNS) for col, k in enumerate(WAITS)}
@@ -440,7 +452,9 @@ def write_svg(assets: Path) -> None:
         xx = x0 + index * 130
         heat.append(f'<rect x="{xx}" y="477" width="20" height="15" rx="2" fill="{color}"/>')
         heat.append(_label(xx+28, 489, labels[index], 'class="fine"'))
-    heat.append(_label(x0, 521, "The red outline encloses cells whose exact error is above 10%. Percentages are shown to one decimal.", 'class="fine muted"'))
+    heat.append(_label(x0, 521,
+                       "The red outline encloses cells whose exact error is above 10%. Percentages are shown to one "
+                       "decimal.", 'class="fine muted"'))
     (assets / "linear_error_heatmap.svg").write_text(
         "\n".join((*heat, "</svg>")) + "\n", encoding="utf-8"
     )
@@ -464,7 +478,8 @@ def audit(*, full: bool = False) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--assets-dir", type=Path, default=Path("linear_approx"))
-    parser.add_argument("--full-grid", action="store_true", help="include every exact continuous-ratio interval and tie")
+    parser.add_argument("--full-grid", action="store_true",
+                        help="include every exact continuous-ratio interval and tie")
     args = parser.parse_args()
     args.assets_dir.mkdir(parents=True, exist_ok=True)
     results = audit(full=args.full_grid)

@@ -237,6 +237,7 @@ class Encoder:
 # 4. Rules: atoms, canonical form, text
 # --------------------------------------------------------------------------------------
 
+
 Atom = tuple  # (column index, "<" | ">=", threshold)
 Rule = tuple  # sorted tuple of atoms
 
@@ -483,7 +484,8 @@ def compute_block_stats(X: np.ndarray, y: np.ndarray, codes: np.ndarray, uniques
     return BlockStats(nb, sx, sy, sxy, gram, ncl)
 
 
-def filter_rules(stats_: BlockStats, rules: Sequence[Rule], min_support: int, corr_drop: float) -> tuple[list[int], dict]:
+def filter_rules(stats_: BlockStats, rules: Sequence[Rule], min_support: int,
+                 corr_drop: float) -> tuple[list[int], dict]:
     """Support, duplicate/complement and near-duplicate screening on discovery totals only."""
     G, sx, _, _, n = stats_.totals()
     support = np.diag(G).copy()
@@ -917,7 +919,8 @@ def _cells(M: np.ndarray, y: np.ndarray, codes: np.ndarray, G: int, passed: list
 # --------------------------------------------------------------------------------------
 
 
-def run_honest_cre(X: np.ndarray, y: np.ndarray, cluster_ids: Sequence[Any], cfg: CREConfig, specs: Sequence[ColumnSpec],
+def run_honest_cre(X: np.ndarray, y: np.ndarray, cluster_ids: Sequence[Any], cfg: CREConfig,
+                   specs: Sequence[ColumnSpec],
                    seed: int, nthread: int = 8, salt: str = SPLIT_SALT, gloss=None, level_gloss=None,
                    progress=None) -> dict:
     """Split by cluster, discover on one half, infer on the other.  Returns plain Python objects."""

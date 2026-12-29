@@ -149,6 +149,7 @@ def deck_tokens() -> list[str]:
 # shanten / waits through the ``mahjong`` library (independent of our replay)
 # --------------------------------------------------------------------------------------
 
+
 _SHANTEN = None
 
 
@@ -189,6 +190,7 @@ def waits_of_counts(counts: Sequence[int]) -> list[int]:
 # --------------------------------------------------------------------------------------
 # Violations and the record
 # --------------------------------------------------------------------------------------
+
 
 RULE_NAMES = {
     1: "136-tile conservation and red fives",
@@ -341,6 +343,7 @@ class Record:
 # --------------------------------------------------------------------------------------
 # Replay
 # --------------------------------------------------------------------------------------
+
 
 LIVE_WALL_SIZE = 70
 DEAD_WALL_SIZE = 14
@@ -574,7 +577,8 @@ class Replayer:
         if len(self.hands[seat]) != self._concealed_target(seat):
             self.fail(
                 "HISTORY_HAND_SIZE",
-                f"seat {seat} holds {len(self.hands[seat])} concealed tiles before drawing, expected {self._concealed_target(seat)}",
+                f"seat {seat} holds {len(self.hands[seat])} concealed tiles before drawing, expected "
+                f"{self._concealed_target(seat)}",
                 index,
             )
         if self.phase == "rinshan":
@@ -857,7 +861,8 @@ class Replayer:
             if self.phase != "discard" or self.turn != seat:
                 self.fail(
                     "DECISION_MISMATCH",
-                    f"the record ends in phase {self.phase} (seat {self.turn}) but the decision is a discard by seat {seat}",
+                    f"the record ends in phase {self.phase} (seat {self.turn}) but the decision is a discard by "
+                    f"seat {seat}",
                     rule=3,
                 )
         elif kind == "call_response":
@@ -944,7 +949,8 @@ class Replayer:
                 self.violations.append(
                     Violation(
                         "CONS_SNAPSHOT", 1,
-                        f"after replay token {token} appears {have} times in hands/ponds/melds/walls, expected {supply}",
+                        f"after replay token {token} appears {have} times in hands/ponds/melds/walls, expected "
+                        f"{supply}",
                     )
                 )
         if self.violations:

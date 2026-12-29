@@ -281,7 +281,8 @@ class ConservationTests(unittest.TestCase):
                         break
                 # (b) the red five loses its marker (becomes a fourth plain five)
                 b = rec.copy()
-                for seq in (b.init_hands[0], b.init_hands[1], b.init_hands[2], b.init_hands[3], b.live_wall, b.dead_wall):
+                for seq in (b.init_hands[0], b.init_hands[1], b.init_hands[2], b.init_hands[3], b.live_wall,
+                            b.dead_wall):
                     if red in seq:
                         seq[seq.index(red)] = plain
                         break
@@ -407,7 +408,8 @@ class HistoryTests(unittest.TestCase):
                 bad.events.insert(i, {"type": "reach", "actor": seat})
                 v = check_state(bad, engines=())
                 self.assertTrue(v)
-                self.assertTrue(codes(v) & {"HISTORY_RIICHI_NOT_TENPAI", "HISTORY_RIICHI_POINTS", "HISTORY_RIICHI_WALL"}, v)
+                self.assertTrue(codes(v) & {"HISTORY_RIICHI_NOT_TENPAI", "HISTORY_RIICHI_POINTS",
+                                            "HISTORY_RIICHI_WALL"}, v)
                 n += 1
         self.assertGreaterEqual(n, 40)
 
@@ -506,7 +508,8 @@ class HistoryTests(unittest.TestCase):
                     bad.events[i]["pai"] = "E" if ev["pai"] != "E" else "9s"
                     self.assertIn("HISTORY_CALL_TILE", codes(check_state(bad, engines=())))
                     counts["call_tile"] += 1
-                    if i + 1 < len(rec.events) and rec.events[i + 1]["type"] == "dahai" and int(rec.events[i + 1]["actor"]) == ev["actor"]:
+                    later = rec.events[i + 1] if i + 1 < len(rec.events) else {"type": "end"}
+                    if later["type"] == "dahai" and int(later["actor"]) == ev["actor"]:
                         kuikae = rec.copy()
                         kuikae.events[i + 1]["pai"] = ev["pai"]
                         kuikae.events[i + 1]["tsumogiri"] = False
@@ -872,7 +875,8 @@ class PairConstraintTests(unittest.TestCase):
             for R in [s for s in range(4) if snap.riichi_declared[s] and s != S]:
                 held = {tok_type(t.tok) for t in snap.hands[S]}
                 types = sorted(
-                    t for t in held if t not in safe_types_against(snap, R) and not any(p in held for p in cf.suji_partners(t))
+                    t for t in held if t not in safe_types_against(snap, R)
+                    and not any(p in held for p in cf.suji_partners(t))
                 )
                 if types:
                     try:
@@ -889,7 +893,8 @@ class PairConstraintTests(unittest.TestCase):
         for rec, new, edit in pairs[:60]:
             snap, _ = replay(new)
             S = new.decision["seat"]
-            changed_events = {a["index"] for a in cf.diff_views(cf.public_view(rec), cf.public_view(new)) if "index" in a}
+            changed_events = {a["index"] for a in cf.diff_views(cf.public_view(rec), cf.public_view(new))
+                              if "index" in a}
             done = False
             for seat in range(4):
                 if seat in (S,) or done:
@@ -898,7 +903,8 @@ class PairConstraintTests(unittest.TestCase):
                     if pond.called_by is not None or snap.last_discard == (seat, i):
                         continue
                     if pond.event in {j for j in range(len(new.events)) if j in changed_events} or any(
-                        cf.public_events(new, S)[k] != cf.public_events(rec, S)[k] for k in [pond.event] if k < len(rec.events)
+                        cf.public_events(new, S)[k] != cf.public_events(rec, S)[k] for k in [pond.event]
+                        if k < len(rec.events)
                     ):
                         continue
                     for idx, tok in snap.live_remaining:
@@ -906,7 +912,9 @@ class PairConstraintTests(unittest.TestCase):
                             tampered, _ = cf.swap_origins(new, snap, pond.org, ("l", idx))
                             v = check_state(tampered, base=rec, edit=edit, engines=("library",))
                             total += 1
-                            caught += bool(v) and bool({x.code for x in v} & {"PAIR_PUBLIC_ATOMS", "PAIR_VISIBLE_COUNT_CHANGED", "PAIR_GUARD_CHANGED"})
+                            caught += bool(v) and bool({x.code for x in v} & {"PAIR_PUBLIC_ATOMS",
+                                                                              "PAIR_VISIBLE_COUNT_CHANGED",
+                                                                              "PAIR_GUARD_CHANGED"})
                             done = True
                             break
                     if done:
@@ -942,7 +950,8 @@ class PairConstraintTests(unittest.TestCase):
             pond = [p for p in snap.ponds[S] if p.called_by is None and not p.tok.endswith("r")]
             if not pond:
                 continue
-            idx = next((i for i, tok in snap.live_remaining if tok_type(tok) != tok_type(pond[0].tok) and not tok.endswith("r")), None)
+            idx = next((i for i, tok in snap.live_remaining if tok_type(tok) != tok_type(pond[0].tok)
+                        and not tok.endswith("r")), None)
             if idx is None:
                 continue
             tampered, _ = cf.swap_origins(rec, snap, pond[0].org, ("l", idx))
@@ -992,7 +1001,8 @@ class AllLegalPerturbationsPassTests(unittest.TestCase):
             types = sorted({tok_type(t.tok) for t in snap.hands[S]})
             attempts = []
             for R in [s for s in range(4) if snap.riichi_declared[s] and s != S]:
-                dang = [t for t in types if t not in safe_types_against(snap, R) and not any(p in types for p in cf.suji_partners(t))]
+                dang = [t for t in types if t not in safe_types_against(snap, R)
+                        and not any(p in types for p in cf.suji_partners(t))]
                 if dang:
                     attempts.append(("safe", lambda R=R, t=rng.choice(dang): cf.make_tile_safe(rec, R, t)))
                 attempts.append(("move+1", lambda R=R: cf.move_riichi(rec, R, +1)))
@@ -1014,7 +1024,8 @@ class AllLegalPerturbationsPassTests(unittest.TestCase):
                 if v:
                     failed.append((name, v[:2]))
         self.assertEqual(failed, [], "a legal-by-construction counterfactual was rejected")
-        for name, minimum in (("safe", 4), ("move+1", 2), ("dora_red", 10), ("points", 10), ("visible", 10), ("shift_turn", 5)):
+        for name, minimum in (("safe", 4), ("move+1", 2), ("dora_red", 10), ("points", 10), ("visible", 10),
+                              ("shift_turn", 5)):
             self.assertGreaterEqual(built[name], minimum, name)
         self.assertGreaterEqual(sum(built.values()), 100)
 
@@ -1075,7 +1086,8 @@ class ExtendedConstructorTests(unittest.TestCase):
             for R in [s for s in range(4) if snap.riichi_declared[s] and s != S]:
                 held = {tok_type(t.tok) for t in snap.hands[S]}
                 types = sorted(
-                    t for t in held if t not in safe_types_against(snap, R) and not any(p in held for p in cf.suji_partners(t))
+                    t for t in held if t not in safe_types_against(snap, R)
+                    and not any(p in held for p in cf.suji_partners(t))
                 )
                 if len(types) < 2 or built >= 12:
                     continue

@@ -6,8 +6,10 @@ counts (34 kinds, red fives folded into the fives); the red fives and the dora a
 as in `wait_roles`.
 
 Melds are given as (code, base kind) pairs: 1 chi (base kind = the lowest kind of the run), 2 pon, 3 daiminkan, 4
-kakan, 5 ankan (base kind = the kind of the triplet or the kan).  The hand is `counts13` (the concealed tiles: 13
-minus 3 per meld, a kan counting as one meld) and the melds.  The winning tile is won by ron.
+kakan, 5 ankan (base kind = the kind of the triplet or the kan).  These are the codes of the record tables
+(`recounts/README.md`); the packed training data and the answer key of the benchmark have 4 for ankan and 5 for kakan.
+The hand is `counts13` (the concealed tiles: 13 minus 3 per meld, a kan counting as one meld) and the melds.  The
+winning tile is won by ron.
 
 Rules (Tenhou): open tanyao is allowed; chanta, ittsu, sanshoku and honitsu lose one han and junchan and chinitsu
 lose one han when the hand is open; pinfu, iipeikou, ryanpeikou, chiitoitsu, kokushi and the nine gates need a

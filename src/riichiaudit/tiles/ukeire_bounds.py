@@ -900,7 +900,8 @@ def build_certificate(copies_limits=(4, 3, 2)):
         "conventions": {
             "hand": "concealed 13 tiles, 34 kinds, at most four copies of a kind, red fives folded",
             "shanten": "structural regular form: 8 - max over decompositions of 2m + min(t, 4 - m) + p",
-            "effective_draw": "a kind held at most three times whose draw leaves 14 tiles at structural " "value 8; kinds counts such kinds, copies counts 4 minus the copies in hand",
+            "effective_draw": "a kind held at most three times whose draw leaves 14 tiles at structural value 8; "
+                              "kinds counts such kinds, copies counts 4 minus the copies in hand",
             "atoms": "saturated decompositions (m, t, p, f) at value 7; C, H, N, T",
             "classes": "C complete (C); S surplus (N, with branch SH = H and SN = N without H); T taatsu-over (T)",
             "calibers": "overlap: has a decomposition of the kind; exclusive: first of C, T, S",

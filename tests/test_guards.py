@@ -59,7 +59,8 @@ def test_retired_function_raises(tmp_path, monkeypatch):
     monkeypatch.syspath_prepend(str(tmp_path))
     monkeypatch.setattr(retired, "RETIRED", {})
     monkeypatch.setattr(sys, "meta_path", list(sys.meta_path))
-    retired.register("old_module_for_test", "bad", "it is wrong", when=lambda a, k: bool(a[0] if a else k.get("x", True)))
+    retired.register("old_module_for_test", "bad", "it is wrong", when=lambda a,
+                     k: bool(a[0] if a else k.get("x", True)))
     retired.install()
     import old_module_for_test as old
 

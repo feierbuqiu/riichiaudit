@@ -1,9 +1,10 @@
-"""Does cutting a lone terminal first change what you draw later?  Checked on fixed walls.
+"""Does discarding a lone terminal first change what is drawn later?  Checked on fixed walls.
 
-The dealer either discards an isolated terminal or an ordinary tile first and then plays the same fixed rule; both arms
-draw from the same wall positions.  The module proves on a small case that the future draws do not depend on the
-discard, checks this on random walls, compares how fast both arms reach tenpai, and lists three hands where the two
-first discards differ in ukeire in either direction.
+The dealer discards either an isolated terminal (1 or 9) or a middle tile (2 to 8) first and then plays the same fixed
+rule; both arms draw from the same wall positions.  The module proves on a small case that the future draws do not
+depend on the discard, checks this on random walls, compares how fast both arms reach tenpai, and lists three hands in
+which the two first discards differ in ukeire in either direction.  The proof holds for honours as well; the random
+walls compare terminals with middle tiles only.
 
     python -m riichiaudit.tiles.draw_mechanism --samples 100000
 """

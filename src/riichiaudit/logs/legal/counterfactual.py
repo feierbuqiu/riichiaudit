@@ -436,7 +436,8 @@ def check_pair(base: Record, cf: Record, edit: EditRecord | None) -> list[Violat
             out.append(
                 Violation(
                     "PAIR_GUARD_CHANGED", 4,
-                    f"{edit.kind}: {key} changed for tile types {sorted({x[1] for x in stray})} that are not the target " f"({sorted(set(edit.class_types))})",
+                    f"{edit.kind}: {key} changed for tile types {sorted({x[1] for x in stray})} that are not the "
+                    f"target ({sorted(set(edit.class_types))})",
                 )
             )
     for name in edit.params.get("keep_gaps", []):
@@ -470,7 +471,8 @@ def check_pair(base: Record, cf: Record, edit: EditRecord | None) -> list[Violat
         out.append(
             Violation(
                 "PAIR_VISIBLE_COUNT_CHANGED", 4,
-                f"{edit.kind}: visible counts of tile types {stray_types} changed, only {sorted(edit.touched_types)} may",
+                f"{edit.kind}: visible counts of tile types {stray_types} changed, only "
+                f"{sorted(edit.touched_types)} may",
             )
         )
     exp = edit.expected_atoms
@@ -480,7 +482,8 @@ def check_pair(base: Record, cf: Record, edit: EditRecord | None) -> list[Violat
             out.append(
                 Violation(
                     "PAIR_PUBLIC_ATOMS", 2,
-                    f"{edit.kind}: the decider sees {len(atoms)} changes in the public history, expected {exp['count']}",
+                    f"{edit.kind}: the decider sees {len(atoms)} changes in the public history, expected "
+                    f"{exp['count']}",
                 )
             )
         if "count_range" in exp and not (exp["count_range"][0] <= len(atoms) <= exp["count_range"][1]):
@@ -966,7 +969,8 @@ def adjust_dora(
             options.append((new_dora, loc))
     if not options:
         raise Infeasible(
-            "no hidden tile turns the indicator into a dora type that changes the decider's count by the requested amount"
+            "no hidden tile turns the indicator into a dora type that changes the decider's count by the requested "
+            "amount"
         )
     for new_dora, loc in _shuffled(options, rng):
         cf, relabels = swap_origins(rec, snap, ind_origin, loc.origin)

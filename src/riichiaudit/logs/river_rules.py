@@ -222,7 +222,8 @@ def check_rewrite(before, after, seat, change, **options):
     if change == "order":
         for a in range(4):
             def bag(events, a=a):
-                return Counter((e["pai"], e["tsumogiri"]) for n, e in enumerate(events) if n in moved and e["actor"] == a)
+                return Counter((e["pai"], e["tsumogiri"]) for n,
+                               e in enumerate(events) if n in moved and e["actor"] == a)
 
             need(bag(before) == bag(after), "the moved tiles are not the same")
     return len(moved)

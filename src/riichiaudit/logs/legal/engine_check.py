@@ -101,7 +101,8 @@ def _riichienv_shanten_cross(rec: Record, snap: Snapshot) -> list[Violation]:
             out.append(
                 _v(
                     "ENGINE_SHANTEN_DISAGREE",
-                    f"seat {seat}: mahjong library shanten {ours}, RiichiEnv shanten {theirs} for {format_tiles(tokens)}"
+                    f"seat {seat}: mahjong library shanten {ours}, RiichiEnv shanten {theirs} for "
+                    f"{format_tiles(tokens)}"
                 )
             )
     return out
@@ -185,7 +186,8 @@ def riichienv_replay_check(rec: Record) -> list[Violation]:
             if env.current_player != actor or "WaitAct" not in phase:
                 return fail(
                     "ENGINE_TURN",
-                    f"RiichiEnv expects seat {env.current_player} (phase {phase}) but the record draws for seat {actor}",
+                    f"RiichiEnv expects seat {env.current_player} (phase {phase}) but the record draws for "
+                    f"seat {actor}",
                     i
                 )
             drawn = env.drawn_tile
@@ -239,7 +241,8 @@ def riichienv_replay_check(rec: Record) -> list[Violation]:
                         if call is None:
                             return fail(
                                 "ENGINE_ILLEGAL_ACTION",
-                                f"{nxt['type']} {nxt.get('consumed')} by seat {caller} is not a legal claim in RiichiEnv",
+                                f"{nxt['type']} {nxt.get('consumed')} by seat {caller} is not a legal claim in "
+                                "RiichiEnv",
                                 i
                             )
                         step_actions = {caller: call}

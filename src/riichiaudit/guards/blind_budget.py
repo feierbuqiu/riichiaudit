@@ -1,9 +1,15 @@
-"""How many seeds does a confirmation run need?  Planning only, from blinded pilot summaries: no access to the results.
+"""How many seeds does a confirmation run need?
 
     python -m riichiaudit.guards.blind_budget --primary-sd90 40 --gap-sd90 30 --seconds 20 --threshold 10
 
-Rows of pilot data are per-seed averages over the four seat rotations.  With two effects to show (mode "joint"), each is
-given 0.90 power, so both together have at least 0.80 by the union bound.
+The plan is made from the spread of a pilot run alone, so that whoever plans does not learn which side is ahead:
+``estimate`` subtracts the averages before anything else and reports only the spreads (upper 90% bounds), the seeds
+needed and the hours they take.  A row of pilot data is the average of one seed over the four seat rotations.
+``--threshold`` is the smallest effect worth finding, in the unit of the data.
+
+With one effect to show (``--mode primary``) the power is 0.80.  With two (``joint``) each is given 0.90, so that both
+together have at least 0.80.  The tests are two-sided at 1%, divided between the two effects in ``joint``.  Exit status
+2 when the budget (``--cap`` seeds, ``--hours``) is too small.
 """
 
 from __future__ import annotations

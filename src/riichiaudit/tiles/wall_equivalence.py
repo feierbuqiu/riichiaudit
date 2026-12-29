@@ -1,10 +1,10 @@
 """A wall arranged in advance and a random choice at each draw give every course of a hand the same probability.
 
-Appendix A.3 of the tile-reading paper proves this for the real game. This program verifies it exactly on a small game in
-which a claim skips a draw. The wall has eight tiles (three a, three b, two c). Two players receive two tiles each, then
-draw and discard in turn; three tiles of one kind win. A player who holds the kind that is discarded may claim it once:
-the pair is set aside, the player discards at once, and the next draw goes to the opponent. Three ways of playing, one of
-them with random choices, are combined in pairs.
+Appendix A.3 of the tile-reading paper proves this for the real game. This program verifies it exactly on a small game
+in which a claim skips a draw. The wall has eight tiles (three a, three b, two c). Two players receive two tiles each,
+then draw and discard in turn; three tiles of one kind win. A player who holds the kind that is discarded may claim it
+once: the pair is set aside, the player discards at once, and the next draw goes to the opponent. Three ways of playing,
+one of them with random choices, are combined in pairs.
 
 * Wall: all 560 different arrangements are played out, each with probability 1/560.
 * Urn: whenever a tile is needed, every tile not yet turned up is equally likely; all branches are followed.
@@ -132,7 +132,8 @@ def main() -> None:
     results = [compare(first, second) for first, second in product(PLAYERS, repeat=2)]
     print(f"{'players':<48}{'courses':>8}{'a draw is skipped':>19}{'same probabilities':>20}")
     for r in results:
-        print(f"{' / '.join(r['players']):<48}{r['courses']:>8}{r['skipped']:>19.3f}{'yes' if r['equal'] else 'NO':>20}")
+        equal = "yes" if r["equal"] else "NO"
+        print(f"{' / '.join(r['players']):<48}{r['courses']:>8}{r['skipped']:>19.3f}{equal:>20}")
     if not all(r["equal"] for r in results):
         raise SystemExit("the two ways of dealing differ")
 

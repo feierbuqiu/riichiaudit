@@ -2,12 +2,10 @@
 
 A study is frozen twice.
   First freeze    after the question is fixed and before any data are opened: the plan, the definitions it uses (a
-  table or
-                  code), and any old totals it compares with (an asset already held by an older record is named by that
-                  record's id instead of a hash).
+                  table or code), and any old totals it compares with (an asset already held by an older record is
+                  named by that record's id instead of a hash).
   Second freeze   after the discovery set has produced its table and before the test set is opened: the first
-  record, the
-                  scripts that make the tables, and the discovery result.
+                  record, the scripts that make the tables, and the discovery result.
 Hashes:
   file       SHA-256 of the bytes;
   manifest   lines "<sha256>  <relative POSIX path>\\n" sorted by path, SHA-256 of their UTF-8 bytes;
@@ -280,7 +278,8 @@ def verify(record_path, root=Path("."), chain: bool = True) -> list[str]:
     except (TypeError, ValueError):
         problems.append("the record cannot be turned into canonical JSON")
     prev = record.get("previous_freeze")
-    if record.get("freeze_no") == 2 and isinstance(prev, dict) and {"path", "sha256", "lock_bundle_sha256"} <= set(prev):
+    needed = {"path", "sha256", "lock_bundle_sha256"}
+    if record.get("freeze_no") == 2 and isinstance(prev, dict) and needed <= set(prev):
         problems += _previous_problems(record, prev, root, chain)
     return problems
 
@@ -295,7 +294,7 @@ def _previous_problems(record: dict, prev: dict, root: Path, chain: bool) -> lis
     first = json.loads(prev_file.read_text(encoding="utf-8"))
     if first.get("lock_bundle_sha256") != prev["lock_bundle_sha256"]:
         problems.append("lock_bundle_sha256 of the first record differs from the one recorded in the second")
-    if first.get("freeze_no") != 1 or first.get("study") != record["study"] or first.get("version") != record["version"]:
+    if first.get("freeze_no") != 1 or any(first.get(k) != record[k] for k in ("study", "version")):
         problems.append("previous_freeze is not the first record of this study and version")
     elif (isinstance(first.get("locked_at_utc"), str) and isinstance(record.get("locked_at_utc"), str)
           and first["locked_at_utc"] > record["locked_at_utc"]):

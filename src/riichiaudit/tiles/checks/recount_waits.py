@@ -188,7 +188,7 @@ def main(output):
         common_one_shanten_examples=compare_regular(), **small_certificates()
     )
     publish(output, canonical(result)+b"\n")
-    print(json.dumps({k:v for k,v in result.items() if k not in {"suji", "wall"}}, ensure_ascii=False))
+    print(json.dumps({k: v for k, v in result.items() if k not in {"suji", "wall"}}, ensure_ascii=False))
 
 
 if __name__ == "__main__":

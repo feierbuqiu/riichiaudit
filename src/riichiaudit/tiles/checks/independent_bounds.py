@@ -167,6 +167,7 @@ def histogram():
 
 # ---------- effective draws hand by hand ----------
 
+
 def parse(text):
     counts = [0] * 34
     digits = []

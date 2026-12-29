@@ -4,3 +4,4 @@
 *.npz binary
 *.gz binary
 *.safetensors binary
+*.n4 binary

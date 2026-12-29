@@ -1,1 +1,1 @@
-"""What a hand can win on: shanten, waits and yaku."""
+"""Game logs: replaying, checking, building questions and legal test positions."""

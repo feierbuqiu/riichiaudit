@@ -1,1 +1,1 @@
-"""The numbering of tiles shared by all parts of the package."""
+"""Tile analysis: shanten and waits, hand value, ukeire bounds and related proofs."""

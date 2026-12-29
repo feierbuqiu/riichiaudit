@@ -1,0 +1,329 @@
+{
+  "cross": {
+    "(1, 'chi', False, 'both', False, True)": 18144,
+    "(1, 'chi', True, 'only_new', False, False)": 10584,
+    "(1, 'pon', False, 'both', True, True)": 12312,
+    "(1, 'pon', True, 'both', True, False)": 5880,
+    "(2, 'chi', False, 'both', False, True)": 18144,
+    "(2, 'chi', True, 'only_new', False, False)": 10584,
+    "(2, 'pon', False, 'both', False, True)": 12312,
+    "(2, 'pon', True, 'only_new', False, False)": 5880,
+    "(3, 'chi', False, 'only_new', False, False)": 18144,
+    "(3, 'chi', True, 'only_new', False, False)": 10584,
+    "(3, 'pon', False, 'both', False, True)": 12312,
+    "(3, 'pon', True, 'only_new', False, False)": 5880,
+    "(4, 'chi', False, 'only_new', False, False)": 18144,
+    "(4, 'chi', True, 'only_new', False, False)": 10584,
+    "(4, 'pon', False, 'only_new', False, False)": 12312,
+    "(4, 'pon', True, 'only_new', False, False)": 5880
+  },
+  "distinct_signatures": 12146,
+  "examples": {
+    "(1, 'chi', False, False, False, False, False)": [
+      "2m 3m 1m 2m 3m",
+      "2m 2m 4m 5m 5m 5m 5m C C C"
+    ],
+    "(1, 'chi', False, False, True, False, False)": [
+      "2m 3m 1m 2m 4m",
+      "3m 5m 1s 1s 2s 2s 3s 3s C C"
+    ],
+    "(1, 'chi', False, False, True, False, True)": [
+      "2m 3m 1m 2m 1m",
+      "1m P P P F F F C C C"
+    ],
+    "(1, 'chi', False, False, True, True, True)": [
+      "2m 3m 1m 2m 1m",
+      "1m 1m 2m 3m F F F C C C"
+    ],
+    "(1, 'chi', False, True, False, False, False)": [
+      "2m 3m 1m 2m E",
+      "E P P P F F F C C C"
+    ],
+    "(1, 'chi', False, True, True, False, False)": [
+      "2m 3m 1m 2m E",
+      "1s 1s 2s 2s 3s 3s E E C C"
+    ],
+    "(1, 'chi', False, True, True, False, True)": [
+      "2m 3m 1m 2m E",
+      "1m 1m E E F F F C C C"
+    ],
+    "(1, 'chi', False, True, True, True, True)": [
+      "2m 3m 1m 2m E",
+      "3m 3m E E F F F C C C"
+    ],
+    "(1, 'chi', True, False, False, False, False)": [
+      "2m 3m 1m 1p 1s",
+      "1s P P P F F F C C C"
+    ],
+    "(1, 'chi', True, False, True, True, True)": [
+      "2m 3m 1m 1p 1s",
+      "1m 1m 1m 1p 1p 2s 3s C C C"
+    ],
+    "(1, 'chi', True, True, False, False, False)": [
+      "2m 3m 1m 1p E",
+      "E P P P F F F C C C"
+    ],
+    "(1, 'pon', False, False, False, False, False)": [
+      "1m 1m 1m 2m 3m",
+      "2m 4m P P F F F C C C"
+    ],
+    "(1, 'pon', False, False, True, False, False)": [
+      "1m 1m 1m 2m 3m",
+      "2m 4m 1s 1s 2s 2s 3s 3s C C"
+    ],
+    "(1, 'pon', False, False, True, False, True)": [
+      "1m 1m 1m 2m 1m",
+      "2m 3m P P F F F C C C"
+    ],
+    "(1, 'pon', False, False, True, True, True)": [
+      "1m 1m 1m 2m 1m",
+      "2m 2m 2m 3m F F F C C C"
+    ],
+    "(1, 'pon', False, True, False, False, False)": [
+      "1m 1m 1m 2m E",
+      "E P P P F F F C C C"
+    ],
+    "(1, 'pon', False, True, True, False, False)": [
+      "1m 1m 1m 2m E",
+      "1s 1s 2s 2s 3s 3s E E C C"
+    ],
+    "(1, 'pon', False, True, True, False, True)": [
+      "1m 1m 1m 2m E",
+      "3m 3m E E F F F C C C"
+    ],
+    "(1, 'pon', False, True, True, True, True)": [
+      "1m 1m 1m 2m E",
+      "1m 2m 3m 3m 3m E E C C C"
+    ],
+    "(1, 'pon', True, False, False, False, False)": [
+      "1m 1m 1m 1p 1s",
+      "1s P P P F F F C C C"
+    ],
+    "(1, 'pon', True, False, True, False, False)": [
+      "1m 1m 1m 1p 1s",
+      "2m 2m 3m 3m 4m 4m 1s 1s C C"
+    ],
+    "(1, 'pon', True, False, True, True, True)": [
+      "1m 1m 1m 1p 1s",
+      "1p 1p 2s 3s F F F C C C"
+    ],
+    "(1, 'pon', True, True, False, False, False)": [
+      "1m 1m 1m 1p E",
+      "E P P P F F F C C C"
+    ],
+    "(1, 'pon', True, True, True, False, False)": [
+      "1m 1m 1m 1p E",
+      "1s 1s 2s 2s 3s 3s E E C C"
+    ],
+    "(2, 'chi', False, False, False, False, False)": [
+      "2m 3m 1m 2m 3m",
+      "2m 2m 4m 5m 5m 5m 5m"
+    ],
+    "(2, 'chi', False, False, True, False, True)": [
+      "2m 3m 1m 2m 1m",
+      "1m F F F C C C"
+    ],
+    "(2, 'chi', False, False, True, True, True)": [
+      "2m 3m 1m 2m 1m",
+      "1m 1m 2m 3m C C C"
+    ],
+    "(2, 'chi', False, True, False, False, False)": [
+      "2m 3m 1m 2m E",
+      "E F F F C C C"
+    ],
+    "(2, 'chi', False, True, True, False, True)": [
+      "2m 3m 1m 2m E",
+      "1m 1m E E C C C"
+    ],
+    "(2, 'chi', False, True, True, True, True)": [
+      "2m 3m 1m 2m E",
+      "3m 3m E E C C C"
+    ],
+    "(2, 'chi', True, False, False, False, False)": [
+      "2m 3m 1m 1p 1s",
+      "1s F F F C C C"
+    ],
+    "(2, 'chi', True, False, True, True, True)": [
+      "2m 3m 1m 1p 1s",
+      "1m 1m 1m 1p 1p 2s 3s"
+    ],
+    "(2, 'chi', True, True, False, False, False)": [
+      "2m 3m 1m 1p E",
+      "E F F F C C C"
+    ],
+    "(2, 'pon', False, False, False, False, False)": [
+      "1m 1m 1m 2m 3m",
+      "2m 4m F F C C C"
+    ],
+    "(2, 'pon', False, False, True, False, True)": [
+      "1m 1m 1m 2m 1m",
+      "2m 3m F F C C C"
+    ],
+    "(2, 'pon', False, False, True, True, True)": [
+      "1m 1m 1m 2m 1m",
+      "2m 2m 2m 3m C C C"
+    ],
+    "(2, 'pon', False, True, False, False, False)": [
+      "1m 1m 1m 2m E",
+      "E F F F C C C"
+    ],
+    "(2, 'pon', False, True, True, False, True)": [
+      "1m 1m 1m 2m E",
+      "3m 3m E E C C C"
+    ],
+    "(2, 'pon', False, True, True, True, True)": [
+      "1m 1m 1m 2m E",
+      "1m 2m 3m 3m 3m E E"
+    ],
+    "(2, 'pon', True, False, False, False, False)": [
+      "1m 1m 1m 1p 1s",
+      "1s F F F C C C"
+    ],
+    "(2, 'pon', True, False, True, True, True)": [
+      "1m 1m 1m 1p 1s",
+      "1p 1p 2s 3s C C C"
+    ],
+    "(2, 'pon', True, True, False, False, False)": [
+      "1m 1m 1m 1p E",
+      "E F F F C C C"
+    ],
+    "(3, 'chi', False, False, False, False, False)": [
+      "2m 3m 1m 2m 4m",
+      "3m 5m C C"
+    ],
+    "(3, 'chi', False, False, True, False, True)": [
+      "2m 3m 1m 2m 1m",
+      "1m C C C"
+    ],
+    "(3, 'chi', False, False, True, True, True)": [
+      "2m 3m 1m 2m 1m",
+      "1m 1m 2m 3m"
+    ],
+    "(3, 'chi', False, True, False, False, False)": [
+      "2m 3m 1m 2m E",
+      "E C C C"
+    ],
+    "(3, 'chi', False, True, True, False, True)": [
+      "2m 3m 1m 2m E",
+      "1m 1m E E"
+    ],
+    "(3, 'chi', False, True, True, True, True)": [
+      "2m 3m 1m 2m E",
+      "3m 3m E E"
+    ],
+    "(3, 'chi', True, False, False, False, False)": [
+      "2m 3m 1m 1p 1s",
+      "1s C C C"
+    ],
+    "(3, 'chi', True, True, False, False, False)": [
+      "2m 3m 1m 1p E",
+      "E C C C"
+    ],
+    "(3, 'pon', False, False, False, False, False)": [
+      "1m 1m 1m 2m 3m",
+      "2m 4m C C"
+    ],
+    "(3, 'pon', False, False, True, False, True)": [
+      "1m 1m 1m 2m 1m",
+      "2m 3m C C"
+    ],
+    "(3, 'pon', False, False, True, True, True)": [
+      "1m 1m 1m 2m 1m",
+      "2m 2m 2m 3m"
+    ],
+    "(3, 'pon', False, True, False, False, False)": [
+      "1m 1m 1m 2m E",
+      "E C C C"
+    ],
+    "(3, 'pon', False, True, True, False, True)": [
+      "1m 1m 1m 2m E",
+      "3m 3m E E"
+    ],
+    "(3, 'pon', False, True, True, True, True)": [
+      "1m 1m 1m 4m E",
+      "1m 2m 3m E"
+    ],
+    "(3, 'pon', True, False, False, False, False)": [
+      "1m 1m 1m 1p 1s",
+      "1s C C C"
+    ],
+    "(3, 'pon', True, False, True, True, True)": [
+      "1m 1m 1m 1p 1s",
+      "1p 1p 2s 3s"
+    ],
+    "(3, 'pon', True, True, False, False, False)": [
+      "1m 1m 1m 1p E",
+      "E C C C"
+    ],
+    "(4, 'chi', False, False, False, False, False)": [
+      "2m 3m 1m 2m 6m",
+      "6m"
+    ],
+    "(4, 'chi', False, False, True, False, True)": [
+      "2m 3m 1m 2m 1m",
+      "1m"
+    ],
+    "(4, 'chi', False, False, True, True, True)": [
+      "2m 3m 1m 2m 3m",
+      "3m"
+    ],
+    "(4, 'chi', False, True, False, False, False)": [
+      "2m 3m 1m 2m E",
+      "E"
+    ],
+    "(4, 'chi', True, False, False, False, False)": [
+      "2m 3m 1m 1p 1s",
+      "1s"
+    ],
+    "(4, 'chi', True, True, False, False, False)": [
+      "2m 3m 1m 1p E",
+      "E"
+    ],
+    "(4, 'pon', False, False, False, False, False)": [
+      "1m 1m 1m 2m 5m",
+      "5m"
+    ],
+    "(4, 'pon', False, False, True, False, True)": [
+      "1m 1m 1m 2m 3m",
+      "3m"
+    ],
+    "(4, 'pon', False, True, False, False, False)": [
+      "1m 1m 1m 2m E",
+      "E"
+    ],
+    "(4, 'pon', True, False, False, False, False)": [
+      "1m 1m 1m 1p 1s",
+      "1s"
+    ],
+    "(4, 'pon', True, True, False, False, False)": [
+      "1m 1m 1m 1p E",
+      "E"
+    ]
+  },
+  "total": {
+    "1": {
+      "both": 93342,
+      "neither": 237,
+      "old_only_via_seven_pairs": 5880,
+      "only_new": 10584,
+      "only_old": 282
+    },
+    "2": {
+      "both": 87042,
+      "neither": 237,
+      "only_new": 16884,
+      "only_old": 282
+    },
+    "3": {
+      "both": 58056,
+      "neither": 237,
+      "only_new": 45798,
+      "only_old": 354
+    },
+    "4": {
+      "neither": 1122,
+      "only_new": 96798,
+      "only_old": 6525
+    }
+  }
+}

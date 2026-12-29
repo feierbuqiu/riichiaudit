@@ -1,0 +1,13 @@
+[workspace]
+resolver = "2"
+members = ["shape-kernel", "habit", "ukeire-census", "ukeire-shapes"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[profile.release]
+opt-level = 3
+panic = "abort"

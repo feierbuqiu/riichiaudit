@@ -27,3 +27,6 @@ part-*.npz
 /my_benchmark/
 /tmp/
 .env
+
+# Rust
+target/

@@ -1,0 +1,24 @@
+# Example rules, to show the format (see engine.py for every word of the language).
+rules:
+  - rule_id: EX-001
+    scope: riichi
+    text: A number from 2 to 8 (not 5) cut by hand among the first six discards makes the next tile outward safer.
+    clue:
+      slots:
+        E: {at: {scan: {idx: [1, 6]}}, tile: {kind: number, num: [2, 3, 4, 6, 7, 8]}, tsu: tedashi}
+    conclusion:
+      tiles: {of: E, fn: outer1}
+  - rule_id: EX-002
+    scope: riichi
+    text: A tile whose two-sided waits are all blocked by four visible copies (no chance) is safer.
+    clue: {}
+    conclusion:
+      tiles: {fn: no_chance}
+  - rule_id: EX-003
+    scope: riichi
+    text: A dora riichi tile cut by hand points to the two tiles on its suji line.
+    clue:
+      slots:
+        D: {at: decl, tile: {kind: number, dora: true}, tsu: tedashi}
+    conclusion:
+      tiles: {of: D, fn: suji}

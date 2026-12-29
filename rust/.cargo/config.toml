@@ -1,0 +1,4 @@
+# Build for the processor of this machine: the habit program then uses AVX2 and FMA where the processor has them.
+# The results are the same either way; without FMA they are only computed much more slowly.
+[build]
+rustflags = ["-C", "target-cpu=native"]

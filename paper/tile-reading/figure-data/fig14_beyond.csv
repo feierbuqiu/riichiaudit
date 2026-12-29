@@ -1,0 +1,87 @@
+panel,series,split,category,value,ci99_low,ci99_high,n
+a,exact,exact,1,14.7541,,,
+a,count x one-tile chance,linear,1,14.7541,,,
+a,exact,exact,2,27.4353,,,
+a,count x one-tile chance,linear,2,29.5082,,,
+a,exact,exact,3,38.32,,,
+a,count x one-tile chance,linear,3,44.2623,,,
+a,exact,exact,4,47.6498,,,
+a,count x one-tile chance,linear,4,59.0164,,,
+a,exact,exact,5,55.6354,,,
+a,count x one-tile chance,linear,5,73.7705,,,
+a,exact,exact,6,62.4607,,,
+a,count x one-tile chance,linear,6,88.5246,,,
+a,exact,exact,7,68.2858,,,
+a,count x one-tile chance,linear,7,103.279,,,
+a,exact,exact,8,73.2497,,,
+a,count x one-tile chance,linear,8,118.033,,,
+a,exact,exact,9,77.4735,,,
+a,count x one-tile chance,linear,9,132.787,,,
+a,exact,exact,10,81.0618,,,
+a,count x one-tile chance,linear,10,147.541,,,
+a,exact,exact,11,84.1054,,,
+a,count x one-tile chance,linear,11,162.295,,,
+a,exact,exact,12,86.6829,,,
+a,count x one-tile chance,linear,12,177.049,,,
+a,exact,exact,13,88.8621,,,
+a,count x one-tile chance,linear,13,191.803,,,
+a,exact,exact,14,90.7014,,,
+a,count x one-tile chance,linear,14,206.557,,,
+a,exact,exact,15,92.2511,,,
+a,count x one-tile chance,linear,15,221.311,,,
+a,exact,exact,16,93.5547,,,
+a,count x one-tile chance,linear,16,236.066,,,
+b,two-sided,test,1300 or less,1185.49,951.584,1419.39,4734
+b,two-sided,test,1301-2000,1549.76,1372.89,1726.63,4788
+b,two-sided,test,2001-2600,1852.81,1640.84,2064.78,4523
+b,two-sided,test,2601-3900,1759.89,1475.96,2043.81,4778
+b,two-sided,test,3901-5200,1029.33,668.944,1389.72,4567
+b,two-sided,test,5201-7700,799.45,429.987,1168.91,4762
+b,two-sided,test,mangan,346.264,13.6689,678.86,4646
+b,two-sided,test,haneman,-273.997,-686.26,138.266,4315
+b,two-sided,test,baiman or more,-1252.19,-2739.88,235.494,733
+b,gukei wait,test,1300 or less,486.902,229.438,744.367,6569
+b,gukei wait,test,1301-2000,632.987,35.2611,1230.71,3957
+b,gukei wait,test,2001-2600,820.421,547.419,1093.42,6811
+b,gukei wait,test,2601-3900,1094.92,451.95,1737.9,4161
+b,gukei wait,test,3901-5200,-178.157,-413.741,57.427,6951
+b,gukei wait,test,5201-7700,205.846,-732.865,1144.56,3834
+b,gukei wait,test,mangan,-286.744,-600.014,26.5264,7019
+b,gukei wait,test,haneman,-1110.43,-1745.71,-475.152,3736
+b,gukei wait,test,baiman or more,-1282.17,-2899.3,334.969,750
+b,honour wait,test,1300 or less,1762.54,1290.45,2234.63,617
+b,honour wait,test,1301-2000,1712.49,988.705,2436.28,1338
+b,honour wait,test,2001-2600,2125.12,1273.72,2976.51,801
+b,honour wait,test,2601-3900,2282.35,1830.27,2734.44,1327
+b,honour wait,test,3901-5200,1400.91,955.024,1846.8,943
+b,honour wait,test,5201-7700,1078.49,436.473,1720.51,1511
+b,honour wait,test,mangan,1249.61,425.168,2074.05,1690
+b,honour wait,test,haneman,692.48,18.6515,1366.31,1225
+b,honour wait,test,baiman or more,-333.25,-2161.44,1494.94,400
+b,two-sided,train,1300 or less,1111.04,866.694,1355.39,4721
+b,two-sided,train,1301-2000,1617.44,1367.42,1867.45,4795
+b,two-sided,train,2001-2600,1741.42,1598.32,1884.52,4505
+b,two-sided,train,2601-3900,1771.89,1495.49,2048.29,4786
+b,two-sided,train,3901-5200,1116.27,807.391,1425.15,4580
+b,two-sided,train,5201-7700,932.087,560.792,1303.38,4776
+b,two-sided,train,mangan,480.266,70.5545,889.978,4664
+b,two-sided,train,haneman,-412.448,-872.387,47.4916,4320
+b,two-sided,train,baiman or more,-1332.65,-2853.53,188.231,732
+b,gukei wait,train,1300 or less,636.56,352.986,920.135,6572
+b,gukei wait,train,1301-2000,1013.98,399.328,1628.63,3968
+b,gukei wait,train,2001-2600,846.471,585.376,1107.57,6849
+b,gukei wait,train,2601-3900,672.325,75.4775,1269.17,4098
+b,gukei wait,train,3901-5200,-144.198,-470.003,181.606,6968
+b,gukei wait,train,5201-7700,237.426,-680.831,1155.68,3891
+b,gukei wait,train,mangan,-191.115,-690.714,308.485,6982
+b,gukei wait,train,haneman,-617.622,-1284.7,49.4526,3772
+b,gukei wait,train,baiman or more,-2293.74,-3578.94,-1008.53,751
+b,honour wait,train,1300 or less,1780.37,1134.95,2425.78,645
+b,honour wait,train,1301-2000,2062.12,1250.48,2873.76,1336
+b,honour wait,train,2001-2600,2262.62,1723.46,2801.78,838
+b,honour wait,train,2601-3900,2318.63,1785.77,2851.5,1343
+b,honour wait,train,3901-5200,1578.88,873.373,2284.38,935
+b,honour wait,train,5201-7700,1010.8,234.049,1787.55,1545
+b,honour wait,train,mangan,928.628,414.917,1442.34,1689
+b,honour wait,train,haneman,435.795,-510.502,1382.09,1250
+b,honour wait,train,baiman or more,1050.24,-873.571,2974.05,414

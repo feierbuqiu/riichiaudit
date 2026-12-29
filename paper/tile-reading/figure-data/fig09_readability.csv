@@ -1,0 +1,17 @@
+row,series,value,ci99_low,ci99_high
+"1 Tenpai status, no riichi",table,0.75,0.54,0.96
+"1 Tenpai status, no riichi",our model,14.7,14.04,15.36
+"2 Deal-in probability, riichi",table,3.16,2.83,3.48
+"2 Deal-in probability, riichi",our model,7.11,6.38,7.85
+"2 Deal-in probability, early open hand",table,-0.77,-2.39,0.84
+"2 Deal-in probability, early open hand",our model,10.03,7.72,12.33
+"2 Deal-in probability, late open hand",table,2.3,1.89,2.71
+"2 Deal-in probability, late open hand",our model,15.93,15.0,16.85
+4 Claim probability,table,9.47,8.46,10.49
+4 Claim probability,our model,18.87,17.54,20.2
+5 Wall content,table,3.12,3.06,3.17
+5 Wall content,our model,4.8,4.74,4.86
+6 Release probability,table,3.32,3.22,3.41
+6 Release probability,our model,4.39,4.29,4.5
+"7 Push/fold stance, after a riichi",table,3.72,2.69,4.76
+"7 Push/fold stance, after a riichi",our model,31.33,28.71,33.94

@@ -1,0 +1,63 @@
+panel,series,x,value
+a,4 and 6 without suji,18,7.3
+a,4 and 6 without suji,16,9.2
+a,4 and 6 without suji,14,10.8
+a,4 and 6 without suji,12,12.7
+a,4 and 6 without suji,11,13.8
+a,4 and 6 without suji,10,15.1
+a,4 and 6 without suji,8,18.3
+a,4 and 6 without suji,7,20.3
+a,4 and 6 without suji,6,22.9
+a,4 and 6 without suji,4,30.2
+a,1 and 9 without suji,18,4.1
+a,1 and 9 without suji,16,4.9
+a,1 and 9 without suji,14,5.8
+a,1 and 9 without suji,12,7.0
+a,1 and 9 without suji,11,7.7
+a,1 and 9 without suji,10,8.5
+a,1 and 9 without suji,8,10.6
+a,1 and 9 without suji,7,11.9
+a,1 and 9 without suji,6,13.5
+a,1 and 9 without suji,4,17.9
+a,"4 and 6 without suji, book",18,7.1
+a,"4 and 6 without suji, book",17,7.9
+a,"4 and 6 without suji, book",16,8.8
+a,"4 and 6 without suji, book",15,9.7
+a,"4 and 6 without suji, book",14,10.6
+a,"4 and 6 without suji, book",13,11.5
+a,"4 and 6 without suji, book",12,12.5
+a,"4 and 6 without suji, book",11,13.6
+a,"4 and 6 without suji, book",10,14.8
+a,"4 and 6 without suji, book",9,16.2
+a,"4 and 6 without suji, book",8,17.9
+a,"4 and 6 without suji, book",7,19.8
+a,"4 and 6 without suji, book",6,22.1
+a,"4 and 6 without suji, book",5,25.1
+a,"4 and 6 without suji, book",4,28.6
+a,"1 and 9 without suji, book",18,3.6
+a,"1 and 9 without suji, book",17,4.2
+a,"1 and 9 without suji, book",16,4.7
+a,"1 and 9 without suji, book",15,5.1
+a,"1 and 9 without suji, book",14,5.6
+a,"1 and 9 without suji, book",13,6.2
+a,"1 and 9 without suji, book",12,6.8
+a,"1 and 9 without suji, book",11,7.5
+a,"1 and 9 without suji, book",10,8.3
+a,"1 and 9 without suji, book",9,9.2
+a,"1 and 9 without suji, book",8,10.3
+a,"1 and 9 without suji, book",7,11.5
+a,"1 and 9 without suji, book",6,12.9
+a,"1 and 9 without suji, book",5,14.8
+a,"1 and 9 without suji, book",4,17.0
+b,riichi,below 10,7.5
+b,"open hand, tenpai",below 10,5.8
+b,riichi,10–20,11.8
+b,"open hand, tenpai",10–20,10.3
+b,riichi,20–35,17.1
+b,"open hand, tenpai",20–35,15.4
+b,riichi,35–45,22.7
+b,"open hand, tenpai",35–45,20.2
+b,riichi,45–60,26.5
+b,"open hand, tenpai",45–60,23.4
+b,riichi,60 or more,30.6
+b,"open hand, tenpai",60 or more,26.8

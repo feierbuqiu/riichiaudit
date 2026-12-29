@@ -1,0 +1,43 @@
+panel,series,category,value,ci99_low,ci99_high,n
+a,same tile,one step|< 3,66.08,,,13748
+a,another tile,one step|< 3,7.92,,,13748
+a,not kept,one step|< 3,26.0,,,13748
+a,same tile,one step|3–6,37.02,,,7912
+a,another tile,one step|3–6,13.48,,,7912
+a,not kept,one step|3–6,49.5,,,7912
+a,same tile,one step|6–9,24.64,,,7851
+a,another tile,one step|6–9,17.26,,,7851
+a,not kept,one step|6–9,58.1,,,7851
+a,same tile,one step|9–13,19.94,,,7525
+a,another tile,one step|9–13,18.26,,,7525
+a,not kept,one step|9–13,61.8,,,7525
+a,same tile,one step|≥ 13,14.0,,,5145
+a,another tile,one step|≥ 13,21.1,,,5145
+a,not kept,one step|≥ 13,64.9,,,5145
+a,same tile,two steps|< 3,39.24,,,13518
+a,another tile,two steps|< 3,7.36,,,13518
+a,not kept,two steps|< 3,53.4,,,13518
+a,same tile,two steps|3–6,16.3,,,6396
+a,another tile,two steps|3–6,12.5,,,6396
+a,not kept,two steps|3–6,71.2,,,6396
+a,same tile,two steps|6–9,9.11,,,4647
+a,another tile,two steps|6–9,14.49,,,4647
+a,not kept,two steps|6–9,76.4,,,4647
+a,same tile,two steps|9–13,5.15,,,3485
+a,another tile,two steps|9–13,16.15,,,3485
+a,not kept,two steps|9–13,78.7,,,3485
+a,same tile,two steps|≥ 13,2.69,,,1940
+a,another tile,two steps|≥ 13,16.81,,,1940
+a,not kept,two steps|≥ 13,80.5,,,1940
+b,Jade Room,Always push,16.9684,-50.9037,84.8405,21045
+b,Throne Room,Always push,-12.9826,-81.2858,55.3207,21136
+b,Jade Room,Actual discards of players,142.3295,87.7301,196.9288,21009
+b,Throne Room,Actual discards of players,144.6576,89.6511,199.664,21114
+b,Jade Room,"Our model, one threshold",114.3645,66.2398,162.4891,21045
+b,Throne Room,"Our model, one threshold",114.6291,65.5755,163.6826,21136
+b,Jade Room,"Our model, two classes of hands",130.1164,83.7362,176.4967,21045
+b,Throne Room,"Our model, two classes of hands",119.3651,71.5184,167.2117,21136
+b,Jade Room,"Table D21, two classes of hands",131.2441,77.7347,184.7534,21028
+b,Throne Room,"Table D21, two classes of hands",98.7548,44.0855,153.4241,21121
+b,Jade Room,"Mental formulas, two classes",121.2309,72.8328,169.6289,21026
+b,Throne Room,"Mental formulas, two classes",104.6787,54.1448,155.2126,21117

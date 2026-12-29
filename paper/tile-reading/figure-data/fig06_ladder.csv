@@ -1,0 +1,51 @@
+line,kind,step,label,share,share_low,share_high,dealin,dealin_low,dealin_high
+riichi,step,0,"safe tiles, situation",0,0,0,9.26513,9.05739,9.47287
+riichi,step,1,+ tile type,15.7232,13.3523,18.094,6.23049,5.76785,6.69313
+riichi,step,2,+ suji,42.6138,38.6535,46.5742,4.18744,3.75504,4.61985
+riichi,step,3,+ kabe,54.2458,50.0109,58.4807,3.61649,3.2131,4.01989
+riichi,step,4,+ visible copies,59.7908,55.7615,63.8201,3.37111,2.97552,3.76671
+riichi,step,7,+ live suji,62.9105,58.8991,66.922,3.20831,2.82027,3.59634
+riichi,step,8,+ copies left per pattern,69.751,65.8856,73.6165,2.99209,2.60901,3.37517
+riichi,step,9,"+ discards, order",78.6037,75.1775,82.0299,2.7741,2.41012,3.13807
+riichi,step,10,+ origin of discards,81.5024,78.1571,84.8477,2.60058,2.2519,2.94926
+riichi,step,11,+ dora,83.2119,79.959,86.4649,2.71361,2.35928,3.06794
+riichi,step,12,"+ scores, round",82.8663,79.5743,86.1584,2.57093,2.22519,2.91667
+riichi,model,,PXR,89.7472,84.8309,94.6635,2.53597,2.18056,2.89138
+riichi,model,,Miai,91.7362,87.9268,95.5456,2.76549,2.39736,3.13361
+riichi,model,,our model,100,100,100,2.35902,2.02242,2.69561
+"open, late",step,0,"safe tiles, situation",0,0,0,3.3416,3.21156,3.47164
+"open, late",step,1,+ tile type,5.6475,3.99371,7.30129,2.06655,1.83269,2.30041
+"open, late",step,2,+ suji,12.841,10.6005,15.0815,1.53518,1.30782,1.76253
+"open, late",step,3,+ kabe,18.9934,16.4798,21.5069,1.14354,0.946203,1.34088
+"open, late",step,4,+ visible copies,25.8973,23.2242,28.5704,0.946508,0.76925,1.12377
+"open, late",step,5,+ open melds,36.4125,33.3782,39.4468,0.766489,0.606971,0.926006
+"open, late",step,6,+ passed tiles,45.0963,41.9626,48.2299,0.601619,0.460006,0.743232
+"open, late",step,7,+ live suji,48.886,45.6753,52.0968,0.539935,0.405506,0.674363
+"open, late",step,8,+ copies left per pattern,51.1216,47.9085,54.3347,0.567877,0.428259,0.707495
+"open, late",step,9,"+ discards, order",64.7415,61.5393,67.9438,0.421096,0.29937,0.542821
+"open, late",step,10,+ origin of discards,64.8149,61.471,68.1589,0.398448,0.278299,0.518596
+"open, late",step,11,+ dora,66.2328,62.9045,69.5611,0.447202,0.321871,0.572533
+"open, late",step,12,"+ scores, round",66.7957,63.4365,70.1549,0.453843,0.322978,0.584708
+"open, late",model,,PXR,87.1638,83.1446,91.183,0.383666,0.268911,0.49842
+"open, late",model,,Miai,89.7491,86.5967,92.9015,0.398448,0.280312,0.516584
+"open, late",model,,our model,100,100,100,0.330474,0.223781,0.437167
+"open, early",step,0,"safe tiles, situation",0,0,0,0.609962,0.546594,0.673331
+"open, early",step,1,+ tile type,4.40504,-0.247074,9.05714,0.342335,0.228376,0.456294
+"open, early",step,2,+ suji,7.04883,1.22165,12.876,0.276465,0.16883,0.384099
+"open, early",step,3,+ kabe,7.82859,1.64487,14.0123,0.259398,0.15195,0.366846
+"open, early",step,4,+ visible copies,10.6346,4.00812,17.2611,0.248616,0.140565,0.356667
+"open, early",step,5,+ open melds,26.224,18.6773,33.7707,0.193036,0.0974451,0.288627
+"open, early",step,6,+ passed tiles,29.8545,22.4118,37.2972,0.16448,0.0762003,0.252761
+"open, early",step,7,+ live suji,34.2275,26.2975,42.1574,0.138733,0.0570584,0.220408
+"open, early",step,8,+ copies left per pattern,34.5774,26.0381,43.1167,0.14651,0.0624996,0.230521
+"open, early",step,9,"+ discards, order",60.8105,52.2965,69.3245,0.131349,0.0519263,0.210771
+"open, early",step,10,+ origin of discards,64.7328,55.9605,73.5051,0.17487,0.0833241,0.266415
+"open, early",step,11,+ dora,61.9945,53.5783,70.4107,0.131349,0.0519667,0.210731
+"open, early",step,12,"+ scores, round",66.1389,57.7198,74.5581,0.160297,0.0726919,0.247902
+"open, early",model,,PXR,83.8679,72.9323,94.8036,0.109785,0.0369628,0.182606
+"open, early",model,,Miai,88.7846,80.0216,97.5476,0.138929,0.0571625,0.220696
+"open, early",model,,our model,100,100,100,0.105994,0.0351968,0.176791
+riichi,model,,pattern count only,84.64,81.08,88.2,,,
+riichi,model,,pattern count + overall danger,84.89,81.37,88.4,,,
+"open, late",model,,pattern count only,49.34,44.91,53.78,,,
+"open, late",model,,pattern count + overall danger,67.72,64.27,71.17,,,

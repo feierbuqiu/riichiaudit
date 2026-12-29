@@ -1,0 +1,18 @@
+panel,label,room,value,ci99_low,ci99_high
+a,"our model vs. suji, kabe and visible copies",Jade,624.759,556.292,693.225
+a,"our model vs. suji, kabe and visible copies",Throne,558.449,489.102,627.796
+a,"our earlier model, dangerous tiles only, open hands",Jade,182.951,146.722,219.18
+a,"our earlier model, overall danger only, open hands",Jade,46.7449,22.1634,71.3263
+a,"our earlier model, dangerous tiles only, riichi",Jade,190.867,142.002,239.731
+a,"our earlier model, overall danger only, riichi",Jade,23.784,-2.78631,50.3544
+b,"human-like player | suji, kabe and visible copies to ten clues",Jade,145.861,88.755,202.967
+b,"human-like player | suji, kabe and visible copies to our earlier network",Jade,263.641,197.482,329.8
+b,"human-like player | suji, kabe and visible copies to our model",Jade,492.137,421.758,562.516
+b,"decision-rule player | suji, kabe and visible copies to our earlier model",both rooms,410.599,281.972,539.227
+b,"imitation of PXR | suji, kabe and visible copies to our earlier model",Throne,559.998,477.563,642.433
+b,"imitation of PXR | suji, kabe and visible copies to the estimates of PXR",Throne,764.34,673.411,855.269
+b,"PXR | suji, kabe and visible copies to its own estimates",Throne,855.283,710.287,1000.28
+b,PXR | ten clues to its own estimates,Throne,649.042,513.062,785.023
+c,"estimates shifted towards suji, kabe and visible copies",Jade,-10.0949,-12.8019,-7.3879
+c,control alteration towards noisy true waits,Jade,-3.37734,-6.0393,-0.71539
+c,difference,Jade,-6.71757,-9.60081,-3.83434

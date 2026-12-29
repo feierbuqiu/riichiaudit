@@ -1,0 +1,40 @@
+panel,series,kinds_named,value,ci99_low,ci99_high
+a,average frequencies only,1,9.67475,8.7475,10.602
+a,"suji, kabe and visible copies",1,11.7973,10.9116,12.683
+a,remaining suji and five features added,1,13.4936,12.458,14.5292
+a,our model,1,15.3014,14.161,16.4419
+a,PXR,1,15.5588,14.406,16.7115
+a,backward-inference program,1,15.8842,14.7265,17.0418
+a,four models combined,1,16.2541,15.0832,17.425
+b,"limit, lower estimate",1,15.2554,14.7014,15.8093
+b,"limit, upper estimate",1,16.3787,15.7638,16.9936
+b,"safe tiles, tile type and copies only",1,9.515,,
+b,34 kinds at random,1,5.33382,,
+b,"limit, lower estimate",2,28.2673,27.505,29.0295
+b,"limit, upper estimate",2,29.5461,28.72,30.3721
+b,"safe tiles, tile type and copies only",2,18.635,,
+b,34 kinds at random,2,10.5061,,
+b,"limit, lower estimate",3,39.6507,38.7595,40.542
+b,"limit, upper estimate",3,40.9875,40.0251,41.9498
+b,"safe tiles, tile type and copies only",3,27.825,,
+b,34 kinds at random,3,15.5186,,
+b,"limit, lower estimate",4,49.7914,48.7944,50.7884
+b,"limit, upper estimate",4,51.0663,50.0188,52.1138
+b,"safe tiles, tile type and copies only",4,36.89,,
+b,34 kinds at random,4,20.373,,
+b,"limit, lower estimate",5,58.8406,57.7925,59.8887
+b,"limit, upper estimate",5,59.8695,58.7877,60.9513
+b,"safe tiles, tile type and copies only",5,45.92,,
+b,34 kinds at random,5,25.0708,,
+b,"limit, lower estimate",6,66.4399,65.3995,67.4803
+b,"limit, upper estimate",6,67.3837,66.3144,68.453
+b,"safe tiles, tile type and copies only",6,54.5,,
+b,34 kinds at random,6,29.6138,,
+b,"limit, lower estimate",7,72.8737,71.8637,73.8837
+b,"limit, upper estimate",7,73.662,72.6347,74.6894
+b,"safe tiles, tile type and copies only",7,62.78,,
+b,34 kinds at random,7,34.0036,,
+b,"limit, lower estimate",8,78.0971,77.1402,79.054
+b,"limit, upper estimate",8,78.7314,77.7672,79.6956
+b,"safe tiles, tile type and copies only",8,69.51,,
+b,34 kinds at random,8,38.2417,,

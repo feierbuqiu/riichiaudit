@@ -1,0 +1,59 @@
+panel,room,category,value,ci99_low,ci99_high,n,unit
+a,Jade,discard from the hand,18.88,18.76,19,876951,percent
+a,Jade,4+ drawn tiles in a row,61.89,61.35,62.44,85091,percent
+a,Throne,discard from the hand,19.01,18.88,19.14,926215,percent
+a,Throne,4+ drawn tiles in a row,64.15,63.45,64.86,91046,percent
+b,Jade,discarded by another player after the riichi,2.8076,2.688,2.9272,176519,percent
+b,Throne,discarded by another player after the riichi,2.7894,2.6666,2.9122,183479,percent
+b,Jade,discarded only before the riichi,8.5999,8.5064,8.6923,611448,percent
+b,Throne,discarded only before the riichi,8.1694,8.0665,8.2723,605687,percent
+b,Jade,no suji,7.8082,7.7572,7.8592,2010450,percent
+b,Throne,no suji,7.5351,7.488,7.5839,1965327,percent
+c,Jade,0,76.2692,,,533030988,points per discard
+c,Jade,1,131.656,,,64223055,points per discard
+c,Jade,2,203.314,,,5063198,points per discard
+c,Jade,3+,268.454,,,17860007,points per discard
+c,Throne,0,75.7692,,,550454955,points per discard
+c,Throne,1,130.128,,,69570427,points per discard
+c,Throne,2,204.511,,,5764128,points per discard
+c,Throne,3+,273.897,,,20130391,points per discard
+d,Jade,concealed hand,18.83,18.7012,18.9588,739318,percent
+d,Jade,one open meld,80.86,80.5767,81.1433,158630,percent
+d,Jade,two open melds,82.59,82.1264,83.0536,49908,percent
+d,Throne,concealed hand,20.21,20.0812,20.3388,746252,percent
+d,Throne,one open meld,82.84,82.5567,83.1233,162680,percent
+d,Throne,two open melds,84.15,83.8151,84.4849,50653,percent
+e,Jade,0,42.7997,,,10809751,percent
+e,Jade,1,48.0997,,,37117895,percent
+e,Jade,2,53.9603,,,43776903,percent
+e,Jade,3,59.2593,,,21280309,percent
+e,Jade,4,64.0693,,,3922715,percent
+e,Throne,0,42.8954,,,10883912,percent
+e,Throne,1,48.1833,,,37304231,percent
+e,Throne,2,53.9991,,,44030178,percent
+e,Throne,3,59.2288,,,21541865,percent
+e,Throne,4,63.9942,,,3995600,percent
+f,Jade,visible honour,79.25,79.0439,79.4561,599695,percent
+f,Jade,safe tile,61.28,61.1512,61.4088,2817250,percent
+f,Jade,suji,34.23,34.1012,34.3588,1194627,percent
+f,Jade,no suji 1289,28.17,28.067,28.273,3846086,percent
+f,Jade,no suji 37,15.09,15.0127,15.1673,2974549,percent
+f,Jade,no suji 456,11.4,11.3485,11.4515,5332740,percent
+f,Throne,visible honour,77.71,77.5297,77.8903,613710,percent
+f,Throne,safe tile,62.3,62.1712,62.4288,2802786,percent
+f,Throne,suji,34.39,34.1839,34.5961,1198550,percent
+f,Throne,no suji 1289,27.69,27.6385,27.7415,3875795,percent
+f,Throne,no suji 37,15.36,15.2827,15.4373,3002700,percent
+f,Throne,no suji 456,11.63,11.5785,11.6815,5340562,percent
+g,Jade,"safe tile, from hand",9.11,8.79,9.43,72239,percent
+g,Jade,"no suji 456, drawn",70.68,69.12,72.25,7201,percent
+g,Throne,"safe tile, from hand",8.91,8.48,9.34,79293,percent
+g,Throne,"no suji 456, drawn",74.14,72.67,75.62,7294,percent
+h,Jade,"same suit, three ranks apart | before",8.999,8.99,9.008,,percent
+h,Jade,"same suit, three ranks apart | after",3.824,3.818,3.83,,percent
+h,Jade,another suit | before,7.791,7.786,7.797,,percent
+h,Jade,another suit | after,8.41,8.403,8.416,,percent
+h,Throne,"same suit, three ranks apart | before",8.885,8.875,8.896,,percent
+h,Throne,"same suit, three ranks apart | after",3.79,3.783,3.796,,percent
+h,Throne,another suit | before,7.707,7.7,7.714,,percent
+h,Throne,another suit | after,8.313,8.305,8.321,,percent

@@ -1,0 +1,57 @@
+clue,player,room,wait_type,ratio,ci99_low,ci99_high
+"early discard, 1 rank away",riichi,Jade,two-sided,1.02109,1.00934,1.03298
+"early discard, 1 rank away",riichi,Jade,gukei wait,0.32924,0.320111,0.338629
+"early discard, 1 rank away",riichi,Throne,two-sided,1.04158,1.02965,1.05364
+"early discard, 1 rank away",riichi,Throne,gukei wait,0.320831,0.311894,0.330025
+"early discard, 1 rank away",open,Jade,two-sided,1.01376,0.987932,1.04027
+"early discard, 1 rank away",open,Jade,gukei wait,0.327578,0.314052,0.341686
+"early discard, 1 rank away",open,Throne,two-sided,1.04286,1.01765,1.0687
+"early discard, 1 rank away",open,Throne,gukei wait,0.324834,0.311531,0.338705
+"early discard, 2 ranks away",riichi,Jade,two-sided,0.89359,0.882771,0.904541
+"early discard, 2 ranks away",riichi,Jade,gukei wait,0.656702,0.642322,0.671404
+"early discard, 2 ranks away",riichi,Throne,two-sided,0.908927,0.897956,0.920032
+"early discard, 2 ranks away",riichi,Throne,gukei wait,0.660666,0.6462,0.675457
+"early discard, 2 ranks away",open,Jade,two-sided,0.846397,0.824277,0.86911
+"early discard, 2 ranks away",open,Jade,gukei wait,0.669068,0.646981,0.691909
+"early discard, 2 ranks away",open,Throne,two-sided,0.878624,0.856809,0.900994
+"early discard, 2 ranks away",open,Throne,gukei wait,0.673207,0.65129,0.695862
+"early discard, 4 ranks away",riichi,Jade,two-sided,1.22859,1.21474,1.2426
+"early discard, 4 ranks away",riichi,Jade,gukei wait,1.06021,1.0374,1.08351
+"early discard, 4 ranks away",riichi,Throne,two-sided,1.24839,1.23444,1.2625
+"early discard, 4 ranks away",riichi,Throne,gukei wait,1.07521,1.05217,1.09876
+"early discard, 4 ranks away",open,Jade,two-sided,1.17633,1.1466,1.20683
+"early discard, 4 ranks away",open,Jade,gukei wait,1.02683,0.993428,1.06136
+"early discard, 4 ranks away",open,Throne,two-sided,1.18825,1.15958,1.21764
+"early discard, 4 ranks away",open,Throne,gukei wait,1.0053,0.973053,1.03862
+dora is 2 (8): the 3 (7),riichi,Jade,two-sided,0.965835,0.906455,1.0291
+dora is 2 (8): the 3 (7),riichi,Jade,gukei wait,1.84016,1.74432,1.94126
+dora is 2 (8): the 3 (7),riichi,Throne,two-sided,1.02935,0.967908,1.09469
+dora is 2 (8): the 3 (7),riichi,Throne,gukei wait,1.72689,1.63538,1.82352
+dora is 2 (8): the 3 (7),open,Jade,two-sided,1.03432,0.902775,1.18504
+dora is 2 (8): the 3 (7),open,Jade,gukei wait,1.76931,1.59902,1.95773
+dora is 2 (8): the 3 (7),open,Throne,two-sided,0.990153,0.868433,1.12893
+dora is 2 (8): the 3 (7),open,Throne,gukei wait,1.74091,1.57553,1.92364
+"dora is 1 (9): the 2, 3 (8, 7)",riichi,Jade,two-sided,0.981239,0.938697,1.02571
+"dora is 1 (9): the 2, 3 (8, 7)",riichi,Jade,gukei wait,1.50402,1.43644,1.57478
+"dora is 1 (9): the 2, 3 (8, 7)",riichi,Throne,two-sided,1.00953,0.966466,1.05451
+"dora is 1 (9): the 2, 3 (8, 7)",riichi,Throne,gukei wait,1.44475,1.37973,1.51283
+"dora is 1 (9): the 2, 3 (8, 7)",open,Jade,two-sided,0.993199,0.892286,1.10552
+"dora is 1 (9): the 2, 3 (8, 7)",open,Jade,gukei wait,1.4183,1.29468,1.55374
+"dora is 1 (9): the 2, 3 (8, 7)",open,Throne,two-sided,0.951861,0.857938,1.05607
+"dora is 1 (9): the 2, 3 (8, 7)",open,Throne,gukei wait,1.31066,1.19652,1.43568
+red five discarded: 3 and 7,riichi,Jade,two-sided,0.00588454,0.00133398,0.0259582
+red five discarded: 3 and 7,riichi,Jade,gukei wait,0.993518,0.879229,1.12266
+red five discarded: 3 and 7,riichi,Throne,two-sided,0.0498628,0.028299,0.0878581
+red five discarded: 3 and 7,riichi,Throne,gukei wait,1.19995,1.07163,1.34363
+red five discarded: 3 and 7,open,Jade,two-sided,0.00970004,0.00157844,0.05961
+red five discarded: 3 and 7,open,Jade,gukei wait,0.943254,0.803456,1.10738
+red five discarded: 3 and 7,open,Throne,two-sided,0.0708946,0.0373035,0.134734
+red five discarded: 3 and 7,open,Throne,gukei wait,1.03024,0.886667,1.19706
+red five discarded: 1 and 9,riichi,Jade,two-sided,1.37863,1.24531,1.52623
+red five discarded: 1 and 9,riichi,Jade,gukei wait,0.84895,0.66255,1.08779
+red five discarded: 1 and 9,riichi,Throne,two-sided,1.40354,1.27594,1.54391
+red five discarded: 1 and 9,riichi,Throne,gukei wait,0.725838,0.551828,0.954719
+red five discarded: 1 and 9,open,Jade,two-sided,1.44979,1.1548,1.82012
+red five discarded: 1 and 9,open,Jade,gukei wait,0.992157,0.726822,1.35436
+red five discarded: 1 and 9,open,Throne,two-sided,1.56404,1.2765,1.91635
+red five discarded: 1 and 9,open,Throne,gukei wait,0.982415,0.738031,1.30772

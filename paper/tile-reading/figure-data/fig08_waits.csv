@@ -1,0 +1,17 @@
+group,row,tiles,drawn,by_others,total,total_low,total_high,win,win_low,win_high
+many,Three or more kinds (9 tiles),9,31.7,34.05,65.74,65.13,66.35,71.83,71.16,72.49
+two,"Two-sided, 1-4 or 6-9 without suji (8)",8,27.48,32.81,60.29,59.42,61.15,68.48,67.72,69.24
+two,"Two-sided, 2-5 or 5-8 without suji (8)",8,28.85,24.24,53.09,52.32,53.85,62.48,61.9,63.06
+two,"Two-sided, 3-6 or 4-7 without suji (8)",8,29.29,20.85,50.14,49.52,50.77,60.44,59.84,61.04
+shanpon,"Triplet wait, two honours (4)",4,17.47,43.63,61.11,58.48,63.73,66.12,63.72,68.51
+shanpon,"Triplet wait, one honour (4)",4,17.19,36.7,53.89,52.84,54.94,60.82,60.13,61.5
+shanpon,"Triplet wait, number tiles (4)",4,17.39,25.94,43.33,42.72,43.93,52.33,51.74,52.91
+closed,"Closed, 2 or 8 with suji (4)",4,13.72,42.22,55.94,54.82,57.07,60.93,59.61,62.24
+closed,"Closed, 3 or 7 with suji (4)",4,14.9,31.54,46.44,45.09,47.79,54.11,52.93,55.29
+closed,"Closed, 2 or 8 without suji (4)",4,16.8,21.15,37.95,37.32,38.59,46.91,46.15,47.66
+closed,"Closed, 3 or 7 without suji (4)",4,16.9,16.39,33.29,32.59,33.99,43.02,42.35,43.68
+closed,"Closed, 4, 5 or 6 without suji (4)",4,17.09,10.76,27.86,27.11,28.6,37.06,36.31,37.81
+pair,"Pair wait, honour, 1 visible (2)",2,13.26,42.1,55.35,54.22,56.49,61.7,60.95,62.44
+pair,"Pair wait, honour, none visible (3)",3,12.56,35.63,48.19,46.87,49.51,52.94,51.59,54.29
+pair,"Pair wait, 1 or 9 with suji (3)",3,11.81,47.78,59.59,56.46,62.72,62.37,59.77,64.97
+pair,"Pair wait, 1 or 9 without suji (3)",3,13.48,31.97,45.44,43.24,47.64,52.59,50.74,54.44

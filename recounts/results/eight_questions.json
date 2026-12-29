@@ -1,0 +1,663 @@
+{
+ "Jade": {
+  "q2_unseen_3_to_7_in_wall_by_neighbours_discarded_by_others": {
+   "0": [
+    1676029,
+    42.82
+   ],
+   "1": [
+    5638438,
+    48.1
+   ],
+   "2": [
+    6471832,
+    53.95
+   ],
+   "3": [
+    3078321,
+    59.28
+   ],
+   "4": [
+    553971,
+    64.14
+   ]
+  },
+  "q3_tenpai_rate_open_hands_by_melds_and_last_discard": {
+   "1 melds, right after a claim": [
+    264704,
+    19.0
+   ],
+   "1 melds, from hand": [
+    453794,
+    16.09
+   ],
+   "1 melds, drawn tile": [
+    536172,
+    36.01
+   ],
+   "2 melds, right after a claim": [
+    106213,
+    45.64
+   ],
+   "2 melds, from hand": [
+    114177,
+    31.31
+   ],
+   "2 melds, drawn tile": [
+    267361,
+    59.59
+   ],
+   "3 melds, right after a claim": [
+    21338,
+    82.37
+   ],
+   "3 melds, from hand": [
+    11059,
+    55.26
+   ],
+   "3 melds, drawn tile": [
+    62735,
+    85.75
+   ]
+  },
+  "q4_points_lost_per_unsafe_tile_by_dora_shown [tiles, points per tile, points per deal-in]": {
+   "non-dealer, 0 dora shown": [
+    28230159,
+    76.1,
+    3834
+   ],
+   "non-dealer, 1 dora shown": [
+    3460163,
+    132.0,
+    4661
+   ],
+   "non-dealer, 2 dora shown": [
+    269437,
+    202.7,
+    6167
+   ],
+   "non-dealer, 3 dora shown": [
+    942587,
+    264.9,
+    9030
+   ],
+   "dealer, 0 dora shown": [
+    10616487,
+    127.3,
+    5531
+   ],
+   "dealer, 1 dora shown": [
+    1288523,
+    204.0,
+    6799
+   ],
+   "dealer, 2 dora shown": [
+    95907,
+    321.6,
+    9211
+   ],
+   "dealer, 3 dora shown": [
+    306157,
+    442.7,
+    13445
+   ]
+  },
+  "q5_claim_rate_when_the_claim_gives_tenpai": {
+   "chi, 0 melds": [
+    146410,
+    18.91
+   ],
+   "chi, 1 melds": [
+    31380,
+    80.59
+   ],
+   "chi, 2 melds": [
+    10239,
+    82.69
+   ],
+   "chi, 3 melds": [
+    366,
+    69.95
+   ],
+   "pon, 0 melds": [
+    85578,
+    30.67
+   ],
+   "pon, 1 melds": [
+    26956,
+    84.5
+   ],
+   "pon, 2 melds": [
+    8841,
+    86.11
+   ],
+   "pon, 3 melds": [
+    274,
+    68.25
+   ]
+  },
+  "q6_discarded_within_five_turns_after_riichi [tiles, adjusted %, raw %]": {
+   "genbutsu": [
+    556096,
+    61.29,
+    51.35
+   ],
+   "genbutsu_dora": [
+    14389,
+    59.25,
+    51.09
+   ],
+   "honor_seen": [
+    118860,
+    79.05,
+    69.73
+   ],
+   "honor_seen_dora": [
+    3648,
+    49.03,
+    39.88
+   ],
+   "honor_unseen": [
+    122800,
+    51.31,
+    41.2
+   ],
+   "honor_unseen_dora": [
+    14239,
+    17.11,
+    12.42
+   ],
+   "no_suji_1289": [
+    759157,
+    28.15,
+    20.55
+   ],
+   "no_suji_1289_dora": [
+    37637,
+    10.18,
+    6.87
+   ],
+   "no_suji_37": [
+    587262,
+    15.08,
+    10.26
+   ],
+   "no_suji_37_dora": [
+    22279,
+    5.71,
+    3.72
+   ],
+   "no_suji_456": [
+    1052041,
+    11.45,
+    7.68
+   ],
+   "no_suji_456_dora": [
+    38024,
+    4.94,
+    3.17
+   ],
+   "suji": [
+    237091,
+    34.13,
+    25.09
+   ],
+   "suji_dora": [
+    11465,
+    11.88,
+    8.09
+   ]
+  },
+  "q7_tenpai_of_the_player_discarding_after_riichi": {
+   "dora, from hand": [
+    4789,
+    47.36
+   ],
+   "dora, drawn tile": [
+    2937,
+    50.87
+   ],
+   "genbutsu, from hand": [
+    702049,
+    4.42
+   ],
+   "genbutsu, drawn tile": [
+    303879,
+    21.0
+   ],
+   "honor_seen, from hand": [
+    71212,
+    5.6
+   ],
+   "honor_seen, drawn tile": [
+    74003,
+    19.32
+   ],
+   "honor_unseen, from hand": [
+    37598,
+    6.48
+   ],
+   "honor_unseen, drawn tile": [
+    13726,
+    23.9
+   ],
+   "no_suji_1289, from hand": [
+    108964,
+    20.91
+   ],
+   "no_suji_1289, drawn tile": [
+    61090,
+    40.8
+   ],
+   "no_suji_37, from hand": [
+    35341,
+    40.6
+   ],
+   "no_suji_37, drawn tile": [
+    20297,
+    56.57
+   ],
+   "no_suji_456, from hand": [
+    48704,
+    46.81
+   ],
+   "no_suji_456, drawn tile": [
+    27850,
+    61.43
+   ],
+   "suji, from hand": [
+    76051,
+    13.23
+   ],
+   "suji, drawn tile": [
+    33550,
+    36.02
+   ]
+  },
+  "q8_after_one_tile_passes [pairs, deal-in %, deal-in % after the pass]": {
+   "suji3": [
+    3513782,
+    9.24,
+    3.904
+   ],
+   "other_suit": [
+    45212998,
+    7.967,
+    8.614
+   ]
+  }
+ },
+ "Throne": {
+  "q2_unseen_3_to_7_in_wall_by_neighbours_discarded_by_others": {
+   "0": [
+    1680845,
+    42.9
+   ],
+   "1": [
+    5637433,
+    48.23
+   ],
+   "2": [
+    6478868,
+    54.05
+   ],
+   "3": [
+    3089139,
+    59.31
+   ],
+   "4": [
+    560914,
+    64.06
+   ]
+  },
+  "q3_tenpai_rate_open_hands_by_melds_and_last_discard": {
+   "1 melds, right after a claim": [
+    273256,
+    19.13
+   ],
+   "1 melds, from hand": [
+    474163,
+    16.4
+   ],
+   "1 melds, drawn tile": [
+    553203,
+    36.91
+   ],
+   "2 melds, right after a claim": [
+    108344,
+    46.18
+   ],
+   "2 melds, from hand": [
+    118014,
+    32.33
+   ],
+   "2 melds, drawn tile": [
+    278045,
+    60.74
+   ],
+   "3 melds, right after a claim": [
+    21029,
+    82.08
+   ],
+   "3 melds, from hand": [
+    11333,
+    55.16
+   ],
+   "3 melds, drawn tile": [
+    62766,
+    85.99
+   ]
+  },
+  "q4_points_lost_per_unsafe_tile_by_dora_shown [tiles, points per tile, points per deal-in]": {
+   "non-dealer, 0 dora shown": [
+    29134976,
+    75.7,
+    3761
+   ],
+   "non-dealer, 1 dora shown": [
+    3705701,
+    130.2,
+    4653
+   ],
+   "non-dealer, 2 dora shown": [
+    310358,
+    208.6,
+    6117
+   ],
+   "non-dealer, 3 dora shown": [
+    1061385,
+    274.0,
+    9149
+   ],
+   "dealer, 0 dora shown": [
+    10706936,
+    128.1,
+    5600
+   ],
+   "dealer, 1 dora shown": [
+    1368898,
+    204.0,
+    6776
+   ],
+   "dealer, 2 dora shown": [
+    106426,
+    313.1,
+    8925
+   ],
+   "dealer, 3 dora shown": [
+    365691,
+    461.3,
+    13892
+   ]
+  },
+  "q5_claim_rate_when_the_claim_gives_tenpai": {
+   "chi, 0 melds": [
+    147385,
+    20.3
+   ],
+   "chi, 1 melds": [
+    31693,
+    83.27
+   ],
+   "chi, 2 melds": [
+    10053,
+    83.96
+   ],
+   "chi, 3 melds": [
+    320,
+    67.5
+   ],
+   "pon, 0 melds": [
+    83476,
+    31.58
+   ],
+   "pon, 1 melds": [
+    26726,
+    85.11
+   ],
+   "pon, 2 melds": [
+    8592,
+    85.53
+   ],
+   "pon, 3 melds": [
+    262,
+    57.63
+   ]
+  },
+  "q6_discarded_within_five_turns_after_riichi [tiles, adjusted %, raw %]": {
+   "genbutsu": [
+    550887,
+    62.26,
+    52.33
+   ],
+   "genbutsu_dora": [
+    14616,
+    58.58,
+    50.29
+   ],
+   "honor_seen": [
+    120627,
+    77.75,
+    68.31
+   ],
+   "honor_seen_dora": [
+    3751,
+    46.89,
+    37.86
+   ],
+   "honor_unseen": [
+    123035,
+    50.4,
+    40.55
+   ],
+   "honor_unseen_dora": [
+    13079,
+    20.37,
+    14.79
+   ],
+   "no_suji_1289": [
+    759464,
+    27.7,
+    20.15
+   ],
+   "no_suji_1289_dora": [
+    36097,
+    11.63,
+    8.04
+   ],
+   "no_suji_37": [
+    588215,
+    15.4,
+    10.49
+   ],
+   "no_suji_37_dora": [
+    21920,
+    6.62,
+    4.37
+   ],
+   "no_suji_456": [
+    1046494,
+    11.63,
+    7.78
+   ],
+   "no_suji_456_dora": [
+    36575,
+    5.61,
+    3.65
+   ],
+   "suji": [
+    235616,
+    34.5,
+    25.38
+   ],
+   "suji_dora": [
+    11469,
+    13.26,
+    9.1
+   ]
+  },
+  "q7_tenpai_of_the_player_discarding_after_riichi": {
+   "dora, from hand": [
+    5220,
+    45.38
+   ],
+   "dora, drawn tile": [
+    3611,
+    48.57
+   ],
+   "genbutsu, from hand": [
+    721979,
+    4.54
+   ],
+   "genbutsu, drawn tile": [
+    301643,
+    22.0
+   ],
+   "honor_seen, from hand": [
+    71756,
+    6.12
+   ],
+   "honor_seen, drawn tile": [
+    69788,
+    21.45
+   ],
+   "honor_unseen, from hand": [
+    36943,
+    7.06
+   ],
+   "honor_unseen, drawn tile": [
+    13675,
+    26.33
+   ],
+   "no_suji_1289, from hand": [
+    103065,
+    22.98
+   ],
+   "no_suji_1289, drawn tile": [
+    59761,
+    43.62
+   ],
+   "no_suji_37, from hand": [
+    34827,
+    41.07
+   ],
+   "no_suji_37, drawn tile": [
+    20586,
+    58.35
+   ],
+   "no_suji_456, from hand": [
+    47802,
+    47.62
+   ],
+   "no_suji_456, drawn tile": [
+    27405,
+    64.31
+   ],
+   "suji, from hand": [
+    77190,
+    14.24
+   ],
+   "suji, drawn tile": [
+    33403,
+    37.88
+   ]
+  },
+  "q8_after_one_tile_passes [pairs, deal-in %, deal-in % after the pass]": {
+   "suji3": [
+    3535062,
+    9.149,
+    3.873
+   ],
+   "other_suit": [
+    45527206,
+    7.894,
+    8.531
+   ]
+  }
+ },
+ "run": {
+  "parts": [
+   3,
+   22,
+   41,
+   60,
+   80,
+   99,
+   118,
+   137,
+   157,
+   176,
+   195,
+   215,
+   234,
+   253,
+   272,
+   292,
+   311,
+   330,
+   350,
+   369,
+   388,
+   407,
+   427,
+   446,
+   465,
+   485,
+   504,
+   523,
+   542,
+   562,
+   581,
+   600,
+   620,
+   639,
+   658,
+   677,
+   697,
+   716,
+   735,
+   755,
+   765,
+   784,
+   803,
+   822,
+   842,
+   861,
+   880,
+   899,
+   919,
+   938,
+   957,
+   977,
+   996,
+   1015,
+   1034,
+   1054,
+   1073,
+   1092,
+   1112,
+   1131,
+   1150,
+   1169,
+   1189,
+   1208,
+   1227,
+   1247,
+   1266,
+   1285,
+   1304,
+   1324,
+   1343,
+   1362,
+   1382,
+   1401,
+   1420,
+   1439,
+   1459,
+   1478,
+   1497,
+   1517
+  ],
+  "seconds": 66
+ }
+}

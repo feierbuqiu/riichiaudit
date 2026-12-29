@@ -1,0 +1,38 @@
+{
+ "Jade, riichi on the drawn tile": {
+  "count": 148213,
+  "good_shape_percent": 38.7,
+  "by_wait_class_percent": {
+   "badshape": 59.8,
+   "ryanmen": 25.7,
+   "other": 14.5
+  }
+ },
+ "Jade, riichi from hand": {
+  "count": 2708384,
+  "good_shape_percent": 62.14,
+  "by_wait_class_percent": {
+   "ryanmen": 41.9,
+   "badshape": 36.8,
+   "other": 21.2
+  }
+ },
+ "Throne, riichi on the drawn tile": {
+  "count": 116321,
+  "good_shape_percent": 41.08,
+  "by_wait_class_percent": {
+   "badshape": 57.5,
+   "ryanmen": 26.9,
+   "other": 15.6
+  }
+ },
+ "Throne, riichi from hand": {
+  "count": 2758093,
+  "good_shape_percent": 61.3,
+  "by_wait_class_percent": {
+   "ryanmen": 42.2,
+   "badshape": 37.9,
+   "other": 20.0
+  }
+ }
+}

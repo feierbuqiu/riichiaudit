@@ -2,8 +2,8 @@
 
 56,381 questions from 4,000 games (hanchan) between AI players. Each question is a moment at which a player has just
 drawn; for each opponent and each tile the player holds, a reading model gives the probability that the opponent can win
-on that tile if it is discarded now. The benchmark accompanies our reading model ([`weights/`](../weights/)); it is not
-part of the paper on decision consistency.
+on that tile if it is discarded now. The results below are those of Table 12 of the
+[tile-reading paper](../paper/tile-reading/paper.md).
 
 ## Results
 

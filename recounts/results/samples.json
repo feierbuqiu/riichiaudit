@@ -1,0 +1,30 @@
+{
+ "discards_facing_a_player_per_game": {
+  "riichi, Jade": {
+   "games": 72702,
+   "sampled_moments": 206382,
+   "per_player_per_game": 18.08
+  },
+  "riichi, Throne": {
+   "games": 73689,
+   "sampled_moments": 212229,
+   "per_player_per_game": 18.27
+  },
+  "open, Jade": {
+   "games": 72702,
+   "sampled_moments": 469068,
+   "per_player_per_game": 35.86
+  },
+  "open, Throne": {
+   "games": 73689,
+   "sampled_moments": 488547,
+   "per_player_per_game": 36.75
+  }
+ },
+ "reader_games": {
+  "train": 410280,
+  "select": 29263,
+  "test": 146391
+ },
+ "wall_table_test_half_percent": 50.03
+}

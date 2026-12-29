@@ -1,0 +1,632 @@
+{
+ "riichi": {
+  "clear_clues": 24,
+  "only_two_sided": 6,
+  "only_gukei": 9,
+  "both_same_direction": 4,
+  "both_opposite": 5,
+  "table": [
+   {
+    "clue": "early discard, 1 away",
+    "two_sided": [
+     1.02,
+     1.04
+    ],
+    "gukei": [
+     0.33,
+     0.32
+    ],
+    "side": "only gukei"
+   },
+   {
+    "clue": "early discard, 2 away",
+    "two_sided": [
+     0.89,
+     0.91
+    ],
+    "gukei": [
+     0.66,
+     0.66
+    ],
+    "side": "both, same direction"
+   },
+   {
+    "clue": "early discard, 4 away",
+    "two_sided": [
+     1.23,
+     1.25
+    ],
+    "gukei": [
+     1.06,
+     1.08
+    ],
+    "side": "both, same direction"
+   },
+   {
+    "clue": "early discard, 5 away",
+    "two_sided": [
+     1.12,
+     1.12
+    ],
+    "gukei": [
+     1.04,
+     1.06
+    ],
+    "side": "only two-sided"
+   },
+   {
+    "clue": "early discard, 6 away",
+    "two_sided": [
+     0.92,
+     0.92
+    ],
+    "gukei": [
+     1.05,
+     1.06
+    ],
+    "side": "both, opposite directions"
+   },
+   {
+    "clue": "early discard, 7 away",
+    "two_sided": [
+     1.05,
+     1.06
+    ],
+    "gukei": [
+     1.03,
+     1.03
+    ],
+    "side": "only two-sided"
+   },
+   {
+    "clue": "early discard, 8 away",
+    "two_sided": [
+     1.03,
+     1.04
+    ],
+    "gukei": [
+     0.86,
+     0.89
+    ],
+    "side": "only gukei"
+   },
+   {
+    "clue": "riichi tile from hand, 1 away",
+    "two_sided": [
+     0.98,
+     0.95
+    ],
+    "gukei": [
+     0.77,
+     0.74
+    ],
+    "side": "only gukei"
+   },
+   {
+    "clue": "riichi tile from hand, 2 away",
+    "two_sided": [
+     0.91,
+     0.9
+    ],
+    "gukei": [
+     1.07,
+     1.01
+    ],
+    "side": "only two-sided"
+   },
+   {
+    "clue": "riichi tile from hand, 3 away",
+    "two_sided": [
+     0.87,
+     0.85
+    ],
+    "gukei": [
+     1.53,
+     1.46
+    ],
+    "side": "both, opposite directions"
+   },
+   {
+    "clue": "riichi tile from hand, 5 away",
+    "two_sided": [
+     0.85,
+     0.84
+    ],
+    "gukei": [
+     1.07,
+     1.08
+    ],
+    "side": "both, opposite directions"
+   },
+   {
+    "clue": "riichi tile from hand, 6 away",
+    "two_sided": [
+     0.78,
+     0.8
+    ],
+    "gukei": [
+     0.99,
+     1.0
+    ],
+    "side": "only two-sided"
+   },
+   {
+    "clue": "riichi tile drawn, 1 away",
+    "two_sided": [
+     0.94,
+     0.97
+    ],
+    "gukei": [
+     0.53,
+     0.51
+    ],
+    "side": "only gukei"
+   },
+   {
+    "clue": "riichi tile drawn, 2 away",
+    "two_sided": [
+     0.84,
+     1.0
+    ],
+    "gukei": [
+     0.71,
+     0.68
+    ],
+    "side": "only gukei"
+   },
+   {
+    "clue": "riichi tile drawn, 3 away",
+    "two_sided": [
+     0.99,
+     0.93
+    ],
+    "gukei": [
+     1.71,
+     1.47
+    ],
+    "side": "only gukei"
+   },
+   {
+    "clue": "riichi on the drawn tile",
+    "two_sided": [
+     0.56,
+     0.59
+    ],
+    "gukei": [
+     1.69,
+     1.71
+    ],
+    "side": "both, opposite directions"
+   },
+   {
+    "clue": "riichi tile an honour from hand",
+    "two_sided": [
+     1.09,
+     1.1
+    ],
+    "gukei": [
+     0.77,
+     0.75
+    ],
+    "side": "both, opposite directions"
+   },
+   {
+    "clue": "dora is 2 (8): the 3 (7)",
+    "two_sided": [
+     0.97,
+     1.03
+    ],
+    "gukei": [
+     1.84,
+     1.73
+    ],
+    "side": "only gukei"
+   },
+   {
+    "clue": "dora is 1 (9): the 2, 3 (8, 7)",
+    "two_sided": [
+     0.98,
+     1.01
+    ],
+    "gukei": [
+     1.5,
+     1.44
+    ],
+    "side": "only gukei"
+   },
+   {
+    "clue": "red five discarded: 3 and 7",
+    "two_sided": [
+     0.01,
+     0.05
+    ],
+    "gukei": [
+     0.99,
+     1.2
+    ],
+    "side": "only two-sided"
+   },
+   {
+    "clue": "red five discarded: 4 and 6",
+    "two_sided": [
+     0.78,
+     0.81
+    ],
+    "gukei": [
+     0.2,
+     0.32
+    ],
+    "side": "both, same direction"
+   },
+   {
+    "clue": "red five discarded: 1 and 9",
+    "two_sided": [
+     1.38,
+     1.4
+    ],
+    "gukei": [
+     0.85,
+     0.73
+    ],
+    "side": "only two-sided"
+   },
+   {
+    "clue": "riichi on the drawn tile: discarded by others after the last hand discard",
+    "two_sided": [
+     0.21,
+     0.19
+    ],
+    "gukei": [
+     0.69,
+     0.41
+    ],
+    "side": "both, same direction"
+   },
+   {
+    "clue": "discarded by the player on the left before the riichi",
+    "two_sided": [
+     0.98,
+     0.97
+    ],
+    "gukei": [
+     0.87,
+     0.81
+    ],
+    "side": "only gukei"
+   }
+  ]
+ },
+ "open": {
+  "clear_clues": 27,
+  "only_two_sided": 6,
+  "only_gukei": 8,
+  "both_same_direction": 12,
+  "both_opposite": 1,
+  "table": [
+   {
+    "clue": "early discard, 1 away",
+    "two_sided": [
+     1.01,
+     1.04
+    ],
+    "gukei": [
+     0.33,
+     0.32
+    ],
+    "side": "only gukei"
+   },
+   {
+    "clue": "early discard, 2 away",
+    "two_sided": [
+     0.85,
+     0.88
+    ],
+    "gukei": [
+     0.67,
+     0.67
+    ],
+    "side": "both, same direction"
+   },
+   {
+    "clue": "early discard, 3 away",
+    "two_sided": [
+     0.96,
+     0.95
+    ],
+    "gukei": [
+     0.91,
+     0.9
+    ],
+    "side": "only gukei"
+   },
+   {
+    "clue": "early discard, 4 away",
+    "two_sided": [
+     1.18,
+     1.19
+    ],
+    "gukei": [
+     1.03,
+     1.01
+    ],
+    "side": "only two-sided"
+   },
+   {
+    "clue": "early discard, 5 away",
+    "two_sided": [
+     1.06,
+     1.08
+    ],
+    "gukei": [
+     1.01,
+     1.01
+    ],
+    "side": "only two-sided"
+   },
+   {
+    "clue": "early discard, 6 away",
+    "two_sided": [
+     0.93,
+     0.9
+    ],
+    "gukei": [
+     0.99,
+     0.94
+    ],
+    "side": "only two-sided"
+   },
+   {
+    "clue": "early discard, 8 away",
+    "two_sided": [
+     0.88,
+     0.82
+    ],
+    "gukei": [
+     0.72,
+     0.72
+    ],
+    "side": "both, same direction"
+   },
+   {
+    "clue": "last hand discard, 1 away",
+    "two_sided": [
+     1.62,
+     1.52
+    ],
+    "gukei": [
+     1.41,
+     1.39
+    ],
+    "side": "both, same direction"
+   },
+   {
+    "clue": "last hand discard, 2 away",
+    "two_sided": [
+     1.41,
+     1.3
+    ],
+    "gukei": [
+     1.8,
+     1.84
+    ],
+    "side": "both, same direction"
+   },
+   {
+    "clue": "last hand discard, 3 away",
+    "two_sided": [
+     0.87,
+     0.95
+    ],
+    "gukei": [
+     1.87,
+     1.87
+    ],
+    "side": "only gukei"
+   },
+   {
+    "clue": "last hand discard, 4 away",
+    "two_sided": [
+     1.33,
+     1.3
+    ],
+    "gukei": [
+     1.18,
+     1.21
+    ],
+    "side": "both, same direction"
+   },
+   {
+    "clue": "last hand discard, 5 away",
+    "two_sided": [
+     1.0,
+     0.99
+    ],
+    "gukei": [
+     1.3,
+     1.3
+    ],
+    "side": "only gukei"
+   },
+   {
+    "clue": "last hand discard, 6 away",
+    "two_sided": [
+     0.87,
+     0.91
+    ],
+    "gukei": [
+     1.13,
+     1.13
+    ],
+    "side": "only gukei"
+   },
+   {
+    "clue": "last hand discard, 7 away",
+    "two_sided": [
+     0.97,
+     1.06
+    ],
+    "gukei": [
+     1.27,
+     1.2
+    ],
+    "side": "only gukei"
+   },
+   {
+    "clue": "last hand discard, then tsumogiri, 1 away",
+    "two_sided": [
+     1.35,
+     1.31
+    ],
+    "gukei": [
+     0.86,
+     0.89
+    ],
+    "side": "both, opposite directions"
+   },
+   {
+    "clue": "last hand discard, then tsumogiri, 2 away",
+    "two_sided": [
+     1.22,
+     1.25
+    ],
+    "gukei": [
+     1.0,
+     0.94
+    ],
+    "side": "only two-sided"
+   },
+   {
+    "clue": "last hand discard, then tsumogiri, 3 away",
+    "two_sided": [
+     1.09,
+     1.1
+    ],
+    "gukei": [
+     1.11,
+     1.11
+    ],
+    "side": "both, same direction"
+   },
+   {
+    "clue": "last hand discard, then tsumogiri, 4 away",
+    "two_sided": [
+     1.24,
+     1.24
+    ],
+    "gukei": [
+     1.17,
+     1.19
+    ],
+    "side": "both, same direction"
+   },
+   {
+    "clue": "last hand discard, then tsumogiri, 5 away",
+    "two_sided": [
+     1.17,
+     1.16
+    ],
+    "gukei": [
+     1.17,
+     1.21
+    ],
+    "side": "both, same direction"
+   },
+   {
+    "clue": "last hand discard, then tsumogiri, 6 away",
+    "two_sided": [
+     1.13,
+     1.12
+    ],
+    "gukei": [
+     1.17,
+     1.15
+    ],
+    "side": "both, same direction"
+   },
+   {
+    "clue": "terminals shown, no value tile",
+    "two_sided": [
+     0.4,
+     0.4
+    ],
+    "gukei": [
+     0.76,
+     0.78
+    ],
+    "side": "both, same direction"
+   },
+   {
+    "clue": "dora is 2 (8): the 3 (7)",
+    "two_sided": [
+     1.03,
+     0.99
+    ],
+    "gukei": [
+     1.77,
+     1.74
+    ],
+    "side": "only gukei"
+   },
+   {
+    "clue": "dora is 1 (9): the 2, 3 (8, 7)",
+    "two_sided": [
+     0.99,
+     0.95
+    ],
+    "gukei": [
+     1.42,
+     1.31
+    ],
+    "side": "only gukei"
+   },
+   {
+    "clue": "red five discarded: 3 and 7",
+    "two_sided": [
+     0.01,
+     0.07
+    ],
+    "gukei": [
+     0.94,
+     1.03
+    ],
+    "side": "only two-sided"
+   },
+   {
+    "clue": "red five discarded: 4 and 6",
+    "two_sided": [
+     0.52,
+     0.54
+    ],
+    "gukei": [
+     0.38,
+     0.44
+    ],
+    "side": "both, same direction"
+   },
+   {
+    "clue": "red five discarded: 1 and 9",
+    "two_sided": [
+     1.45,
+     1.56
+    ],
+    "gukei": [
+     0.99,
+     0.98
+    ],
+    "side": "only two-sided"
+   },
+   {
+    "clue": "789 claimed by chi: the 2 and 3",
+    "two_sided": [
+     1.22,
+     1.28
+    ],
+    "gukei": [
+     1.56,
+     1.53
+    ],
+    "side": "both, same direction"
+   }
+  ]
+ }
+}

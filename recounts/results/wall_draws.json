@@ -1,0 +1,139 @@
+{
+ "Sample": {
+  "games": 27717,
+  "hands": 290939,
+  "draws": 10339795
+ },
+ "Both rooms": {
+  "before any claim": {
+   "draws": 5480894,
+   "improving": 1637767,
+   "observed_percent": 29.8814,
+   "expected_percent": 29.8709,
+   "random_error_99": 0.0459
+  },
+  "first draw after an own claim": {
+   "draws": 278600,
+   "improving": 62090,
+   "observed_percent": 22.2864,
+   "expected_percent": 22.2509,
+   "random_error_99": 0.1892
+  },
+  "first draw after a claim by another player": {
+   "draws": 1194996,
+   "improving": 317452,
+   "observed_percent": 26.5651,
+   "expected_percent": 26.5756,
+   "random_error_99": 0.0954
+  },
+  "later draws after a claim": {
+   "draws": 3385305,
+   "improving": 821924,
+   "observed_percent": 24.2792,
+   "expected_percent": 24.2893,
+   "random_error_99": 0.0555
+  },
+  "first discard a terminal or honour": {
+   "draws": 9518370,
+   "improving": 2640558,
+   "observed_percent": 27.7417,
+   "expected_percent": 27.7408,
+   "random_error_99": 0.0341
+  },
+  "first discard a 2 to 8": {
+   "draws": 821425,
+   "improving": 198675,
+   "observed_percent": 24.1866,
+   "expected_percent": 24.1721,
+   "random_error_99": 0.1127
+  }
+ },
+ "Jade": {
+  "before any claim": {
+   "draws": 2792034,
+   "improving": 832193,
+   "observed_percent": 29.806,
+   "expected_percent": 29.7915,
+   "random_error_99": 0.0642
+  },
+  "first draw after an own claim": {
+   "draws": 136609,
+   "improving": 30371,
+   "observed_percent": 22.2321,
+   "expected_percent": 22.2292,
+   "random_error_99": 0.2702
+  },
+  "first draw after a claim by another player": {
+   "draws": 587781,
+   "improving": 156200,
+   "observed_percent": 26.5745,
+   "expected_percent": 26.5477,
+   "random_error_99": 0.1359
+  },
+  "later draws after a claim": {
+   "draws": 1665652,
+   "improving": 403738,
+   "observed_percent": 24.239,
+   "expected_percent": 24.2522,
+   "random_error_99": 0.0791
+  },
+  "first discard a terminal or honour": {
+   "draws": 4760634,
+   "improving": 1319981,
+   "observed_percent": 27.727,
+   "expected_percent": 27.7199,
+   "random_error_99": 0.0483
+  },
+  "first discard a 2 to 8": {
+   "draws": 421442,
+   "improving": 102521,
+   "observed_percent": 24.3262,
+   "expected_percent": 24.3242,
+   "random_error_99": 0.1577
+  }
+ },
+ "Throne": {
+  "before any claim": {
+   "draws": 2688860,
+   "improving": 805574,
+   "observed_percent": 29.9597,
+   "expected_percent": 29.9533,
+   "random_error_99": 0.0655
+  },
+  "first draw after an own claim": {
+   "draws": 141991,
+   "improving": 31719,
+   "observed_percent": 22.3387,
+   "expected_percent": 22.2717,
+   "random_error_99": 0.2651
+  },
+  "first draw after a claim by another player": {
+   "draws": 607215,
+   "improving": 161252,
+   "observed_percent": 26.556,
+   "expected_percent": 26.6025,
+   "random_error_99": 0.1338
+  },
+  "later draws after a claim": {
+   "draws": 1719653,
+   "improving": 418186,
+   "observed_percent": 24.318,
+   "expected_percent": 24.3252,
+   "random_error_99": 0.0779
+  },
+  "first discard a terminal or honour": {
+   "draws": 4757736,
+   "improving": 1320577,
+   "observed_percent": 27.7564,
+   "expected_percent": 27.7616,
+   "random_error_99": 0.0483
+  },
+  "first discard a 2 to 8": {
+   "draws": 399983,
+   "improving": 96154,
+   "observed_percent": 24.0395,
+   "expected_percent": 24.0119,
+   "random_error_99": 0.1612
+  }
+ }
+}

@@ -1,0 +1,590 @@
+{
+ "description": "Points gained by riichi over dama until the end of the hand, for a non-dealer, on the same wall. PXR makes the remaining decisions of all four players. Every hand is weighted by the frequency of its situation in human games. 99% intervals treat the game as the unit.",
+ "hands": 61034,
+ "games": 59646,
+ "merged": {
+  "two_sided_up_to_mangan": {
+   "hands": 17500,
+   "pxr": {
+    "gain": 1346,
+    "ci99": [
+     1196,
+     1496
+    ]
+   },
+   "mortal_same_hands": {
+    "gain": 1400,
+    "ci99": [
+     1256,
+     1544
+    ]
+   }
+  },
+  "gukei_up_to_3900": {
+   "hands": 10000,
+   "pxr": {
+    "gain": 687,
+    "ci99": [
+     426,
+     949
+    ]
+   },
+   "mortal_same_hands": {
+    "gain": 883,
+    "ci99": [
+     630,
+     1135
+    ]
+   }
+  },
+  "honour_up_to_mangan": {
+   "hands": 14779,
+   "pxr": {
+    "gain": 854,
+    "ci99": [
+     628,
+     1080
+    ]
+   },
+   "mortal_same_hands": {
+    "gain": 1631,
+    "ci99": [
+     1413,
+     1848
+    ]
+   }
+  }
+ },
+ "pxr_minus_mortal_on_the_same_hands": {
+  "gain": -106,
+  "ci99": [
+   -219,
+   7
+  ]
+ },
+ "rates_with_pxr_riichi_and_dama": {
+  "win": [
+   52.0,
+   63.6
+  ],
+  "deal_in": [
+   10.9,
+   7.4
+  ]
+ },
+ "cells": [
+  {
+   "wait": "two_sided",
+   "value_in_dama": "up_to_1300",
+   "hands": 2500,
+   "pxr": {
+    "gain": 1031,
+    "ci99": [
+     749,
+     1314
+    ]
+   },
+   "mortal_same_hands": {
+    "gain": 1195,
+    "ci99": [
+     925,
+     1466
+    ]
+   }
+  },
+  {
+   "wait": "two_sided",
+   "value_in_dama": "1301_to_2000",
+   "hands": 2500,
+   "pxr": {
+    "gain": 1646,
+    "ci99": [
+     1334,
+     1959
+    ]
+   },
+   "mortal_same_hands": {
+    "gain": 1600,
+    "ci99": [
+     1307,
+     1893
+    ]
+   }
+  },
+  {
+   "wait": "two_sided",
+   "value_in_dama": "2001_to_2600",
+   "hands": 2500,
+   "pxr": {
+    "gain": 1754,
+    "ci99": [
+     1411,
+     2096
+    ]
+   },
+   "mortal_same_hands": {
+    "gain": 1852,
+    "ci99": [
+     1526,
+     2179
+    ]
+   }
+  },
+  {
+   "wait": "two_sided",
+   "value_in_dama": "2601_to_3900",
+   "hands": 2500,
+   "pxr": {
+    "gain": 1550,
+    "ci99": [
+     1186,
+     1914
+    ]
+   },
+   "mortal_same_hands": {
+    "gain": 1720,
+    "ci99": [
+     1371,
+     2068
+    ]
+   }
+  },
+  {
+   "wait": "two_sided",
+   "value_in_dama": "3901_to_5200",
+   "hands": 2500,
+   "pxr": {
+    "gain": 919,
+    "ci99": [
+     517,
+     1321
+    ]
+   },
+   "mortal_same_hands": {
+    "gain": 1138,
+    "ci99": [
+     749,
+     1527
+    ]
+   }
+  },
+  {
+   "wait": "two_sided",
+   "value_in_dama": "5201_to_7700",
+   "hands": 2500,
+   "pxr": {
+    "gain": 1021,
+    "ci99": [
+     582,
+     1460
+    ]
+   },
+   "mortal_same_hands": {
+    "gain": 919,
+    "ci99": [
+     484,
+     1354
+    ]
+   }
+  },
+  {
+   "wait": "two_sided",
+   "value_in_dama": "mangan",
+   "hands": 2500,
+   "pxr": {
+    "gain": 492,
+    "ci99": [
+     18,
+     966
+    ]
+   },
+   "mortal_same_hands": {
+    "gain": 229,
+    "ci99": [
+     -248,
+     707
+    ]
+   }
+  },
+  {
+   "wait": "two_sided",
+   "value_in_dama": "haneman",
+   "hands": 2500,
+   "pxr": {
+    "gain": -119,
+    "ci99": [
+     -639,
+     400
+    ]
+   },
+   "mortal_same_hands": {
+    "gain": -426,
+    "ci99": [
+     -957,
+     106
+    ]
+   }
+  },
+  {
+   "wait": "two_sided",
+   "value_in_dama": "baiman_or_more",
+   "hands": 1465,
+   "pxr": {
+    "gain": -661,
+    "ci99": [
+     -1479,
+     156
+    ]
+   },
+   "mortal_same_hands": {
+    "gain": -1292,
+    "ci99": [
+     -2153,
+     -431
+    ]
+   }
+  },
+  {
+   "wait": "gukei",
+   "value_in_dama": "up_to_1300",
+   "hands": 2500,
+   "pxr": {
+    "gain": 670,
+    "ci99": [
+     283,
+     1057
+    ]
+   },
+   "mortal_same_hands": {
+    "gain": 504,
+    "ci99": [
+     140,
+     867
+    ]
+   }
+  },
+  {
+   "wait": "gukei",
+   "value_in_dama": "1301_to_2000",
+   "hands": 2500,
+   "pxr": {
+    "gain": 521,
+    "ci99": [
+     -318,
+     1359
+    ]
+   },
+   "mortal_same_hands": {
+    "gain": 1009,
+    "ci99": [
+     274,
+     1745
+    ]
+   }
+  },
+  {
+   "wait": "gukei",
+   "value_in_dama": "2001_to_2600",
+   "hands": 2500,
+   "pxr": {
+    "gain": 873,
+    "ci99": [
+     476,
+     1271
+    ]
+   },
+   "mortal_same_hands": {
+    "gain": 1083,
+    "ci99": [
+     675,
+     1492
+    ]
+   }
+  },
+  {
+   "wait": "gukei",
+   "value_in_dama": "2601_to_3900",
+   "hands": 2500,
+   "pxr": {
+    "gain": 349,
+    "ci99": [
+     -387,
+     1084
+    ]
+   },
+   "mortal_same_hands": {
+    "gain": 977,
+    "ci99": [
+     227,
+     1726
+    ]
+   }
+  },
+  {
+   "wait": "gukei",
+   "value_in_dama": "3901_to_5200",
+   "hands": 2500,
+   "pxr": {
+    "gain": -172,
+    "ci99": [
+     -618,
+     273
+    ]
+   },
+   "mortal_same_hands": {
+    "gain": -226,
+    "ci99": [
+     -646,
+     194
+    ]
+   }
+  },
+  {
+   "wait": "gukei",
+   "value_in_dama": "5201_to_7700",
+   "hands": 2500,
+   "pxr": {
+    "gain": -244,
+    "ci99": [
+     -1139,
+     650
+    ]
+   },
+   "mortal_same_hands": {
+    "gain": -291,
+    "ci99": [
+     -1123,
+     542
+    ]
+   }
+  },
+  {
+   "wait": "gukei",
+   "value_in_dama": "mangan",
+   "hands": 2500,
+   "pxr": {
+    "gain": 53,
+    "ci99": [
+     -518,
+     623
+    ]
+   },
+   "mortal_same_hands": {
+    "gain": 69,
+    "ci99": [
+     -531,
+     668
+    ]
+   }
+  },
+  {
+   "wait": "gukei",
+   "value_in_dama": "haneman",
+   "hands": 2500,
+   "pxr": {
+    "gain": -1170,
+    "ci99": [
+     -1837,
+     -504
+    ]
+   },
+   "mortal_same_hands": {
+    "gain": -691,
+    "ci99": [
+     -1382,
+     0
+    ]
+   }
+  },
+  {
+   "wait": "gukei",
+   "value_in_dama": "baiman_or_more",
+   "hands": 1501,
+   "pxr": {
+    "gain": -1566,
+    "ci99": [
+     -2589,
+     -544
+    ]
+   },
+   "mortal_same_hands": {
+    "gain": -1779,
+    "ci99": [
+     -2738,
+     -820
+    ]
+   }
+  },
+  {
+   "wait": "honour",
+   "value_in_dama": "up_to_1300",
+   "hands": 1262,
+   "pxr": {
+    "gain": 1163,
+    "ci99": [
+     759,
+     1567
+    ]
+   },
+   "mortal_same_hands": {
+    "gain": 1771,
+    "ci99": [
+     1410,
+     2133
+    ]
+   }
+  },
+  {
+   "wait": "honour",
+   "value_in_dama": "1301_to_2000",
+   "hands": 2500,
+   "pxr": {
+    "gain": 1207,
+    "ci99": [
+     742,
+     1673
+    ]
+   },
+   "mortal_same_hands": {
+    "gain": 1864,
+    "ci99": [
+     1413,
+     2315
+    ]
+   }
+  },
+  {
+   "wait": "honour",
+   "value_in_dama": "2001_to_2600",
+   "hands": 1639,
+   "pxr": {
+    "gain": 1649,
+    "ci99": [
+     1215,
+     2083
+    ]
+   },
+   "mortal_same_hands": {
+    "gain": 2194,
+    "ci99": [
+     1777,
+     2612
+    ]
+   }
+  },
+  {
+   "wait": "honour",
+   "value_in_dama": "2601_to_3900",
+   "hands": 2500,
+   "pxr": {
+    "gain": 1237,
+    "ci99": [
+     753,
+     1721
+    ]
+   },
+   "mortal_same_hands": {
+    "gain": 2304,
+    "ci99": [
+     1883,
+     2725
+    ]
+   }
+  },
+  {
+   "wait": "honour",
+   "value_in_dama": "3901_to_5200",
+   "hands": 1878,
+   "pxr": {
+    "gain": 715,
+    "ci99": [
+     297,
+     1133
+    ]
+   },
+   "mortal_same_hands": {
+    "gain": 1496,
+    "ci99": [
+     1089,
+     1903
+    ]
+   }
+  },
+  {
+   "wait": "honour",
+   "value_in_dama": "5201_to_7700",
+   "hands": 2500,
+   "pxr": {
+    "gain": 342,
+    "ci99": [
+     -163,
+     846
+    ]
+   },
+   "mortal_same_hands": {
+    "gain": 1074,
+    "ci99": [
+     581,
+     1567
+    ]
+   }
+  },
+  {
+   "wait": "honour",
+   "value_in_dama": "mangan",
+   "hands": 2500,
+   "pxr": {
+    "gain": 197,
+    "ci99": [
+     -306,
+     700
+    ]
+   },
+   "mortal_same_hands": {
+    "gain": 1154,
+    "ci99": [
+     657,
+     1652
+    ]
+   }
+  },
+  {
+   "wait": "honour",
+   "value_in_dama": "haneman",
+   "hands": 2475,
+   "pxr": {
+    "gain": -280,
+    "ci99": [
+     -801,
+     240
+    ]
+   },
+   "mortal_same_hands": {
+    "gain": 569,
+    "ci99": [
+     73,
+     1065
+    ]
+   }
+  },
+  {
+   "wait": "honour",
+   "value_in_dama": "baiman_or_more",
+   "hands": 814,
+   "pxr": {
+    "gain": -778,
+    "ci99": [
+     -2074,
+     518
+    ]
+   },
+   "mortal_same_hands": {
+    "gain": 370,
+    "ci99": [
+     -935,
+     1676
+    ]
+   }
+  }
+ ]
+}

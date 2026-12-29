@@ -1,0 +1,84 @@
+{
+ "riichi": {
+  "kind": "riichi",
+  "parameters": 1725,
+  "share_of_our_reading_model_percent": {
+   "combinations only": [
+    46.7,
+    42.4,
+    51.0
+   ],
+   "wait-pattern counting model": [
+    84.6,
+    81.1,
+    88.2
+   ],
+   "counting model, evidence switched off": [
+    50.0,
+    46.5,
+    53.5
+   ],
+   "counting model with overall danger": [
+    84.9,
+    81.4,
+    88.4
+   ],
+   "overall danger only": [
+    4.7,
+    3.2,
+    6.3
+   ],
+   "named_clues": [
+    82.9,
+    79.6,
+    86.2
+   ],
+   "our reading model": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  }
+ },
+ "open": {
+  "kind": "open",
+  "parameters": 1725,
+  "share_of_our_reading_model_percent": {
+   "combinations only": [
+    11.7,
+    7.7,
+    15.8
+   ],
+   "wait-pattern counting model": [
+    49.3,
+    44.9,
+    53.8
+   ],
+   "counting model, evidence switched off": [
+    12.9,
+    8.8,
+    17.0
+   ],
+   "counting model with overall danger": [
+    67.7,
+    64.3,
+    71.2
+   ],
+   "overall danger only": [
+    9.9,
+    7.7,
+    12.2
+   ],
+   "named_clues": [
+    66.8,
+    63.4,
+    70.2
+   ],
+   "our reading model": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  }
+ }
+}

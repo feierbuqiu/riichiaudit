@@ -1,0 +1,18 @@
+{
+ "Jade": {
+  "test_half_discards": 1604937,
+  "guess_by_safe_tile_only_percent": 81.21,
+  "tenpai_percent": 15.97,
+  "table_auc": 0.8672,
+  "uncertainty_removed_percent": 31.6,
+  "cells_used": 672
+ },
+ "Throne": {
+  "test_half_discards": 1665284,
+  "guess_by_safe_tile_only_percent": 80.9,
+  "tenpai_percent": 16.33,
+  "table_auc": 0.8699,
+  "uncertainty_removed_percent": 32.2,
+  "cells_used": 666
+ }
+}

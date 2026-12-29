@@ -249,6 +249,11 @@ class Book:
         p = {n: (np.ones_like(v) if n == "g" else np.zeros_like(v)) for n, v in self.p.items()}
         return Book(params=p)
 
+    def evidence_switched_off(self) -> "Book":
+        """This model with the multipliers of the evidence set to one and everything else unchanged.  It is not a model
+        of how common the patterns are: the parameters that remain were fitted together with the evidence."""
+        return Book(params=dict(self.p, lam=np.zeros_like(self.p["lam"])))
+
     def share(self, evidence, unseen, safe, situation) -> np.ndarray:
         """[rows, 34]: for each tile, the share of the weight of the patterns that wait for it (a two-sided pattern
         counts for both its tiles, so a row can sum to more than one)."""

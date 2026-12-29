@@ -1,0 +1,16 @@
+{
+ "Jade": {
+  "label": "y_called",
+  "test_half_chances": 2501267,
+  "claimed_percent": 15.65,
+  "table_auc": 0.8103,
+  "uncertainty_removed_percent": 25.0
+ },
+ "Throne": {
+  "label": "y_called",
+  "test_half_chances": 2541444,
+  "claimed_percent": 16.12,
+  "table_auc": 0.8061,
+  "uncertainty_removed_percent": 24.3
+ }
+}

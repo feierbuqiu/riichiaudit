@@ -1,0 +1,50 @@
+{
+ "Throne": {
+  "both_tiles_waited_times_independent [pairs, ratio]": {
+   "same suit, three apart": [
+    1500935,
+    6.855
+   ],
+   "different suits": [
+    19393821,
+    0.058
+   ]
+  },
+  "next_player_can_claim_into_tenpai [tiles, %]": {
+   "looks like a flush": [
+    1531231,
+    9.82
+   ],
+   "other moments": [
+    28253833,
+    2.91
+   ]
+  }
+ },
+ "Jade": {
+  "both_tiles_waited_times_independent [pairs, ratio]": {
+   "same suit, three apart": [
+    1498040,
+    6.782
+   ],
+   "different suits": [
+    19340122,
+    0.06
+   ]
+  },
+  "next_player_can_claim_into_tenpai [tiles, %]": {
+   "looks like a flush": [
+    1536362,
+    10.29
+   ],
+   "other moments": [
+    28366704,
+    2.89
+   ]
+  }
+ },
+ "run": {
+  "parts_per_half": 40,
+  "seconds": 82
+ }
+}

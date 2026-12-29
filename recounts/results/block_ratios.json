@@ -1,0 +1,110 @@
+{
+ "Jade": {
+  "two_sided_containing_the_early_discard": [
+   0.528,
+   0.513,
+   0.542,
+   11353
+  ],
+  "closed_containing_the_early_discard": [
+   0.279,
+   0.267,
+   0.291,
+   4152
+  ],
+  "edge_containing_the_early_discard": [
+   0.256,
+   0.241,
+   0.272,
+   2417
+  ],
+  "second_tile_outside_a_two_sided_discarded_early": [
+   1.393,
+   1.371,
+   1.415,
+   40772
+  ],
+  "compared_with_patterns_without_any_neighbour_discarded": {
+   "two_sided_containing_the_early_discard": [
+    0.516,
+    0.502,
+    0.531,
+    11353
+   ],
+   "closed_containing_the_early_discard": [
+    0.206,
+    0.196,
+    0.216,
+    4152
+   ],
+   "edge_containing_the_early_discard": [
+    0.233,
+    0.219,
+    0.248,
+    2417
+   ],
+   "second_tile_outside_a_two_sided_discarded_early": [
+    1.387,
+    1.364,
+    1.41,
+    40772
+   ]
+  }
+ },
+ "Throne": {
+  "two_sided_containing_the_early_discard": [
+   0.537,
+   0.522,
+   0.551,
+   11753
+  ],
+  "closed_containing_the_early_discard": [
+   0.263,
+   0.251,
+   0.275,
+   4024
+  ],
+  "edge_containing_the_early_discard": [
+   0.238,
+   0.224,
+   0.254,
+   2240
+  ],
+  "second_tile_outside_a_two_sided_discarded_early": [
+   1.408,
+   1.386,
+   1.431,
+   40940
+  ],
+  "compared_with_patterns_without_any_neighbour_discarded": {
+   "two_sided_containing_the_early_discard": [
+    0.521,
+    0.506,
+    0.536,
+    11753
+   ],
+   "closed_containing_the_early_discard": [
+    0.193,
+    0.183,
+    0.203,
+    4024
+   ],
+   "edge_containing_the_early_discard": [
+    0.216,
+    0.203,
+    0.231,
+    2240
+   ],
+   "second_tile_outside_a_two_sided_discarded_early": [
+    1.392,
+    1.369,
+    1.415,
+    40940
+   ]
+  }
+ },
+ "run": {
+  "parts_per_half": 60,
+  "seconds": 18
+ }
+}

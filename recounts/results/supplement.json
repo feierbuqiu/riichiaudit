@@ -1,0 +1,254 @@
+{
+ "Jade": {
+  "open_hands_deal_in_rate_of_unsafe_tiles [tiles, deal-in %]": {
+   "3+ groups all pon or kan, 0 seen": [
+    275713,
+    9.535
+   ],
+   "3+ groups all pon or kan, 1 seen": [
+    138098,
+    4.827
+   ],
+   "3+ groups all pon or kan, 2 seen": [
+    77500,
+    1.667
+   ],
+   "3+ groups all pon or kan, 3 seen": [
+    97980,
+    0.811
+   ],
+   "melds all simples, 3+ terminals or honours discarded: simples": [
+    9651048,
+    3.17
+   ],
+   "melds all simples, 3+ terminals or honours discarded: terminals and honours": [
+    3797207,
+    0.758
+   ],
+   "looks like a flush: that suit": [
+    1634876,
+    4.305
+   ],
+   "looks like a flush: the other suits": [
+    2189403,
+    1.765
+   ],
+   "no value tile shown, a terminal shown: value tile with 0 seen": [
+    281146,
+    5.213
+   ],
+   "no value tile shown, a terminal shown: value tile with 1 seen": [
+    171264,
+    2.008
+   ],
+   "no value tile shown, a terminal shown: value tile with 2 seen": [
+    127073,
+    0.317
+   ]
+  },
+  "after_riichi_deal_in_rate_by_new_kinds_passed [tiles, deal-in %]": {
+   "1": [
+    2821185,
+    7.226
+   ],
+   "2": [
+    2505921,
+    7.471
+   ],
+   "3": [
+    2197909,
+    7.728
+   ],
+   "4": [
+    1914307,
+    8.001
+   ],
+   "5": [
+    1653614,
+    8.294
+   ],
+   "6": [
+    1411597,
+    8.604
+   ],
+   "7": [
+    1193881,
+    8.934
+   ],
+   "8": [
+    997893,
+    9.287
+   ]
+  },
+  "no_riichi_discarded_within_five_turns [tiles, adjusted %]": {
+   "1 or 9": [
+    2654078,
+    39.68
+   ],
+   "1 or 9, dora": [
+    134987,
+    21.22
+   ],
+   "2 or 8": [
+    4052232,
+    27.54
+   ],
+   "2 or 8, dora": [
+    158645,
+    11.39
+   ],
+   "3 or 7": [
+    4798727,
+    19.39
+   ],
+   "3 or 7, dora": [
+    165531,
+    7.32
+   ],
+   "4, 5 or 6": [
+    7536748,
+    15.85
+   ],
+   "4, 5 or 6, dora": [
+    255369,
+    5.85
+   ],
+   "dragon": [
+    895540,
+    51.92
+   ],
+   "dragon, dora": [
+    59500,
+    32.99
+   ]
+  }
+ },
+ "Throne": {
+  "open_hands_deal_in_rate_of_unsafe_tiles [tiles, deal-in %]": {
+   "3+ groups all pon or kan, 0 seen": [
+    282106,
+    9.184
+   ],
+   "3+ groups all pon or kan, 1 seen": [
+    139237,
+    4.893
+   ],
+   "3+ groups all pon or kan, 2 seen": [
+    74832,
+    1.701
+   ],
+   "3+ groups all pon or kan, 3 seen": [
+    96501,
+    0.817
+   ],
+   "melds all simples, 3+ terminals or honours discarded: simples": [
+    10435860,
+    3.13
+   ],
+   "melds all simples, 3+ terminals or honours discarded: terminals and honours": [
+    4091716,
+    0.756
+   ],
+   "looks like a flush: that suit": [
+    1627190,
+    4.267
+   ],
+   "looks like a flush: the other suits": [
+    2192786,
+    1.817
+   ],
+   "no value tile shown, a terminal shown: value tile with 0 seen": [
+    296137,
+    5.217
+   ],
+   "no value tile shown, a terminal shown: value tile with 1 seen": [
+    182070,
+    2.049
+   ],
+   "no value tile shown, a terminal shown: value tile with 2 seen": [
+    133385,
+    0.326
+   ]
+  },
+  "after_riichi_deal_in_rate_by_new_kinds_passed [tiles, deal-in %]": {
+   "1": [
+    2832403,
+    7.139
+   ],
+   "2": [
+    2512777,
+    7.381
+   ],
+   "3": [
+    2205030,
+    7.639
+   ],
+   "4": [
+    1921573,
+    7.907
+   ],
+   "5": [
+    1658381,
+    8.189
+   ],
+   "6": [
+    1420906,
+    8.495
+   ],
+   "7": [
+    1204513,
+    8.816
+   ],
+   "8": [
+    1008158,
+    9.157
+   ]
+  },
+  "no_riichi_discarded_within_five_turns [tiles, adjusted %]": {
+   "1 or 9": [
+    2636283,
+    39.68
+   ],
+   "1 or 9, dora": [
+    126370,
+    22.09
+   ],
+   "2 or 8": [
+    4029457,
+    27.58
+   ],
+   "2 or 8, dora": [
+    155164,
+    12.41
+   ],
+   "3 or 7": [
+    4781609,
+    19.46
+   ],
+   "3 or 7, dora": [
+    163343,
+    7.93
+   ],
+   "4, 5 or 6": [
+    7463941,
+    16.12
+   ],
+   "4, 5 or 6, dora": [
+    252607,
+    6.5
+   ],
+   "dragon": [
+    901018,
+    52.11
+   ],
+   "dragon, dora": [
+    57252,
+    32.44
+   ]
+  }
+ },
+ "run": {
+  "parts_per_half": 40,
+  "seconds": 48
+ }
+}

@@ -70,7 +70,7 @@ furiten or without a yaku).
 | Miai | 11 of 5000 (0.22%; 0.05% to 0.39%) | 187 of 1712 (10.92%; 9.06% to 13.00%) |
 | Mortal | 256 of 5000 (5.12%; 4.32% to 5.92%) | 366 of 1712 (21.38%; 18.88% to 24.04%) |
 
-| Exchange of two forced discards: largest change per position, average in points | All positions (1712 problems) | Positions with a further copy of each exchanged tile visible (1255 problems) | The same 1255 problems, all systems calibrated in the same way | Excess over the limit in the last column |
+| Exchange of two forced discards: largest change per position, average in points | All positions (1712 problems) | Positions with a further copy of each exchanged tile visible (1255 problems) | The same 1255 problems, all systems calibrated in the same way | Excess of the calibrated value over the limit |
 |---|---|---|---|---|
 | Our reading model | 1.06 (1.00 to 1.13) | 0.98 (0.90 to 1.07) | 0.74 (0.66 to 0.83) | −0.5 (−1.6 to 0.3) |
 | PXR, calibrated beforehand | 1.10 (1.05 to 1.16) | 1.05 (0.99 to 1.12) | | |
@@ -144,7 +144,7 @@ answers are given as one JSON line per problem and version:
 ```
 
 Both versions of every problem are needed. `version` is `original` or `swapped` (the second version), and each version is
-answered in its own tile names. `discard` is a tile or `riichi`. `probabilities` and `danger` are optional.
+answered in its own tile names. `discard` is a tile or `riichi`. `probabilities` and `danger` are optional, but every line must contain the same fields.
 `probabilities` holds one number for each choice; if a red five and an ordinary five are listed separately, the higher
 of the two counts. `danger` holds three lists of 34 probabilities, for the opponents to the right, across and to the
 left. Answers that are incomplete or impossible in the position are refused with the line and the reason.

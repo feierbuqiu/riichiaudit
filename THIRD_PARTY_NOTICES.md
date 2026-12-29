@@ -10,8 +10,15 @@ installed separately:
 | [mahjong](https://github.com/MahjongRepository/mahjong) | MIT |
 | [RiichiEnv](https://pypi.org/project/riichienv/) | Apache-2.0 |
 | [Matplotlib](https://matplotlib.org) | Matplotlib licence (based on the PSF licence) |
-| [SciPy](https://scipy.org), [statsmodels](https://www.statsmodels.org) | BSD-3-Clause |
+| [Apache Arrow (pyarrow)](https://arrow.apache.org) | Apache-2.0 |
+| [DuckDB](https://duckdb.org) | MIT |
+| [pandas](https://pandas.pydata.org), [SciPy](https://scipy.org), [scikit-learn](https://scikit-learn.org), [statsmodels](https://www.statsmodels.org) | BSD-3-Clause |
+| [LightGBM](https://github.com/microsoft/LightGBM) | MIT |
+| [XGBoost](https://github.com/dmlc/xgboost) | Apache-2.0 |
+| [PyYAML](https://pyyaml.org) | MIT |
 | [pytest](https://pytest.org) | MIT |
+
+The Rust programs use only the standard library.
 
 ## Data
 

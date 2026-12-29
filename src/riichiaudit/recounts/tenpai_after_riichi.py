@@ -5,9 +5,9 @@
 The numbers behind Section 5.6 and Table D7 of the tile-reading paper.  Players without riichi, by the class of the tile
 they have just discarded (safe against every riichi player, honour, suji, without suji by number, dora), by whether it
 was their own 1st-6th, 7th-9th, 10th-12th or a later discard, and by whether it came from the hand or was the drawn
-tile.  A player counts as "without riichi" until the riichi has been accepted, so that the tile with which a riichi is
-declared is included.  With several players in riichi, suji refers to the one with the lowest seat number.  The 99%
-half-widths treat part files (which hold whole games) as units.
+tile.  The tile with which a riichi is declared is left out: the declaration itself shows that the hand is tenpai.  With
+several players in riichi, suji refers to the one with the lowest seat number.  The 99% half-widths treat part files
+(which hold whole games) as units.
 
 The same program counts, for players with three or more open triplets or quads (concealed quads are not counted) and no
 chi, how often a tenpai wait includes a two-sided or a sequence wait.
@@ -20,7 +20,6 @@ from __future__ import annotations
 import time
 from functools import lru_cache, partial
 
-import pyarrow.parquet as pq
 
 from riichiaudit.recounts import common as C
 from riichiaudit.recounts.common import KIND
@@ -79,14 +78,12 @@ def wait_shape(hand: tuple):
     return (two_sided, sequence) if tenpai else None
 
 
-def part(base, piece):
-    cols = ["game_id", "source", "split", "kyoku_idx", "seat", "d_event_idx", "d_tile", "d_tsumogiri", "d_hand_n34",
-            "d_tenpai", "d_n_open_melds", "m_event_idx", "m_kind", "riichi_accepted", "riichi_accept_event_idx"]
-    rows = pq.read_table(C.part_file(base, "seat_history", piece), columns=cols,
-                         filters=[("split", "=", "test")]).to_pylist()
-    riichi = pq.read_table(C.part_file(base, "riichi_samples", piece),
-                           columns=["game_id", "kyoku_idx", "dora_markers"],
-                           filters=[("split", "=", "test")]).to_pylist()
+def part(base, exclude, piece):
+    cols = ["game_id", "source", "split", "kyoku_idx", "seat", "d_event_idx", "d_tile", "d_tsumogiri", "d_riichi_decl",
+            "d_hand_n34", "d_tenpai", "d_n_open_melds", "m_event_idx", "m_kind", "riichi_accepted",
+            "riichi_accept_event_idx"]
+    rows = C.test_rows(base, "seat_history", piece, cols, exclude).to_pylist()
+    riichi = C.test_rows(base, "riichi_samples", piece, ["kyoku_idx", "dora_markers"], exclude).to_pylist()
     if not rows:
         return None
     dora = {(x["game_id"], x["kyoku_idx"]): C.dora_of(int(KIND[x["dora_markers"][0]])) for x in riichi}
@@ -124,7 +121,7 @@ def part(base, piece):
             x = g[s]
             k = int(KIND[x["d_tile"][i]])
             live = [q for q in range(4) if q != s and accepted[q] is not None and accepted[q] < event]
-            if live and (accepted[s] is None or event < accepted[s]):
+            if live and (accepted[s] is None or event < accepted[s]) and not x["d_riichi_decl"][i]:
                 safe = set.intersection(*[own[q] | passed[q] for q in live])
                 c = C.safety(k, safe, own[live[0]], [0] * 34)
                 c = "honour" if k >= 27 and c != "genbutsu" else c
@@ -146,12 +143,12 @@ def evenly_stepped(n: int, k: int) -> list[int]:
 
 
 def main(argv=None):
-    args = C.arguments(__doc__, parts=100, procs=5, argv=argv)
+    args = C.arguments(__doc__, parts=100, procs=5, argv=argv, extra=[C.EXCLUDE])
     start = time.time()
     chosen = C.chosen_parts(args, choose=evenly_stepped)
     total, melded, units = {}, {}, {}
     with C.workers(args.procs) as pool:
-        for room, after, meld in C.not_empty(pool.map(partial(part, args.base), chosen)):
+        for room, after, meld in C.not_empty(pool.map(partial(part, args.base, C.excluded(args)), chosen)):
             room = C.room_name(room)
             for key, v in after.items():
                 z = total.setdefault(room, {}).setdefault(key, [0, 0])

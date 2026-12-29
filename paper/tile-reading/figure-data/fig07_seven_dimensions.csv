@@ -80,14 +80,14 @@ f,one open meld | drawn tile,1-6,40.68,35.2,46.16,499
 f,one open meld | drawn tile,7-9,57.36,55,59.73,3546
 f,one open meld | drawn tile,10-12,70.68,69.12,72.25,7201
 f,one open meld | drawn tile,13+,81.56,80.5,82.63,10088
-f,concealed hand | from hand,1-6,23.87,22.74,25,5480
-f,concealed hand | from hand,7-9,35.45,34.55,36.36,20003
-f,concealed hand | from hand,10-12,42.43,41.5,43.37,25924
-f,concealed hand | from hand,13+,45.31,44.31,46.31,23083
-f,concealed hand | drawn tile,1-6,8.29,6.4,10.18,1411
-f,concealed hand | drawn tile,7-9,16.56,15.02,18.09,6154
-f,concealed hand | drawn tile,10-12,26.89,25.71,28.08,8920
-f,concealed hand | drawn tile,13+,44.53,42.83,46.23,8590
+f,concealed hand | from hand,1-6,7.37,6.02,8.71,4426
+f,concealed hand | from hand,7-9,12.75,12,13.5,14492
+f,concealed hand | from hand,10-12,18.32,17.45,19.19,17968
+f,concealed hand | from hand,13+,28.31,27.2,29.42,17275
+f,concealed hand | drawn tile,1-6,5.91,4.26,7.56,1353
+f,concealed hand | drawn tile,7-9,12.99,11.52,14.46,5789
+f,concealed hand | drawn tile,10-12,23.1,22.06,24.14,8303
+f,concealed hand | drawn tile,13+,42.03,40.36,43.69,8076
 g,before,"same suit, 3 ranks apart",8.999,8.99,9.008,
 g,after,"same suit, 3 ranks apart",3.824,3.818,3.83,
 g,before,"same suit, 1 rank apart",8.464,8.458,8.47,

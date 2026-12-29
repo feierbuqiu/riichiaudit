@@ -1,18 +1,34 @@
 {
  "Jade": {
-  "test_half_discards": 1604937,
-  "guess_by_safe_tile_only_percent": 81.21,
-  "tenpai_percent": 15.97,
-  "table_auc": 0.8672,
-  "uncertainty_removed_percent": 31.6,
-  "cells_used": 672
+  "test_half_discards": 1544507,
+  "guess_by_safe_tile_only_percent": 80.81,
+  "tenpai_percent": 14.4,
+  "table_auc": 0.8864,
+  "uncertainty_removed_percent": 35.3,
+  "cells_used": 672,
+  "with_declaring_tiles": {
+   "test_half_discards": 1573246,
+   "guess_by_safe_tile_only_percent": 81.16,
+   "tenpai_percent": 15.97,
+   "table_auc": 0.8673,
+   "uncertainty_removed_percent": 31.6,
+   "cells_used": 672
+  }
  },
  "Throne": {
-  "test_half_discards": 1665284,
-  "guess_by_safe_tile_only_percent": 80.9,
-  "tenpai_percent": 16.33,
-  "table_auc": 0.8699,
-  "uncertainty_removed_percent": 32.2,
-  "cells_used": 666
+  "test_half_discards": 1601407,
+  "guess_by_safe_tile_only_percent": 80.48,
+  "tenpai_percent": 14.73,
+  "table_auc": 0.8897,
+  "uncertainty_removed_percent": 36.2,
+  "cells_used": 665,
+  "with_declaring_tiles": {
+   "test_half_discards": 1631955,
+   "guess_by_safe_tile_only_percent": 80.85,
+   "tenpai_percent": 16.33,
+   "table_auc": 0.8699,
+   "uncertainty_removed_percent": 32.2,
+   "cells_used": 665
+  }
  }
 }

@@ -18,9 +18,9 @@ q6  how often a tile is discarded within five turns after someone's riichi (with
 q7  whether the player who discards a tile after someone's riichi is tenpai
 q8  after one tile has passed a riichi: how dangerous another tile is (every riichi, also those in furiten)
 
-A player counts as "without riichi" until the riichi has been accepted, so that the tile with which a riichi is
-declared is included in q7.  With several players in riichi, a tile is safe if all of them have passed it, and suji
-refers to the one with the lowest seat number.  Dora are those of the first indicator.
+The tile with which a riichi is declared is left out of q7: the declaration itself shows that the hand is tenpai.  With
+several players in riichi, a tile is safe if all of them have passed it, and suji refers to the one with the lowest seat
+number.  Dora are those of the first indicator.
 """
 
 from __future__ import annotations
@@ -37,8 +37,8 @@ from riichiaudit.recounts.common import KIND
 def seats_part(base, piece, exclude=frozenset()):
     """Questions 2, 5, 6 and 7 from the discard sequences of every seat (test games)."""
     cols = ["game_id", "source", "split", "kyoku_idx", "seat", "deal_hand_n34", "deal_shanten", "d_event_idx",
-            "d_tile", "d_tsumogiri", "d_hand_n34", "d_shanten", "d_tenpai", "d_n_open_melds", "m_event_idx",
-            "m_kind", "m_tiles", "m_called_tile", "m_called_discard_idx", "riichi_accepted",
+            "d_tile", "d_tsumogiri", "d_riichi_decl", "d_hand_n34", "d_shanten", "d_tenpai", "d_n_open_melds",
+            "m_event_idx", "m_kind", "m_tiles", "m_called_tile", "m_called_discard_idx", "riichi_accepted",
             "riichi_accept_event_idx", "dealt_in"]
     rows = C.test_rows(base, "seat_history", piece, cols, exclude).to_pylist()
     riichi = C.test_rows(base, "riichi_samples", piece, ["kyoku_idx", "dora_markers"], exclude).to_pylist()
@@ -99,7 +99,8 @@ def seats_part(base, piece, exclude=frozenset()):
                 both = set.intersection(*[own[r] | passed[r] for r in live])
                 c = C.safety(k, both, own[live[0]], seen)
                 name = "dora" if (k == dora_kind and c != "genbutsu") else c
-                add(after_riichi, (name, bool(x["d_tsumogiri"][i])), x["d_tenpai"][i])
+                if not x["d_riichi_decl"][i]:
+                    add(after_riichi, (name, bool(x["d_tsumogiri"][i])), x["d_tenpai"][i])
                 if s not in first:
                     first.add(s)
                     hand = list(x["d_hand_n34"][i])

@@ -210,68 +210,68 @@
   },
   "q7_tenpai_of_the_player_discarding_after_riichi": {
    "dora, from hand": [
-    4789,
-    47.36
+    3876,
+    34.96
    ],
    "dora, drawn tile": [
-    2937,
-    50.87
+    2896,
+    50.17
    ],
    "genbutsu, from hand": [
-    702049,
-    4.42
+    697282,
+    3.76
    ],
    "genbutsu, drawn tile": [
-    303879,
-    21.0
+    303208,
+    20.82
    ],
    "honor_seen, from hand": [
-    71212,
-    5.6
+    70568,
+    4.74
    ],
    "honor_seen, drawn tile": [
-    74003,
-    19.32
+    73784,
+    19.08
    ],
    "honor_unseen, from hand": [
-    37598,
-    6.48
+    37173,
+    5.41
    ],
    "honor_unseen, drawn tile": [
-    13726,
-    23.9
+    13672,
+    23.6
    ],
    "no_suji_1289, from hand": [
-    108964,
-    20.91
+    102659,
+    16.06
    ],
    "no_suji_1289, drawn tile": [
-    61090,
-    40.8
+    60496,
+    40.22
    ],
    "no_suji_37, from hand": [
-    35341,
-    40.6
+    30722,
+    31.67
    ],
    "no_suji_37, drawn tile": [
-    20297,
-    56.57
+    19993,
+    55.91
    ],
    "no_suji_456, from hand": [
-    48704,
-    46.81
+    41239,
+    37.18
    ],
    "no_suji_456, drawn tile": [
-    27850,
-    61.43
+    27428,
+    60.84
    ],
    "suji, from hand": [
-    76051,
-    13.23
+    74143,
+    10.99
    ],
    "suji, drawn tile": [
-    33550,
-    36.02
+    33411,
+    35.76
    ]
   },
   "q8_after_one_tile_passes [pairs, deal-in %, deal-in % after the pass]": {
@@ -498,68 +498,68 @@
   },
   "q7_tenpai_of_the_player_discarding_after_riichi": {
    "dora, from hand": [
-    5220,
-    45.38
+    4257,
+    33.03
    ],
    "dora, drawn tile": [
-    3611,
-    48.57
+    3573,
+    48.03
    ],
    "genbutsu, from hand": [
-    721979,
-    4.54
+    716921,
+    3.87
    ],
    "genbutsu, drawn tile": [
-    301643,
-    22.0
+    301088,
+    21.86
    ],
    "honor_seen, from hand": [
-    71756,
-    6.12
+    70993,
+    5.11
    ],
    "honor_seen, drawn tile": [
-    69788,
-    21.45
+    69571,
+    21.21
    ],
    "honor_unseen, from hand": [
-    36943,
-    7.06
+    36470,
+    5.86
    ],
    "honor_unseen, drawn tile": [
-    13675,
-    26.33
+    13611,
+    25.98
    ],
    "no_suji_1289, from hand": [
-    103065,
-    22.98
+    96435,
+    17.69
    ],
    "no_suji_1289, drawn tile": [
-    59761,
-    43.62
+    59272,
+    43.16
    ],
    "no_suji_37, from hand": [
-    34827,
-    41.07
+    30163,
+    31.96
    ],
    "no_suji_37, drawn tile": [
-    20586,
-    58.35
+    20336,
+    57.83
    ],
    "no_suji_456, from hand": [
-    47802,
-    47.62
+    40109,
+    37.57
    ],
    "no_suji_456, drawn tile": [
-    27405,
-    64.31
+    27016,
+    63.79
    ],
    "suji, from hand": [
-    77190,
-    14.24
+    75188,
+    11.96
    ],
    "suji, drawn tile": [
-    33403,
-    37.88
+    33282,
+    37.65
    ]
   },
   "q8_after_one_tile_passes [pairs, deal-in %, deal-in % after the pass]": {

@@ -3,12 +3,15 @@
     python -m riichiaudit.recounts.tenpai_lookup --fields "DIR/*.parquet"
 
 A lookup table: cells of public facts are counted on the first half of the games (``split == "disc"``) and tested on the
-second (``split == "test"``).  Also the simplest guess: seeing only whether the discard is safe against the riichi
-player, always say the commoner of the two stances that goes with it (push or fold), and how often that is right.
+second (``split == "test"``).  The tiles with which a riichi is declared are left out, because the declaration itself
+shows that the hand is tenpai; the same numbers with them follow under ``with_declaring_tiles``.  Also the simplest
+guess: seeing only whether the discard is safe against the riichi player, always say the commoner of the two stances
+that goes with it (push or fold), and how often that is right.
 
 Columns: ``source`` (room), ``split``, ``y_stance`` (0 push, 1 weave, 2 fold with a safe tile, 3 fold with another
 tile), ``y_tenpai``, and the public facts ``disc_cls`` (class of the discard), ``tsumogiri``, ``cum_push`` (unsafe
-discards so far), ``called_post_r`` (claims after the riichi), ``n_open_melds``, ``turn_bin``.
+discards so far), ``called_post_r`` (claims after the riichi), ``n_open_melds``, ``turn_bin``; ``declares`` (1 for a
+tile with which a riichi is declared).
 """
 
 from __future__ import annotations
@@ -23,9 +26,10 @@ from riichiaudit.recounts import common as C
 KEY = "disc_cls, tsumogiri, cum_push, called_post_r, n_open_melds, turn_bin"
 
 
-def room_result(con, fields: str, source: str) -> dict:
+def room_result(con, fields: str, source: str, declaring: bool = False) -> dict:
     con.execute(f"create or replace table t as select split, {KEY}, y_stance s, y_tenpai y, count(*) n "
-                "from read_parquet(?) where source = ? group by all", [fields, source])
+                "from read_parquet(?) where source = ? and (? or declares = 0) group by all",
+                [fields, source, declaring])
     n = con.execute("select sum(n) from t where split='test'").fetchone()[0]
     stance = dict(con.execute("select s, sum(n) from t where split='test' group by s").fetchall())
     # a safe tile can only be weaving, that is mawashi (1), or folding (2); another tile only pushing (0) or 3
@@ -63,7 +67,9 @@ def main(argv=None):
     con.execute("set threads=4")
     report = {}
     for source in args.rooms:
-        report[C.room_name(source)] = room_result(con, Path(args.fields).as_posix(), source)
+        fields = Path(args.fields).as_posix()
+        report[C.room_name(source)] = {**room_result(con, fields, source),
+                                       "with_declaring_tiles": room_result(con, fields, source, True)}
         print(C.room_name(source), report[C.room_name(source)])
     C.write(args.out, "tenpai_lookup", report, full=True)
 

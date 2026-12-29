@@ -44,8 +44,9 @@ Each of these takes
   collection is simply used up. A run with fewer than the default is a trial run and is written to `NAME_trial.json`;
 * `--procs N`: the number of processes, and `--out FOLDER`: the folder for the result (default: the current one).
 
-`tsumogiri_run`, `eight_questions`, `supplement`, `clue_ratios` and `wall_draws` also take `--exclude FILE` (game ids to
-leave out, one per line). The counts need only `pip install -e ".[recounts]"` (pyarrow and duckdb).
+`tsumogiri_run`, `tenpai_after_riichi`, `eight_questions`, `supplement`, `clue_ratios` and `wall_draws` also take
+`--exclude FILE` (game ids to leave out, one per line). The counts need only `pip install -e ".[recounts]"` (pyarrow
+and duckdb).
 
 A list in a result holds, unless its name states the order,
 
@@ -57,9 +58,9 @@ A list in a result holds, unless its name states the order,
 | `clue_ratios` | ratio, 99% interval from and to, waiting tiles with the clue, all tiles with the clue |
 | `block_ratios` | ratio, 99% interval from and to, patterns held with the clue |
 
-`null` stands for a value that too few cases leave undefined. `tenpai_after_riichi`, `tenpai_lookup` and question 7 of
-`eight_questions` count a player as being without riichi until the riichi has been accepted, so that the tile with which
-it is declared is included.
+`null` stands for a value that too few cases leave undefined. The tile with which a riichi is declared is left out of
+`tenpai_after_riichi`, `tenpai_lookup` and question 7 of `eight_questions`, because the declaration itself shows that the
+hand is tenpai; `tenpai_lookup` adds the same numbers with these tiles.
 
 ## Other recounts
 

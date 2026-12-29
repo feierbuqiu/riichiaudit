@@ -49,7 +49,8 @@ the conditions of each.*
   that the figures cannot be compared.
 - **Reading is worth rank points.** Among four copies of a strong AI, a seat whose estimates of the opponents' hands are
   shifted towards what suji, kabe and visible copies alone would give loses 10.1 rank points per game (99% interval 7.4
-  to 12.8), by the rank table of Mahjong Soul for Saint 1. A control that leaves most of the reading intact costs 3.4.
+  to 12.8), by the rank table of Mahjong Soul for Saint 1. A control, shifted towards other estimates with about four
+  fifths of the original information, costs 3.4.
 - **When to push.** With one opponent in riichi, the hand one step from tenpai and a safe tile available, discarding a
   dangerous tile to continue the attack is better on average than stepping back up to a danger of about 7%; two steps
   from tenpai, only up to about 1%.

@@ -24,8 +24,9 @@ The Rust programs use only the standard library.
 
 The game records behind `benchmark/` and `consistency/problems/` are those of AI players on
 [RiichiLab](https://riichi.dev), published under CC BY 4.0. The changes made to them are listed in
-[`benchmark/README.md`](benchmark/README.md) and [`consistency/NOTICE.md`](consistency/NOTICE.md). No endorsement by
-the original authors is implied.
+[`benchmark/README.md`](benchmark/README.md) and [`consistency/NOTICE.md`](consistency/NOTICE.md). No endorsement by the
+original authors is implied. These two folders and the aggregated results in `recounts/results/`, which contain no
+third-party data, are released under CC BY 4.0 as well.
 
-The names of other mahjong programs (Miai, Mortal, PXR) are used only to report how they behaved; none of their code
-or weights is distributed here.
+The names of other mahjong programs (Miai, Mortal, PXR) are used only to report how they behaved; none of their code or
+weights is distributed here.

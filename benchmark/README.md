@@ -74,6 +74,7 @@ needs a name of your own, and `--limit`, which answers only the first questions 
 with it.
 
 `riichiaudit.benchmark.build` makes questions of the same form from other game records in mjai format; its description
-explains how the answers of the models are added and scored. A group with fewer than two scored games has no interval
+explains how the answers of the models are added and scored. The calibration games and the test games must be different
+ones, and every new set of questions needs a new folder. A group with fewer than two scored games has no interval
 ("too few games"), and the shares are not defined where our own model gains nothing over the base level ("our model
 gains too little").

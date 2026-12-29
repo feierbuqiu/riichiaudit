@@ -151,7 +151,8 @@ python -m riichiaudit.consistency.answer --limit 200    # the same for the consi
 | `riichiaudit.rules` | reading rules written as conditions, tested with intervals resampled by game; effect estimators | `pip install -e ".[rules]"` (rule ensemble: `".[rules,boost]"`) |
 | `riichiaudit.guards` | safeguards for long studies: records of what was fixed in advance, checks of resumed runs, a register of what rests on what, an error when a withdrawn function is called | `pip install -e .` |
 
-The tests run with `pip install -e ".[test,reader]"` followed by `pytest`; on GitHub they run under Linux after every
+The tests run with `pip install -e ".[test,reader,boost]"` followed by `pytest` (without `boost` those of the rule
+ensemble are skipped); on GitHub they run under Linux after every
 change, and they have been run under Windows as well. The shanten kernel, which `riichiaudit.tiles` and parts of
 `riichiaudit.logs` use, is compiled on first use and needs a [Rust toolchain](https://rustup.rs); without one its test
 is skipped. To redraw the figures, install `".[figures]"` and run the program `make_figures.py` in

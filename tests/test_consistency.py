@@ -180,20 +180,21 @@ def test_impossible_answers_are_refused(tmp_path, change, message):
         score.score_answers(answer_lines(tmp_path, rows), "suit")
 
 
-@pytest.mark.parametrize("scale", [1.0, 0.1])
-def test_probabilities_of_all_moves_must_add_up(tmp_path, scale):
-    """Numbers that are all ten times too small would hide every contradiction."""
+@pytest.mark.parametrize("scale, too_small", [(1.0, "none"), (0.1, "all"), (0.1, "one")])
+def test_probabilities_of_all_moves_must_add_up(tmp_path, scale, too_small):
+    """Numbers that are ten times too small would hide a contradiction, also where only one answer has them."""
     rows, asked = first_legal_moves("riichi"), problems("riichi_swap")
     for i, row in enumerate(rows):
         p = asked[i // 2]
         others = {score.choice(t) for t in p["can_discard"]} - {row["discard"]}
         others |= {"riichi"} if p["can_riichi"] else set()
-        row["probabilities"] = {row["discard"]: 0.7 * scale, **{t: 0.3 * scale / len(others) for t in others}}
+        by = 1.0 if too_small == "one" and i != 5 else scale
+        row["probabilities"] = {row["discard"]: 0.7 * by, **{t: 0.3 * by / len(others) for t in others}}
     path = answer_lines(tmp_path, rows)
     if scale == 1:
         assert "first choice changed: 0 of 1712" in score.score_answers(path, "riichi")
     else:
-        with pytest.raises(ValueError, match="add up to 0.10 on average"):
+        with pytest.raises(ValueError, match="add up to 0.10 and not to 1"):
             score.score_answers(path, "riichi")
 
 

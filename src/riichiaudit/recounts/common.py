@@ -55,7 +55,12 @@ EXCLUDE = (["--exclude"], dict(type=Path, help="game ids to leave out, one per l
 
 
 def excluded(args: argparse.Namespace) -> frozenset:
-    return frozenset(args.exclude.read_text(encoding="utf-8").split()) if args.exclude else frozenset()
+    """The game ids named with ``--exclude``, one per line.  An id may contain blanks; those around it do not count."""
+    if not args.exclude:
+        return frozenset()
+    ids = frozenset(filter(None, map(str.strip, args.exclude.read_text(encoding="utf-8-sig").splitlines())))
+    print(f"{len(ids)} game ids to leave out")
+    return ids
 
 
 def test_rows(base: Path, table: str, piece: int, columns, exclude: frozenset = frozenset()) -> pa.Table:

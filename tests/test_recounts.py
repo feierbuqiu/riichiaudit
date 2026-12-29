@@ -2,6 +2,8 @@
 
 import csv
 import json
+from argparse import Namespace
+from concurrent.futures import ThreadPoolExecutor
 from multiprocessing.pool import ThreadPool
 
 import numpy as np
@@ -11,7 +13,7 @@ pa = pytest.importorskip("pyarrow")
 import pyarrow.parquet as pq  # noqa: E402
 
 from riichiaudit.recounts import claim_lookup, eight_questions, riichi_or_dama  # noqa: E402
-from riichiaudit.recounts import tenpai_after_riichi, tsumogiri_riichi  # noqa: E402
+from riichiaudit.recounts import tenpai_after_riichi, tsumogiri_riichi, wall_draws  # noqa: E402
 from riichiaudit.recounts import common as C  # noqa: E402
 
 
@@ -49,6 +51,26 @@ def test_small_collections_give_as_many_part_files_as_asked_for(monkeypatch, cho
         chosen = C.chosen_parts(C.arguments("", 40, argv=["--base", ".", "--parts", str(k)]), choose=choose)
         assert len(set(chosen)) == len(chosen) == sum(min(k, len(half)) for half in C.halves(n))
         assert set(chosen) <= set(range(n))
+
+
+@pytest.mark.parametrize("n, parts", [(7, 5), (30, 28), (40, 28), (1521, 28)])
+def test_wall_draws_reads_as_many_part_files_as_asked_for(tmp_path, monkeypatch, n, parts):
+    used = []
+    monkeypatch.setattr(C, "number_of_parts", lambda base: n)
+    monkeypatch.setattr(C, "workers", ThreadPoolExecutor)
+    monkeypatch.setattr(C, "write", lambda *a, **k: None)
+    monkeypatch.setattr(wall_draws, "one", lambda job: used.append(job[1]) or ({}, 0, 0))
+    wall_draws.main(["--base", str(tmp_path), "--parts", str(parts), "--procs", "1", "--out", str(tmp_path)])
+    assert len(set(used)) == len(used) == parts and set(used) <= set(range(n))
+    if n == 1521:                                                   # the part files behind the stored result
+        assert sorted(used) == [int(i) for i in np.linspace(3, n - 4, parts)]
+
+
+@pytest.mark.parametrize("encoding", ["utf-8", "utf-8-sig"])
+def test_games_to_leave_out_are_named_one_per_line(tmp_path, capsys, encoding):
+    (tmp_path / "ids.txt").write_text("alpha\n\n beta room \n", encoding=encoding)
+    assert C.excluded(Namespace(exclude=tmp_path / "ids.txt")) == {"alpha", "beta room"}
+    assert "2 game ids" in capsys.readouterr().out and C.excluded(Namespace(exclude=None)) == frozenset()
 
 
 def test_a_trial_run_reads_only_the_part_files_asked_for(tmp_path, capsys):

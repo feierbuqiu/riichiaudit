@@ -150,7 +150,8 @@ same fields.
 
 * `discard` is a tile or `riichi`.
 * `probabilities` is optional. It holds one number for each choice, and the discard must have the highest. Over all
-  choices they should add up to 1. If a red five and an ordinary five are listed separately, the higher of the two
+  choices they must add up to about 1; less is accepted only where a riichi is possible, because several discards can
+  declare it and a program may count the likeliest alone. If a red five and an ordinary five are listed separately, the higher of the two
   counts. Choices can be left out as long as none of them can be the second best: in the first line above, 0.17 remains
   for the choices that are not listed, less than the 0.21 of the second. A program that gives its first choice only is
   scored without this field; the margin between the best two choices is then not reported.
@@ -180,7 +181,8 @@ examples of the format with danger values alone, which can be scored at once. It
 ## Rebuilding the problems
 
 `python -m riichiaudit.consistency.build --packs DIR --out DIR` rebuilds both sets from the public RiichiLab game packs
-of 21 to 24 December 2026, with the same positions, fields and waits (game numbers and order differ). It needs
+of 21 to 24 December 2026, with the same positions, fields and waits (game numbers and order differ). `--out` must be a
+new folder. The program needs
 `pip install -e ".[logs]"`. The stored counts, answers and calibration halves refer to the order of the released files;
 match rebuilt problems to the released ones by content before using them with these files.
 

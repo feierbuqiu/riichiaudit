@@ -139,6 +139,8 @@ def load_answers(path: Path, key: dict, rows: tuple[np.ndarray, np.ndarray] | No
         raise ValueError(f"{path}: expected q, kind and p[rows, 3], or p[{len(key['day'])}, 3, 34]")
     if p.ndim != 2 or p.shape[1] != 3 or len(p) != len(q):
         raise ValueError(f"{path}: answer array has shape {p.shape}")
+    if p.dtype.kind not in "fiu":
+        raise ValueError(f"{path}: the probabilities are of the type {p.dtype} and not real numbers")
     if rows is not None and not (np.array_equal(q, rows[0]) and np.array_equal(kind, rows[1])):
         raise ValueError(f"{path}: rows differ from the benchmark rows (see benchmark/README.md)")
     wrong = np.argwhere(~((p >= 0) & (p <= 1 + 1e-6)))  # also true for nan; single precision can exceed 1 a little

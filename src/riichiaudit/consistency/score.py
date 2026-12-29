@@ -470,6 +470,9 @@ def read_answers(path: Path, problems: list[dict], name: str) -> dict:
             check_answer(a, legal)
             if "probabilities" in a and legal <= by_choice(a["probabilities"]).keys():
                 sums.append(sum(a["probabilities"].values()))
+                # several discards can declare the riichi, and perhaps only the likeliest of them was counted
+                if sums[-1] < (0.2 if "riichi" in legal else 0.9):
+                    raise ValueError(f"the probabilities of all legal moves add up to {sums[-1]:.2f} and not to 1")
         except ValueError as problem:
             raise ValueError(f"{path}, line {number}: {problem}") from None
         answers[key] = a
@@ -477,7 +480,7 @@ def read_answers(path: Path, problems: list[dict], name: str) -> dict:
     if missing:
         raise ValueError(f"{path}: {len(missing)} answers are missing, the first for problem {missing[0][0]}, "
                          f"{VERSIONS[missing[0][1]]} version; both versions of all {len(problems)} problems are needed")
-    # single answers may fall short, for example where only the likelier of two riichi discards is counted
+    # a single answer with a riichi may fall short, but not most of them
     if sums and np.mean(sums) < 0.9:
         raise ValueError(f"{path}: the probabilities of all legal moves add up to {np.mean(sums):.2f} on average and "
                          "not to 1")

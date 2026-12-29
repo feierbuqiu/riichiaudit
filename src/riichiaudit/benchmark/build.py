@@ -4,8 +4,9 @@
 
 Each folder holds one mjai log per game (``.jsonl``, ``.jsonl.gz``, or a JSON list of events), with all four players'
 tiles visible; a zip of such files works too.  The calibration games only fit the scorer's two-parameter recalibration,
-the test games are scored.  Three-player games and logs that hide tiles or contradict themselves are left out and
-reported.
+the test games are scored.  A game may not be in both sets, whatever its file is called; a second copy within one set,
+three-player games and logs that hide tiles or contradict themselves are left out and reported.  Every new set of
+questions needs a new folder: one that already holds questions, a key or answers is refused.
 
 For each hand (kyoku) one seat is chosen by a hash of the game's file name, and for that seat at most one moment in each
 of the three groups (an opponent in riichi; no riichi and an open opponent with at most six discards; with seven or
@@ -33,7 +34,7 @@ from pathlib import Path
 
 import numpy as np
 
-from riichiaudit.benchmark import at_least_one, refuse_published
+from riichiaudit.benchmark import at_least_one, refuse_existing, refuse_published
 from riichiaudit.consistency.rewrite import FIELDS
 from riichiaudit.logs import files
 from riichiaudit.logs.corpus import evcore
@@ -189,11 +190,19 @@ def questions_of_game(game_id: str, events: list[dict], salt: str = SALT):
                        kinds=sum(1 << t for t in kinds), kyoku=k)
 
 
+def played(events: list[dict]) -> bytes:
+    """What happened in a game, without its name and the names of the players."""
+    plain = [{k: v for k, v in e.items() if k in FIELDS} for e in events]
+    return hashlib.sha256(json.dumps(plain, sort_keys=True).encode()).digest()
+
+
 def build(splits, left_out: Counter, exclude: set[str] = frozenset(), salt: str = SALT, limit: int | None = None):
     """splits: [(split number, iterable of (game id, events))]; the smallest number is the calibration set.  Games that
-    contradict themselves are counted in ``left_out``.  Returns (questions, key arrays)."""
+    contradict themselves and second copies are counted in ``left_out``.  A game in two sets raises ValueError.  Returns
+    (questions, key arrays)."""
     questions, cols = [], {k: [] for k in ("game", "day", "truth", "gen", "ost", "cuts", "kinds", "family", "kyoku")}
     games = 0
+    seen: dict[bytes, tuple[int, str]] = {}
     for split, source in splits:
         taken = 0
         for game_id, events in source:
@@ -203,6 +212,13 @@ def build(splits, left_out: Counter, exclude: set[str] = frozenset(), salt: str 
                 found = list(questions_of_game(game_id, events, salt))
             except files.CONTRADICTIONS as problem:
                 left_out[files.contradiction(problem)] += 1
+                continue
+            before = seen.setdefault(played(events), (split, game_id))
+            if before[0] != split:
+                raise ValueError(f"the game {game_id} is also in the other set, as {before[1]}; the calibration games "
+                                 "and the test games must be different ones")
+            if before[1] != game_id:
+                left_out["a second copy of a game"] += 1
                 continue
             taken += 1
             start = next((e for e in events if e["type"] == "start_game"), {})
@@ -240,6 +256,7 @@ def main(argv=None) -> int:
     parser.add_argument("--exclude", action="append", default=[], help="player name whose seat is not scored")
     args = parser.parse_args(argv)
     refuse_published(parser, args.out)
+    refuse_existing(parser, args.out, ("questions.jsonl.gz", "key.npz", "answers"))
     left_out: Counter = Counter()
     splits = [(0, files.usable_games(args.calibration, left_out)), (1, files.usable_games(args.test, left_out))]
     try:
@@ -252,7 +269,8 @@ def main(argv=None) -> int:
         parser.exit(2, "nothing written: the calibration set and the test set both need at least one question\n")
     save(args.out, questions, key)
     counts = [int((key["kinds"] >> t & 1).sum()) for t in range(3)]
-    print(f"{len(questions)} questions from {len(np.unique(key['game']))} games "
+    a, b = (len(np.unique(key["game"][key["day"] == split])) for split in (0, 1))
+    print(f"{len(questions)} questions from {a} calibration games and {b} test games "
           f"(riichi {counts[0]}, open early {counts[1]}, open late {counts[2]}) written to {args.out}")
     return 0
 

@@ -16,6 +16,13 @@ def refuse_published(parser, out: Path | None, published: Path = DATA_DIR) -> No
         parser.error(f"--out is in the folder of the published files ({published}); choose another one")
 
 
+def refuse_existing(parser, out: Path, names) -> None:
+    """Stops a program that would put new questions beside a key or answers that belong to other ones."""
+    there = [name for name in names if (out / name).exists()]
+    if there:
+        parser.error(f"--out already holds {', '.join(there)}; choose a new folder for every new set of questions")
+
+
 def at_least_one(text: str) -> int:
     """The type of an argument that counts something."""
     if not text.isdecimal() or int(text) < 1:

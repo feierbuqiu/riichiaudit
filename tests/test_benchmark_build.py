@@ -9,6 +9,7 @@ pytest.importorskip("riichienv")
 pytest.importorskip("mahjong")
 
 from riichiaudit.benchmark import build, count_patterns, questions, rule_table  # noqa: E402
+from riichiaudit.consistency import build as consistency_build  # noqa: E402
 from selfplay import play  # noqa: E402
 
 
@@ -61,3 +62,50 @@ def test_both_sets_are_needed(tmp_path, capsys):
     with pytest.raises(SystemExit):
         build.main(["--calibration", str(tmp_path / "a"), "--test", str(tmp_path / "b"), "--out", str(tmp_path / "c")])
     assert "nothing written" in capsys.readouterr().err and not (tmp_path / "c").exists()
+
+
+def test_a_folder_with_questions_is_not_used_again(made, tmp_path, capsys):
+    """Answers to the old questions would otherwise be scored with the new key."""
+    before = {f.name: f.read_bytes() for f in made.glob("*.*")}
+    root = made.parent
+    with pytest.raises(SystemExit):
+        build.main(["--calibration", str(root / "test"), "--test", str(root / "calibration"), "--out", str(made)])
+    assert "new folder" in capsys.readouterr().err and {f.name: f.read_bytes() for f in made.glob("*.*")} == before
+    (tmp_path / "answers").mkdir()
+    with pytest.raises(SystemExit):
+        build.main(["--calibration", str(root / "calibration"), "--test", str(root / "test"), "--out", str(tmp_path)])
+    assert "already holds answers" in capsys.readouterr().err
+
+
+def test_no_game_is_in_both_sets_or_counted_twice(tmp_path, capsys):
+    games = {seed: play(seed) for seed in (1, 2)}           # played once: a second game of one seed can differ
+
+    def log(folder, name, seed, player="A"):
+        (tmp_path / folder).mkdir(exist_ok=True)
+        events = [dict(e, names=[player] * 4) if e["type"] == "start_game" else e for e in games[seed]]
+        (tmp_path / folder / f"{name}.json").write_text(json.dumps(events), encoding="utf-8")
+
+    log("a", "one", 1)
+    log("b", "other-name", 1, player="B")
+    arguments = ["--calibration", str(tmp_path / "a"), "--test", str(tmp_path / "b"), "--out", str(tmp_path / "made")]
+    with pytest.raises(SystemExit):
+        build.main(arguments)
+    assert "must be different ones" in capsys.readouterr().err and not (tmp_path / "made").exists()
+    (tmp_path / "b" / "other-name.json").unlink()
+    log("b", "two", 2)
+    log("b", "two-again", 2)
+    assert build.main(arguments) == 0
+    printed = capsys.readouterr().out
+    assert "1 games left out: a second copy of a game" in printed
+    assert "from 1 calibration games and 1 test games" in printed
+
+
+def test_consistency_problems_are_never_replaced(tmp_path, capsys):
+    with pytest.raises(SystemExit) as stop:
+        consistency_build.main(["--packs", str(tmp_path / "missing"), "--out", str(tmp_path / "new")])
+    assert stop.value.code == 2 and "no usable games" in capsys.readouterr().err and not (tmp_path / "new").exists()
+    (tmp_path / "suit_swap.jsonl.gz").write_bytes(b"earlier problems")
+    with pytest.raises(SystemExit):
+        consistency_build.main(["--packs", str(tmp_path / "missing"), "--out", str(tmp_path)])
+    assert "already holds suit_swap.jsonl.gz" in capsys.readouterr().err
+    assert (tmp_path / "suit_swap.jsonl.gz").read_bytes() == b"earlier problems"

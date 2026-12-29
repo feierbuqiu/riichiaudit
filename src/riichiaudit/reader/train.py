@@ -6,7 +6,7 @@ Each step takes a batch of hands, swaps the three number suits at random, draws 
 minimises the loss of ``net.loss_fn`` (deal-in and waiting tiles of each opponent, tenpai, and two auxiliary targets).
 The weights are averaged over steps.  Every ``--every`` minutes the five validation losses are measured on the first
 half of the validation set and the best average is kept in ``run/<name>.pt``; ``run/<name>_part.pt`` holds everything
-needed to resume with the same command (other settings or changed programs refuse to resume).  A guard
+needed to resume with the same command (other games, other settings or changed programs refuse to resume).  A guard
 (``reader/guard.py``) returns to an earlier snapshot when training collapses.
 
 ``--init NAME`` starts from the weights of ``run/NAME.pt`` with a new optimiser; the learning rate warms up and then
@@ -120,6 +120,7 @@ def main(argv=None) -> int:
     part = a.run / (a.name + "_part.pt")
     here = Path(__file__).resolve().parent
     signature = {k: str(v) if isinstance(v, Path) else v for k, v in vars(a).items() if k != "until"}
+    signature["games"] = Q.contents(a.packs)
     signature["code"] = {f: hashlib.sha256((here / f).read_bytes()).hexdigest() for f in PROGRAMS}
     first = None
     if a.init:
@@ -173,7 +174,7 @@ def main(argv=None) -> int:
     if part.exists():
         c = torch.load(part, map_location=dev, weights_only=True)
         if c["sig"] != signature:
-            raise SystemExit(f"{part.name} was written with other settings or programs: choose another --name")
+            raise SystemExit(f"{part.name} was written with other games, settings or programs: choose another --name")
         put(c)
         gen.set_state(c["gen"].cpu())
         step, used, best, history = c["step"], c["used"], c["best"], c["hist"]

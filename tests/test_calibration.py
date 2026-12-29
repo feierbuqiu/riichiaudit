@@ -54,3 +54,6 @@ def test_answers_that_are_not_probabilities_are_refused(tmp_path):
         np.savez(tmp_path / "mine.npz", q=first[0], kind=first[1], p=p)
         with pytest.raises(ValueError, match="1 values are not probabilities"):
             load_answers(tmp_path / "mine.npz", key, first[:2])
+    np.savez(tmp_path / "mine.npz", q=first[0], kind=first[1], p=first[2] + 0.4j)
+    with pytest.raises(ValueError, match="not real numbers"):
+        load_answers(tmp_path / "mine.npz", key, first[:2])

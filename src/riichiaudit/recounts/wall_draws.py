@@ -201,6 +201,8 @@ def main(argv=None):
     chosen = range(n)
     if 0 < args.parts < n:
         chosen = sorted({int(i) for i in np.linspace(min(3, n - 1), max(n - 4, 0), args.parts)})
+        if len(chosen) < args.parts:             # a small collection: the ends are needed as well
+            chosen = [int(i) for i in np.linspace(0, n - 1, args.parts)]
     print(f"{len(chosen)} of {n} part files")
     rooms: dict[str, np.ndarray] = {}
     size = np.zeros(2, int)

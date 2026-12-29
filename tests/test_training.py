@@ -5,6 +5,7 @@ change its answers when later events or hidden tiles change; a short run trains,
 """
 
 import json
+import shutil
 
 import numpy as np
 import pytest
@@ -141,6 +142,21 @@ def test_validation_moments_belong_to_their_games_and_settings(packed, tmp_path)
     assert all(np.array_equal(first[k], again[k]) for k in first)
     with pytest.raises(ValueError, match="other settings"):
         Q.validation_set(out, tmp_path, 100, seed=2)
+
+
+def test_validation_moments_belong_to_what_was_played_not_to_the_file_names(packed, tmp_path):
+    out, games, names = packed
+    (tmp_path / "logs").mkdir()
+    (tmp_path / "run").mkdir()
+    for name, events in zip(names, (games[n] for n in reversed(names))):        # the same names, other games
+        (tmp_path / "logs" / f"{name}.jsonl").write_text("\n".join(json.dumps(e) for e in events), encoding="utf-8")
+    pack.pack(tmp_path / "logs", tmp_path / "packed", room="jade", per_part=4)
+    shutil.copyfile(out / "games.npz", tmp_path / "packed" / "games.npz")
+    Q.validation_set(out, tmp_path / "run", 100)
+    with pytest.raises(ValueError, match="other games"):
+        Q.validation_set(tmp_path / "packed", tmp_path / "run", 100)
+    shutil.copytree(out, tmp_path / "copy")
+    assert Q.contents(tmp_path / "copy") == Q.contents(out) != Q.contents(tmp_path / "packed")
 
 
 def batch_of(out, size=16, seed=0):

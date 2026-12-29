@@ -43,11 +43,14 @@ A model of this kind can be trained on game logs of your own, complete mjai logs
 
 ```bash
 pip install -e ".[reader,logs]"
-python -m riichiaudit.reader.pack --logs LOGS --out PACKED        # LOGS: a folder or a zip, one file per game
-python -m riichiaudit.reader.train --packs PACKED --run RUN --name mine --minutes 4320
-python -m riichiaudit.benchmark.answer --weights RUN/mine.pt --out mine.npz
+python -m riichiaudit.reader.pack --logs LOGS --out data/packed   # LOGS: a folder or a zip, one file per game
+python -m riichiaudit.reader.train --packs data/packed --run data/run --name mine --minutes 4320
+python -m riichiaudit.benchmark.answer --weights data/run/mine.pt --out mine.npz
 python -m riichiaudit.benchmark.score --answers mine.npz
 ```
+
+Git ignores the folder `data/`. Other logs need new folders for the packed games and for the run; a run that was started
+with other games is refused.
 
 The settings of the published network are the defaults and need a graphics card with 12 GB;
 `--dev cpu --d 64 --enc 2 --dec 1 --h 4 --ff 128` trains a small one on a processor. The options are described in

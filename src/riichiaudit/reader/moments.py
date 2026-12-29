@@ -10,6 +10,7 @@ answer the same questions.
 from __future__ import annotations
 
 import hashlib
+import zipfile
 from pathlib import Path
 
 import numpy as np
@@ -22,6 +23,15 @@ def roles(packs: Path):
     """(role, room, name) per game number; role 0 training, 1 selection, 2 test."""
     with np.load(Path(packs) / "games.npz") as z:
         return z["role"], z["room"], z["names"]
+
+
+def contents(packs: Path) -> str:
+    """A digest of the packed games.  The files keep a checksum of every array, so that no array needs to be read."""
+    digest = hashlib.sha256()
+    for path in (Path(packs) / "games.npz", *sorted(Path(packs).glob("part-*.npz"))):
+        with zipfile.ZipFile(path) as z:
+            digest.update(repr((path.name, [(m.filename, m.CRC, m.file_size) for m in z.infolist()])).encode())
+    return digest.hexdigest()
 
 
 def fraction(packs: Path, frac: float) -> np.ndarray:
@@ -70,11 +80,9 @@ def validation_set(packs: Path, run: Path, n: int = 240000, seed: int = 20261225
     two halves: the first picks the training step (and fits a calibration), the second is scored once.  The file belongs
     to these packed games, this number of moments and this seed; with others it is refused."""
     path = Path(run) / "validation.npz"
-    role, room, names = roles(packs)
-    games = hashlib.sha256(role.tobytes() + room.tobytes() + "\n".join(map(str, names)).encode()).hexdigest()
-    made_for = f"{games} {n} {seed}"
+    made_for = f"{contents(packs)} {n} {seed}"
     if not path.exists():
-        store = F.Store(packs, keep=role == 1)
+        store = F.Store(packs, keep=roles(packs)[0] == 1)
         np.savez(path, **draw(store, packs, n, seed), made_for=made_for)
     with np.load(path) as z:
         if "made_for" not in z.files or str(z["made_for"]) != made_for:

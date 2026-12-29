@@ -14,7 +14,7 @@ discarded their drawn tiles and the exchange passes the rule check (``exchange_c
 a legitimate change (``riichi_swap_counts.json``) are written as well.
 
 The problems are the same positions as in the repository; only the game numbers and the order differ (here they follow a
-hash of the public game ids).
+hash of the public game ids).  ``--out`` must be a new folder; without usable games nothing is written.
 """
 
 from __future__ import annotations
@@ -33,6 +33,7 @@ from riichiaudit.consistency.replay import Replay, ReplayMismatch, action_name, 
 from riichiaudit.consistency.rewrite import TILES, exchange, mask, swap_suits
 from riichiaudit.consistency.score import further_copies_visible
 from riichiaudit.benchmark import build as benchmark
+from riichiaudit.benchmark import refuse_existing
 from riichiaudit.logs.corpus import evcore
 from riichiaudit.reader import view as views
 from riichienv.convert import tid_to_mjai
@@ -40,6 +41,7 @@ from riichienv.convert import tid_to_mjai
 PER_DAY = 1000
 SUIT_PROBLEMS = 5000
 FILES = {"suit": "suit_swap", "three": "riichi_swap"}
+COUNTS = "riichi_swap_counts.json"
 
 
 def digest(text: str) -> str:
@@ -237,7 +239,10 @@ def main(argv=None) -> int:
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--procs", type=int, default=4)
     args = parser.parse_args(argv)
+    refuse_existing(parser, args.out, [*(f"{name}.jsonl.gz" for name in FILES.values()), COUNTS])
     jobs = jobs_from_packs(args.packs)
+    if not jobs:
+        parser.exit(2, f"nothing written: no usable games in {args.packs}, which must hold the RiichiLab packs (.zip)\n")
     print(len(jobs), "usable games", flush=True)
     with Pool(args.procs) as pool:
         results = pool.map(one_game, jobs, chunksize=16)
@@ -259,7 +264,7 @@ def main(argv=None) -> int:
         print(FILES[name], len(chosen), "problems")
     rows = {game: counts for game, *_, counts, _ in results if counts[0]}
     first = [rows.pop(game) for game, _ in sets["three"]]
-    (args.out / "riichi_swap_counts.json").write_text(json.dumps({"games": first + list(rows.values())}) + "\n",
+    (args.out / COUNTS).write_text(json.dumps({"games": first + list(rows.values())}) + "\n",
                                                       encoding="utf-8")
     print("counts behind the limit:", [sum(x) for x in zip(*first, *rows.values())])
     for reason, n in sorted(why.items()):

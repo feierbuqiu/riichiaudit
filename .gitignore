@@ -13,6 +13,8 @@ dist/
 *.db
 *.sqlite
 part-*.npz
+games.npz
+validation.npz
 *.pt
 *.pth
 *.ckpt
@@ -25,6 +27,9 @@ part-*.npz
 /ours.npz
 /answers.jsonl
 /my_benchmark/
+/LOGS/
+/PACKED/
+/RUN/
 /tmp/
 .env
 

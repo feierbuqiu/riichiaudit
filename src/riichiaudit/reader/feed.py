@@ -106,8 +106,8 @@ class Store:
         ten = live & (out["sh"] == 0)
         rank = np.cumsum(ten, 1) - 1
         tix = np.minimum(self.K["t0"][b][:, None] + np.maximum(rank, 0), max(len(self.W["w"]) - 1, 0))
-        out["w"] = np.where(ten, self.W["w"][tix], 0).astype(np.int64)
-        out["y"] = np.where(ten, self.W["y"][tix], 0).astype(np.int64)
+        for c in ("w", "y"):       # a collection without any tenpai hand has no waits at all
+            out[c] = np.where(ten, self.W[c][tix], 0).astype(np.int64) if len(self.W[c]) else np.zeros((len(b), L), int)
         for c in ("rw", "rn", "dealer", "honba", "kyotaku", "dind", "room", "scores", "decl", "d_hand", "d_w", "d_y",
                   "d_sh"):
             out["K_" + c] = self.K[c][b].astype(np.int64)

@@ -7,7 +7,10 @@ kan of every hand (kyoku) becomes one event row; with each discard the player's 
 and, when the player is then tenpai, the waiting tiles and those that have a yaku.  These are the answers the model
 is trained on; what a player can see is computed during training (``riichiaudit.reader.feed``).  ``games.npz``
 records each game's name and role (0 training, 1 selection, 2 test), drawn by a hash of the name (70, 5 and 25 per
-cent).  Needs ``mahjong``.
+cent).  Three-player games and logs that hide tiles or contradict themselves are left out and reported.  Needs
+``mahjong``.
+
+``--out`` must not hold packed games yet: part files of an earlier run would be read together with the new ones.
 
 Arrays in ``part-NNNN.npz``:
   per hand (``K_``): gid game number, kidx hand number in the game, rw round wind, rn hand number of the wind, dealer,
@@ -25,12 +28,15 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import itertools
+from collections import Counter
 from multiprocessing import Pool
 from pathlib import Path
 
 import numpy as np
 
-from riichiaudit.benchmark.build import read_games, split_hands
+from riichiaudit.benchmark.build import split_hands
+from riichiaudit.logs import files
 from riichiaudit.logs.corpus import evcore
 from riichiaudit.tiles.codes import BASE, TILE_ID
 
@@ -45,6 +51,7 @@ K_TYPES = {"gid": np.int32, "kidx": np.int8, "rw": np.uint8, "rn": np.uint8, "de
 E_TYPES = {"s": np.uint8, "k": np.uint8, "t": np.uint8, "f": np.uint8, "src": np.uint8, "pre": np.uint8,
            "inn": np.uint8, "wall": np.uint8, "hand": np.uint32, "red": np.uint8, "sh": np.int8, "nm": np.uint8,
            "no": np.uint8}
+SHAPES = {"scores": (4,), "decl": (4,), "d_hand": (4, 4), "d_w": (4,), "d_y": (4,), "d_sh": (4,), "hand": (4,)}
 
 
 def squeeze(counts) -> np.ndarray:
@@ -183,16 +190,22 @@ def role(name: str) -> int:
     return 0 if v < 70 else 1 if v < 75 else 2
 
 
-def pack_part(job):
-    path, games, room = job
+def pack_part(job) -> tuple[int, Counter]:
+    """Packs the logs of one part file; returns the number of hands and the games left out, by reason."""
+    path, logs, first, names, room = job
     K = {c: [] for c in K_TYPES}
     E = {c: [] for c in E_TYPES}
     W = {"w": [], "y": []}
-    hands = 0
-    for gid, events in games:
-        for n, hand in enumerate(split_hands(events)):
-            k, rows, waits = pack_hand(hand, room)
-            k.update(gid=gid, kidx=n)
+    hands, left_out = 0, Counter()
+    number = {game: first + i for i, (game, _) in enumerate(names)}
+    for game, events in files.usable_games(logs, left_out, names):
+        try:
+            packed = [pack_hand(hand, room) for hand in split_hands(events)]
+        except files.CONTRADICTIONS as problem:
+            left_out[files.contradiction(problem)] += 1
+            continue
+        for n, (k, rows, waits) in enumerate(packed):
+            k.update(gid=number[game], kidx=n)
             for c in K_TYPES:
                 K[c].append(k[c])
             for r in rows:
@@ -201,35 +214,34 @@ def pack_part(job):
             W["w"] += [w for w, _ in waits]
             W["y"] += [y for _, y in waits]
             hands += 1
-    arrays = {"K_" + c: np.array(v, K_TYPES[c]) for c, v in K.items()}
-    arrays.update({"E_" + c: np.array(v, E_TYPES[c]) for c, v in E.items()})
+    # the shapes are written out for part files without any hand
+    arrays = {f"K_{c}": np.array(v, K_TYPES[c]).reshape(len(v), *SHAPES.get(c, ())) for c, v in K.items()}
+    arrays.update({f"E_{c}": np.array(v, E_TYPES[c]).reshape(len(v), *SHAPES.get(c, ())) for c, v in E.items()})
     arrays.update({"W_" + c: np.array(v, np.uint64) for c, v in W.items()})
     tmp = path.with_suffix(".tmp.npz")
     np.savez(tmp, **arrays)
     tmp.replace(path)
-    return len(games), hands
+    return hands, left_out
 
 
-def pack(logs: Path, out: Path, room: str = "jade", per_part: int = 256, procs: int = 1) -> int:
+def pack(logs: Path, out: Path, room: str = "jade", per_part: int = 256, procs: int = 1) -> tuple[int, Counter]:
+    """Returns the number of hands and the games left out, by reason.  A game left out keeps its number in
+    ``games.npz`` but has no hands."""
+    if out.exists() and (any(out.glob("part-*.npz")) or (out / "games.npz").exists()):
+        raise FileExistsError(f"{out} already holds packed games; choose an empty folder")
+    names = files.log_names(logs)
     out.mkdir(parents=True, exist_ok=True)
-    names, parts, batch = [], [], []
-    for name, events in read_games(logs):
-        batch.append((len(names), events))
-        names.append(name)
-        if len(batch) == per_part:
-            parts.append(batch)
-            batch = []
-    if batch:
-        parts.append(batch)
-    jobs = [(out / f"part-{i:04d}.npz", games, ROOMS[room]) for i, games in enumerate(parts)]
+    jobs = [(out / f"part-{i:04d}.npz", logs, i * per_part, part, ROOMS[room])
+            for i, part in enumerate(itertools.batched(names, per_part))]
     if procs > 1 and len(jobs) > 1:
         with Pool(procs) as pool:
             done = pool.map(pack_part, jobs)
     else:
         done = [pack_part(j) for j in jobs]
-    np.savez(out / "games.npz", names=np.array(names), role=np.array([role(n) for n in names], np.int8),
-             room=np.full(len(names), ROOMS[room], np.int8))
-    return sum(h for _, h in done)
+    games = [game for game, _ in names]
+    np.savez(out / "games.npz", names=np.array(games), role=np.array([role(g) for g in games], np.int8),
+             room=np.full(len(games), ROOMS[room], np.int8))
+    return sum(hands for hands, _ in done), sum((left_out for _, left_out in done), Counter())
 
 
 def main(argv=None) -> int:
@@ -240,7 +252,12 @@ def main(argv=None) -> int:
     parser.add_argument("--per-part", type=int, default=256, help="games per part file")
     parser.add_argument("--procs", type=int, default=4)
     args = parser.parse_args(argv)
-    hands = pack(args.logs, args.out, args.room, args.per_part, args.procs)
+    try:
+        hands, left_out = pack(args.logs, args.out, args.room, args.per_part, args.procs)
+    except (OSError, ValueError) as problem:
+        parser.exit(2, f"not packed: {problem}\n")
+    for reason, count in left_out.items():
+        print(f"{count} games left out: {reason}")
     print(f"packed {hands} hands into {args.out}")
     return 0
 

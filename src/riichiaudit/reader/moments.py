@@ -67,13 +67,19 @@ def draw(store: F.Store, packs: Path, n: int, seed: int) -> dict:
 
 def validation_set(packs: Path, run: Path, n: int = 240000, seed: int = 20261225) -> dict:
     """Moments of the selection games, drawn once and kept in ``run/validation.npz``.  Games are split by a hash into
-    two halves: the first picks the training step (and fits a calibration), the second is scored once."""
+    two halves: the first picks the training step (and fits a calibration), the second is scored once.  The file belongs
+    to these packed games, this number of moments and this seed; with others it is refused."""
     path = Path(run) / "validation.npz"
+    role, room, names = roles(packs)
+    games = hashlib.sha256(role.tobytes() + room.tobytes() + "\n".join(map(str, names)).encode()).hexdigest()
+    made_for = f"{games} {n} {seed}"
     if not path.exists():
-        store = F.Store(packs, keep=roles(packs)[0] == 1)
-        np.savez(path, **draw(store, packs, n, seed))
+        store = F.Store(packs, keep=role == 1)
+        np.savez(path, **draw(store, packs, n, seed), made_for=made_for)
     with np.load(path) as z:
-        return {k: z[k] for k in z.files}
+        if "made_for" not in z.files or str(z["made_for"]) != made_for:
+            raise ValueError(f"{path} was drawn from other games or with other settings; use another --run folder")
+        return {k: z[k] for k in z.files if k != "made_for"}
 
 
 def grid(store: F.Store, questions: dict, per: int = 96):

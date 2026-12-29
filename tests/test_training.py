@@ -5,7 +5,6 @@ change its answers when later events or hidden tiles change; a short run trains,
 """
 
 import json
-import random
 
 import numpy as np
 import pytest
@@ -14,55 +13,14 @@ torch = pytest.importorskip("torch")
 pytest.importorskip("riichienv")
 pytest.importorskip("mahjong")
 
-from riichienv import ActionType, RiichiEnv  # noqa: E402
-
 from riichiaudit.benchmark.build import answer_key  # noqa: E402
 from riichiaudit.consistency.rewrite import mask  # noqa: E402
-from riichiaudit.logs.corpus import evcore  # noqa: E402
 from riichiaudit.reader import feed as F  # noqa: E402
 from riichiaudit.reader import moments as Q  # noqa: E402
 from riichiaudit.reader import pack, train, view  # noqa: E402
 from riichiaudit.reader.guard import Guard  # noqa: E402
 from riichiaudit.reader.net import ReaderNet, Unit, loss_fn  # noqa: E402
-
-CALLS = (ActionType.CHI, ActionType.PON, ActionType.DAIMINKAN, ActionType.ANKAN, ActionType.KAKAN)
-
-
-def shanten_after(env, seat, tile):
-    counts = [0] * 34
-    for t in env.hands[seat]:
-        counts[t // 4] += 1
-    counts[tile // 4] -= 1
-    return evcore.shape_and_waits(bytes(counts), len(env.melds[seat]))[0]
-
-
-def play(seed: int) -> list[dict]:
-    """A half game by players who mostly reduce shanten, riichi when they can and sometimes claim."""
-    env = RiichiEnv(game_mode="4p-red-half", seed=seed)
-    obs = env.reset()
-    rng = random.Random(seed)
-    while not env.done():
-        actions = {}
-        for seat, o in obs.items():
-            legal = o.legal_actions()
-            by = {}
-            for a in legal:
-                by.setdefault(a.action_type, []).append(a)
-            win = by.get(ActionType.RON, []) + by.get(ActionType.TSUMO, [])
-            calls = [a for t in CALLS for a in by.get(t, [])]
-            if win and rng.random() < 0.7:
-                actions[seat] = win[0]
-            elif ActionType.RIICHI in by:
-                actions[seat] = by[ActionType.RIICHI][0]
-            elif calls and rng.random() < 0.25:
-                actions[seat] = rng.choice(calls)
-            elif ActionType.DISCARD in by:
-                scored = [(shanten_after(env, seat, a.tile), rng.random(), i) for i, a in enumerate(by[ActionType.DISCARD])]
-                actions[seat] = by[ActionType.DISCARD][min(scored)[2]]
-            else:
-                actions[seat] = by.get(ActionType.PASS, legal)[0]
-        obs = env.step(actions)
-    return [dict(e) for e in env.mjai_log]
+from selfplay import play  # noqa: E402
 
 
 @pytest.fixture(scope="module")
@@ -91,18 +49,19 @@ def test_features_equal_the_view_of_the_same_events(packed):
     out, games, names = packed
     store = F.Store(out)
     hands = [list(pack.split_hands(games[n])) for n in names]
-    checked = riichi_seen = calls_seen = ready = 0
+    checked = after_claims = riichi_seen = calls_seen = ready = 0
     for h in range(store.n):
         events = hands[store.K["gid"][h]][store.K["kidx"][h]]
         rows = [i for i, e in enumerate(events) if e["type"] in ("dahai", "chi", "pon", "daiminkan", "ankan", "kakan")]
         x = to_torch(store.load(np.array([h])))
         for te in range(store.K["ne"][h]):
             e = store.K["e0"][h] + te
-            if not store.moment[e] or store.E["wall"][e] <= 0:
+            if store.E["k"][e] != 0 or store.E["wall"][e] <= 0:
                 continue
             me = int(store.E["s"][e])
+            claimed = store.E["pre"][e] == 2                    # the discard after an own chi or pon
             stop = rows[te]
-            while events[stop]["type"] != "tsumo":
+            while events[stop]["type"] not in (("chi", "pon") if claimed else ("tsumo",)):
                 stop -= 1
             prefix = events[:stop + 1]
             seen = view.look(mask(prefix, me), me, view.ROOMS["jade"])
@@ -121,9 +80,67 @@ def test_features_equal_the_view_of_the_same_events(packed):
                     assert np.array_equal(labels[r], truth[r]), (h, te, r)
                     ready += int(truth[r].any())
             checked += 1
+            after_claims += claimed
             riichi_seen += int((v["ost"][0] & 1).any())
             calls_seen += int((v["ost"][0] >> 1).any())
-    assert checked > 500 and riichi_seen > 50 and calls_seen > 100 and ready > 100
+    assert checked > 500 and after_claims > 50 and riichi_seen > 50 and calls_seen > 100 and ready > 100
+
+
+def test_packed_games_are_not_mixed_with_those_of_an_earlier_run(packed, tmp_path):
+    out, games, names = packed
+    logs = tmp_path / "logs"
+    logs.mkdir()
+    for name in names[:2]:
+        (logs / f"{name}.jsonl").write_text("\n".join(json.dumps(e) for e in games[name]), encoding="utf-8")
+    hands, left_out = pack.pack(logs, tmp_path / "packed", per_part=1)
+    assert F.Store(tmp_path / "packed").n == hands and not left_out
+    with pytest.raises(FileExistsError, match="empty folder"):
+        pack.pack(logs, tmp_path / "packed", per_part=2)
+    (logs / f"{names[0]}.json").write_text(json.dumps(games[names[0]]), encoding="utf-8")
+    with pytest.raises(ValueError, match="two logs have the name"):
+        pack.pack(logs, tmp_path / "again")
+
+
+def test_unusable_logs_are_left_out_and_the_others_can_be_read(packed, tmp_path):
+    _, games, names = packed
+    good = games[names[0]]
+    three = [dict(e, scores=[35000] * 3, tehais=e["tehais"][:3]) if e["type"] == "start_kyoku" else e for e in good]
+    lost = next(i for i, e in enumerate(good) if e["type"] == "tsumo")
+    logs = tmp_path / "logs"
+    logs.mkdir()
+    for name, events in (("good", good), ("three", three), ("gap", good[:lost] + good[lost + 1:])):
+        (logs / f"{name}.jsonl").write_text("\n".join(json.dumps(e) for e in events), encoding="utf-8")
+    hands, left_out = pack.pack(logs, tmp_path / "packed", per_part=2)
+    assert left_out.total() == 2 and left_out["not a four-player game"] == 1
+    store = F.Store(tmp_path / "packed")
+    assert store.n == hands == len(list(pack.split_hands(good)))
+    with np.load(tmp_path / "packed" / "games.npz") as z:
+        assert {str(z["names"][g]) for g in store.K["gid"]} == {"good"}
+
+
+def test_a_hand_without_any_tenpai_can_be_packed_and_read(packed, tmp_path):
+    _, games, names = packed
+    events = games[names[0]]
+    first = next(pack.split_hands(events))
+    cut = [i for i, e in enumerate(first) if e["type"] == "dahai"][3]
+    logs = tmp_path / "logs"
+    logs.mkdir()
+    short = [*first[:cut + 1], {"type": "end_kyoku"}]
+    (logs / "short.jsonl").write_text("\n".join(json.dumps(e) for e in short), encoding="utf-8")
+    pack.pack(logs, tmp_path / "packed")
+    store = F.Store(tmp_path / "packed")
+    assert len(store.W["w"]) == 0
+    x = store.load(np.array([0]))
+    assert x["live"].sum() == 4 and not x["w"].any() and x["w"].shape == x["s"].shape
+
+
+def test_validation_moments_belong_to_their_games_and_settings(packed, tmp_path):
+    out = packed[0]
+    first = Q.validation_set(out, tmp_path, 100, seed=1)
+    again = Q.validation_set(out, tmp_path, 100, seed=1)
+    assert all(np.array_equal(first[k], again[k]) for k in first)
+    with pytest.raises(ValueError, match="other settings"):
+        Q.validation_set(out, tmp_path, 100, seed=2)
 
 
 def batch_of(out, size=16, seed=0):
@@ -133,7 +150,7 @@ def batch_of(out, size=16, seed=0):
 
 
 def differences(u, v, where):
-    return max(float((u[k] - v[k])[where].abs().max()) for k in ("r", "w", "t", "n", "s"))
+    return max(float((u[k] - v[k])[where].detach().abs().max()) for k in ("r", "w", "t", "n", "s"))
 
 
 def test_answers_ignore_later_events_and_hidden_tiles(packed):
@@ -198,8 +215,8 @@ def test_a_few_steps_lower_the_loss(packed):
         opt.zero_grad()
         loss.backward()
         opt.step()
-        first = first or float(loss)
-    assert float(loss) < 0.8 * first
+        first = first or float(loss.detach())
+    assert float(loss.detach()) < 0.8 * first
     assert not [name for name, t in net.named_parameters() if t.grad is None]
 
 

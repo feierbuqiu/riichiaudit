@@ -7,8 +7,8 @@ chi or pon.  ``pack`` stacks several such views into the arrays that ``riichiaud
 Fields of a view:
     ntok, tok     the public events: (seat relative to the player + 4 * kind, tile, flags)
     hand          the player's concealed tiles, 34 counts
-    misc          12 small numbers: tile just drawn, red fives, round wind, dealer, wall left, dora indicator, room
-                  and others
+    misc          12 small numbers: tile just drawn (255 after a chi or pon), red fives held, round wind, hand number
+                  of the wind, honba, riichi sticks, dealer, wall left, dora indicator, room, own melds, 0
     scores        the four scores in hundreds, the player's first
     vis           copies of each kind that the player can see
     gen           per kind, bit r set: the tile is already safe against opponent r (their own discards, what others
@@ -27,6 +27,7 @@ import numpy as np
 from riichiaudit.tiles.codes import BASE, TILE_ID
 
 LMAX = 96
+NO_DRAW = 255          # the discard after a chi or pon follows no draw; the training data hold the same number
 ROOMS = {"jade": 1, "throne": 0}
 WIND = {"E": 0, "S": 1, "W": 2, "N": 3}
 FIELDS = (("ntok", np.uint8, ()), ("tok", np.uint8, (LMAX, 3)), ("hand", np.uint8, (34,)), ("misc", np.uint8, (12,)),
@@ -46,6 +47,7 @@ def need(ok, why: str) -> None:
 def look(ev: list[dict], me: int, room: int = 0) -> dict:
     st = ev[0]
     need(st["type"] == "start_kyoku", "the events must start at start_kyoku")
+    need(len(st["scores"]) == 4, "the model reads four-player games only")
     need(all(x == "?" for s, h in enumerate(st["tehais"]) if s != me for x in h),
          "another player's starting hand is visible")
     dl, rw = int(st["oya"]), WIND[st["bakaze"]]
@@ -128,7 +130,7 @@ def look(ev: list[dict], me: int, room: int = 0) -> dict:
                 for x in e["consumed"]:
                     drop(x)
                 if kd != 3:
-                    came = t
+                    came = NO_DRAW
                     how = "claim"
         elif ty == "ankan":
             own = sorted((TILE_ID[x] for x in e["consumed"]), key=lambda x: x < 34)  # red five first
@@ -152,7 +154,8 @@ def look(ev: list[dict], me: int, room: int = 0) -> dict:
     need(how is not None, "the last event must be this player's draw, chi or pon")
     need(len(pub) <= LMAX, "more than %d public events" % LMAX)
     need(sum(hand) == 14 - 3 * len(melds[me]), "wrong number of tiles in hand")
-    tok = [((s - me) % 4 + 4 * kd, t, fl | (0 if kd == 0 else ((frm - me) % 4) << 2)) for _, s, kd, t, fl, frm, _ in pub]
+    tok = [((s - me) % 4 + 4 * kd, t, fl | (0 if kd == 0 else ((frm - me) % 4) << 2)) for _, s, kd, t, fl, frm,
+           _ in pub]
     vis = list(hand)
     dora = TILE_ID[st["dora_marker"]]
     vis[BASE[dora]] += 1

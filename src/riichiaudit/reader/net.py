@@ -95,10 +95,10 @@ class Block(nn.Module):
             self.c = Attn(d, h, drop, cos)
 
     def ff(self, x):
-        """The same function as ``self.f``; only the precision of the last layer differs.  The values grow during training,
-        in the layers over the events to several thousand, and half precision holds at most 65504.  These layers
-        therefore use full precision here; the layers with cross-attention scale by 1/8, multiply in half precision and
-        scale back in full precision."""
+        """The same function as ``self.f``; only the precision of the last layer differs.  The values grow during
+        training, in the layers over the events to several thousand, and half precision holds at most 65504.  These
+        layers therefore use full precision here; the layers with cross-attention scale by 1/8, multiply in half
+        precision and scale back in full precision."""
         h = self.f[2](self.f[1](self.f[0](self.n2(x))))
         k = self.f[3]
         if self.cross:
@@ -215,6 +215,8 @@ class ReaderNet(nn.Module):
         mask = (torch.arange(L1, device=s.device)[None] <= te[:, None]).view(G, M, 1, L1)
         mask = mask.expand(G, M, 37, L1).reshape(G, 1, M * 37, L1)
         misc = q["misc"]
+        # 255 (no draw, the discard after a chi or pon) is read as 36, the red five of bamboo.  The published weights
+        # were trained in this way, so that the two cases share their input.
         drew = misc[:, 0].clamp(max=36)
         g = (self.g_drawn(drew) + self.g_rw(misc[:, 2]) + self.g_rn(misc[:, 3]) + self.g_honba(misc[:, 4])
              + self.g_kyo(misc[:, 5]) + self.g_dealer(misc[:, 6]) + self.g_wall(misc[:, 7].clamp(0, 70))

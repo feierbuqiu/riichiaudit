@@ -8,7 +8,7 @@
     ron, wait, tenpai = reader.ask(view.pack([v]))   # [N, 3, 34], [N, 3, 34], [N, 3]
 
 The model is meant for reviewing games that are over; the weights' licence does not allow using it on a game in
-progress.
+progress, except by the host of the game (``LICENSE-WEIGHTS``).
 """
 
 from __future__ import annotations
@@ -69,6 +69,8 @@ class Reader:
     def ask(self, q, per=1024):
         """q: view.pack(...).  Returns deal-in probabilities [N, 3, 34], wait-membership [N, 3, 34] and tenpai [N, 3],
         in opponent order (next player, across, previous player)."""
+        if not len(q["ntok"]):
+            return np.zeros((0, 3, 34), np.float32), np.zeros((0, 3, 34), np.float32), np.zeros((0, 3), np.float32)
         keys = ("tok", "ntok", "hand", "vis", "gen", "ost", "ond", "misc", "scores")
         q = {k: torch.from_numpy(np.ascontiguousarray(v)).to(self.dev) for k, v in q.items() if k in keys}
         out = []

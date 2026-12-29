@@ -14,8 +14,8 @@ cargo build --release -p habit          # target/release/habit
 cargo build --release -p habit --features portable     # the same results without the AVX2 code
 ```
 
-Cargo needs a linker: on Windows the Visual Studio build tools, or build under Linux or WSL. The program reads
-position and habit files in its own binary formats and needs trained habit models; those of the tile-reading paper are
-in [`../weights/habits/`](../weights/README.md#the-habit-models). The commands and their arguments are listed at the
-top of `habit/src/main.rs`. Its two vector implementations (x86 AVX2 + FMA and plain Rust) give byte-identical
-results.
+Cargo needs a linker: on Windows the Visual Studio build tools, or build under Linux or WSL. The program reads position
+and habit files in its own binary formats and needs trained habit models; those of the tile-reading paper are in
+[`../weights/habits/`](../weights/README.md#the-habit-models), with an example. Without arguments the program lists its
+commands. Its two vector implementations (x86 AVX2 + FMA and plain Rust) give byte-identical results.
+`cargo test --release -p habit` plays a few hands and rebuilds them.

@@ -17,8 +17,8 @@ jobs:
         run: pip install torch --index-url https://download.pytorch.org/whl/cpu
       - name: Install the package
         run: pip install -e ".[test,reader,boost]"
-      - name: Build the Rust programs
-        run: cd rust && cargo build --release
+      - name: Build the Rust programs and test the habit program
+        run: cd rust && cargo build --release && cargo test --release -p habit
       - name: Tests
         run: pytest -q
       - name: The benchmark, the consistency tests and two checks of the tile-reading paper

@@ -1,29 +1,102 @@
 //! Rebuilds a riichi player's hand from playing habits: which tile would a player discard from these 14, and would they
 //! declare riichi?  Then, which hands would produce exactly this river?  Standard library only; see README.md.
-//   habit feat <problems> <out> <threads>       one feature row per problem and discardable tile (to train boosted
-//     trees)
-//   habit ten <problems> <out> <threads>        discards that leave tenpai: features of the actual discard and
-//     whether riichi was declared
-//   habit score <problems> <discard model> <riichi model> <out> <threads>   chance the learned habit makes the
-//     actual discard, and of riichi when it leaves tenpai
-//   habit post <positions> <discard model> <riichi model> <out> <threads> <first batch> <kept> <seed> [first N]
-//     rebuild: the chance of each of the 34 tiles being waited on
-//   habit sim <discard model> <riichi model> <out> <count> <threads> <seed>   make a world: the learned habit
-//     plays, tiles are dealt at random until riichi; positions in the format of post, true waits in a second file
-//   habit small <discard model> <riichi model> <count> <seed> <threads>   small tile pools: enumerate everything
-//     and compare with the rebuilt answer
-// Environment: KARAGIRI: chance that a tile is recorded as a hand discard when the same kind was drawn (usual, five,
-// riichi tile); SHARP: factor on the score gaps between candidates (how fixed the play is); EVEN: power of the
-// weights at resampling; FLAT: sim writes only the fixed-length file; TURNS: share of riichi at each discard in
-// sim; CHAINS, STEPS: after rebuilding, walk on from this many hands for this many steps (change the waiting block,
-// a group, the order).  The chain cannot cross between seven pairs, a single wait and other readings, whose shares
-// come from the rebuilding, so use many hands and chains; FIRST, KEEP: hands drawn and kept in small.
-// Discard models: .txt boosted trees (LightGBM), .net a small network, .n3 / .n4 networks with more inputs.
-// Tile kinds 0-33: man 0-8, pin 9-17, sou 18-26, east south west north white green red 27-33; red fives count as fives.
+//!
+//! The commands are listed below; the program prints the list when it is started without arguments.  Discard models:
+//! .txt boosted trees (LightGBM), .net a small network, .n3 / .n4 networks with more inputs.  Tile kinds 0-33: man 0-8,
+//! pin 9-17, sou 18-26, east south west north white green red 27-33; red fives count as fives.  Numbers in all files
+//! are little-endian.
 use std::collections::HashMap;
 use std::io::Write;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::{env, fs, thread, time::Instant};
+
+/// Command, arguments (an optional one in square brackets) and purpose.
+const COMMANDS: [(&str, &str, &str); 11] = [
+    (
+        "sim",
+        "<discard model> <riichi model> <out> <count> <threads> <seed>",
+        "play at the constructed table: the learned habit plays, tiles are dealt at random until riichi.  Writes the \
+         positions in the format of post, <out>.waits (one u64 per position, bit k: kind k is waited on) and \
+         <out>.flat (rows of fixed length for training a reading model)",
+    ),
+    (
+        "post",
+        "<positions> <discard model> <riichi model> <out> <threads> <first batch> <kept> <seed> [first N]",
+        "rebuild the hands.  Writes 38 f32 per position: the chance of each of the 34 kinds being waited on, then four \
+         diagnostics (hands of the first batch that still have descendants, smallest effective share of the weighted \
+         hands, logarithm of the total weight, difference between two halves of the walk of CHAINS and STEPS)",
+    ),
+    (
+        "small",
+        "<discard model> <riichi model> <count> <seed> <threads>",
+        "check: small tile pools, everything enumerated and compared with the rebuilt answer",
+    ),
+    (
+        "score",
+        "<problems> <discard model> <riichi model> <out> <threads>",
+        "the chance that the learned habit makes the actual discard, and riichi when it leaves tenpai",
+    ),
+    (
+        "feat",
+        "<problems> <out> <threads>",
+        "one row of features per problem and discardable tile, to train boosted trees",
+    ),
+    (
+        "ten",
+        "<problems> <out> <threads>",
+        "discards that leave tenpai: features of the actual discard, and whether riichi was declared",
+    ),
+    (
+        "same",
+        "<problems> <count>",
+        "check: shanten and acceptance of all discards together equal those computed hand by hand",
+    ),
+    (
+        "each",
+        "<problems> <discard model> <riichi model> <count>",
+        "check: candidates scored together equal those scored one at a time",
+    ),
+    (
+        "raw",
+        "<rows of feat> <boosted trees> <out> <count>",
+        "check: one f64 score per row, to compare with LightGBM's own",
+    ),
+    (
+        "probe",
+        "<problems> <discard model> <riichi model> <out> <count>",
+        "check: scores of the candidates of the first problems, to compare with another implementation",
+    ),
+    (
+        "bench",
+        "<problems> <discard model> <riichi model> <count>",
+        "how long each step takes",
+    ),
+];
+const ENVIRONMENT: &str = "\
+Environment:
+  KARAGIRI  three numbers: the chance that a tile is recorded as a hand discard when the same kind was drawn (usual
+            tiles, fives, riichi tile)
+  SHARP     factor on the score gaps between candidates (how fixed the play is)
+  EVEN      power of the weights at resampling
+  TURNS     share of riichi at each discard in sim (comma separated)
+  FLAT      sim writes only <out>.flat and <out>.waits
+  CHAINS, STEPS   after rebuilding, walk on from this many hands for this many steps (change the waiting block, a
+            group, the order).  The walk cannot cross between seven pairs, a single wait and other readings, whose
+            shares come from the rebuilding, so use many hands and chains
+  FIRST, KEEP     hands drawn and kept in small
+  DIAG      post reports the effective share of the hands after every discard";
+
+/// Prints how to use one command, or all of them, and ends the program.
+fn usage(command: Option<&(&str, &str, &str)>) -> ! {
+    let chosen = command.map_or(&COMMANDS[..], std::slice::from_ref);
+    for (name, arguments, purpose) in chosen {
+        eprintln!("habit {name} {arguments}\n    {purpose}");
+    }
+    if command.is_none() {
+        eprintln!("{ENVIRONMENT}");
+    }
+    std::process::exit(2)
+}
 
 type Row = [u8; 10]; // tiles still missing for j groups (0 to 4) without or with a pair: [j + 5 * pair]
 type Hand = [u8; 34];
@@ -1280,8 +1353,8 @@ impl Habit {
             _ => panic!("the riichi habit must be a boosted-tree model"),
         }
     }
-    /// 14 tiles and the public position: discard d, declaring riichi (said) or not.  tsumogiri: recorded as the tile just drawn.
-    /// Cases that cannot happen are not computed.
+    /// 14 tiles and the public position: discard d, declaring riichi (said) or not.  tsumogiri: recorded as the tile
+    /// just drawn.  Cases that cannot happen are not computed.
     fn chance(&self, g: &Hand, st: &State, d: u8, tsumogiri: bool, said: bool, b: &mut Buf) -> Ask {
         ASKED.fetch_add(1, Ordering::Relaxed);
         let mut o = Ask {
@@ -2672,7 +2745,11 @@ fn exact(hb: &Habit, m: &Moment) -> [f64; 34] {
 
 fn main() {
     let a: Vec<String> = env::args().collect();
-    let num = |i: usize| -> usize { a[i].parse().unwrap() };
+    let command = COMMANDS.iter().find(|c| a.get(1).is_some_and(|name| name == c.0));
+    if command.map_or(true, |c| a.len() - 2 < c.1.matches('<').count()) {
+        usage(command);
+    }
+    let num = |i: usize| -> usize { a[i].parse().expect("a number") };
     let t0 = Instant::now();
     let tab = || Tab {
         s: table(9, true),
@@ -3189,6 +3266,6 @@ fn main() {
                 t0.elapsed().as_secs_f64()
             );
         }
-        x => panic!("unknown command {}", x),
+        x => unreachable!("{x} is in COMMANDS"),
     }
 }
